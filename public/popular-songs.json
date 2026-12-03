@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T21:44:19.874Z",
+  "updatedAt": "2026-12-03T02:50:53.925Z",
   "sources": [
     "DAM",
     "JOYSOUND"
@@ -35,32 +35,32 @@
       "title": "マリーゴールド",
       "artist": "あいみょん",
       "damRank": 6,
-      "joysoundRank": 6,
-      "score": 190,
+      "joysoundRank": 7,
+      "score": 189,
       "songUrl": "/songs/song-130/"
-    },
-    {
-      "title": "水平線",
-      "artist": "back number",
-      "damRank": 7,
-      "joysoundRank": 9,
-      "score": 186,
-      "songUrl": "/songs/song-49/"
     },
     {
       "title": "さよならエレジー",
       "artist": "菅田将暉",
       "damRank": 8,
-      "joysoundRank": 10,
-      "score": 184,
+      "joysoundRank": 9,
+      "score": 185,
       "songUrl": "/songs/song-134/"
+    },
+    {
+      "title": "水平線",
+      "artist": "back number",
+      "damRank": 7,
+      "joysoundRank": 10,
+      "score": 185,
+      "songUrl": "/songs/song-49/"
     },
     {
       "title": "サウダージ",
       "artist": "ポルノグラフィティ",
       "damRank": 11,
-      "joysoundRank": 7,
-      "score": 184,
+      "joysoundRank": 6,
+      "score": 185,
       "songUrl": "/songs/song-132/"
     },
     {
