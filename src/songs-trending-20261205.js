@@ -68,14 +68,14 @@ export const TRENDING_SONGS_20261205 = [
     "chartDate": "2026-12-02"
   },
   {
-    "artist": "ILLIT",
-    "title": "You're Under Arrest",
+    "artist": "ちゃんみな",
+    "title": "Angel",
     "year": 2026,
     "rangeVerified": false,
     "catalogOnly": true,
-    "chartType": "hot100",
-    "chartRank": 10,
-    "chartSource": "https://www.billboard-japan.com/charts/detail?a=hot100&day=07&month=12&year=2026",
+    "chartType": "hotshot",
+    "chartRank": 16,
+    "chartSource": "https://www.billboard-japan.com/charts/detail?a=HotShotSongs&day=07&month=12&year=2026",
     "chartDate": "2026-12-02"
   },
   {
