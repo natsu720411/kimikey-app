@@ -161,6 +161,38 @@ def render(cur,prev,whole,data,analytics=None,analytics_error=None):
       "このGoogle API処理は読み取り専用です。技術的なSEO修正のみビルド時に安全なルールで自動補正します。",
       "公開リポジトリのGitHub Actionsレポートは第三者が閲覧できる場合があります。個人情報や認証鍵は記録しません。"])
     return "\n\n".join(output)+"\n"
+def opportunity_feed(cur,prev,whole,data):
+    """Compact machine-readable GSC opportunities for the weekly ChatGPT task."""
+    types={"クエリ":"query","ページ":"page","クエリ×ページ":"query_page"}
+    opportunities=[]
+    for label,kind in types.items():
+        now,older=data.get(label,({},{}))
+        for keys,values,before,why in candidates(now,older):
+            opportunities.append({
+                "kind":kind,"keys":list(keys),"reason":why,
+                "impressions":int(values["impressions"]),"clicks":int(values["clicks"]),
+                "ctr":round(values["ctr"],5),"position":round(values["position"],2),
+                "previousImpressions":int(before.get("impressions",0)),
+                "previousClicks":int(before.get("clicks",0)),
+                "previousPosition":round(before.get("position",0),2),
+            })
+    return {
+        "dataSource":"Google Search Console official API; NOT manually estimated",
+        "currentWindow":{"start":str(cur[0]),"end":str(cur[1])},
+        "previousWindow":{"start":str(prev[0]),"end":str(prev[1])},
+        "currentTotals":whole[0],"previousTotals":whole[1],
+        "criteria":"min 60 impressions, position 5-20, CTR low or impressions increasing",
+        "opportunities":opportunities,
+        "note":"After any SEO edit, observe for at least 14 days before editing the same page again.",
+    }
+def save_opportunity_feed(cur,prev,whole,data):
+    feed=opportunity_feed(cur,prev,whole,data)
+    folder=Path(os.environ.get("REPORT_PATH","seo-report.md")).parent
+    folder.mkdir(parents=True,exist_ok=True)
+    (folder/"google-seo-opportunities.json").write_text(
+        json.dumps(feed,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    return feed
+
 def main():
     step=os.environ.get("GITHUB_STEP_SUMMARY")
     try:
@@ -184,6 +216,7 @@ def main():
                 except RuntimeError as e:
                     analytics_error=str(e)
                     print("Search Consoleの取得は成功。GA4は未取得: "+analytics_error,file=sys.stderr)
+        save_opportunity_feed(cur,prev,whole,data)
         report=render(cur,prev,whole,data,analytics,analytics_error)
         filename=Path(os.environ.get("REPORT_PATH","seo-report.md"))
         filename.write_text(report,encoding="utf-8")

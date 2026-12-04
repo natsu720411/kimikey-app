@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { SONGS } from '../src/songs.js'
+import { SONGS } from '../src/songs-ui.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -234,13 +234,13 @@ const markdownLines = [
   '# キミキー 音域未登録曲バックログ',
   '',
   '> このファイルは `npm run report:ranges` で自動生成されます。',
-  '> 曲の最低音・最高音は推測で入力せず、信頼できる情報源で確認してから `src/songs.js` を更新してください。',
+  '> 曲の最低音・最高音は推測で入力せず、信頼できる曲単位の出典で確認後、適切な `src/songs-verified-batch-*.js` の音域情報を更新してください。',
   '> `reports/range-demand.csv` に Analytics の需要件数を入れると、リクエストが多い曲ほど上位になります。',
   '',
   '## 集計',
   '',
-  `- 登録曲総数: ${SONGS.length}曲`,
-  `- 音域登録済み: ${registeredCount}曲`,
+  `- 統合検索カタログ総数: ${SONGS.length}曲`,
+  `- 音域データあり: ${registeredCount}曲`,
   `- 音域未登録: ${missingSongs.length}曲`,
   `- 音域未登録アーティスト数: ${artistGroups.length}`,
   `- 需要データあり: ${demandedSongs.length}曲`,

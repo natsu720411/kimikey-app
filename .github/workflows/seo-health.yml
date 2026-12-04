@@ -72,5 +72,7 @@ jobs:
             reports/seo-opportunities.md
             reports/seo-auto-fix.json
             reports/google-seo-weekly.md
+            reports/google-seo-opportunities.json
+            reports/discovery-upgrades.json
           retention-days: 14
           if-no-files-found: warn
