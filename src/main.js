@@ -1,5 +1,7 @@
 import './style.css'
 import { initKaraokeExtras } from './karaoke-extras.js'
+import {validateManualRanges} from './manual-range.js'
+import {PRACTICE_STEPS,loadChallenge,completeChallengeDay,canCompleteChallenge,resetChallenge} from './practice-challenge.js'
 import { loadKaraokeNotes, saveKaraokeNote, removeKaraokeNote, karaokeNotesCsv } from './karaoke-notes.js'
 import {
   calculateSongKey,
@@ -128,6 +130,8 @@ for (
     black: isBlackKey(midi)
   })
 }
+
+const manualPitchOptions = '<option value="">未設定</option>' + keys.map(key=>`<option value="${key.midi}">${key.name}</option>`).join('')
 
 const whiteKeys =
   keys.filter(
@@ -575,6 +579,23 @@ app.innerHTML = `
 
   </section>
 
+
+  <!-- マイクを使わない音域登録 -->
+  <details id="manualRangePanel" class="collapsible-panel">
+    <summary>⌨️ マイクなしで音域を手入力 <span>タップして開く</span></summary>
+    <section class="manual-range-card" aria-labelledby="manualRangeHeading">
+      <h2 id="manualRangeHeading">音域の手入力</h2>
+      <p>音名が分かる場合に入力できます。登録すると以前の音域を上書きします。分からない場合はマイク測定をご利用ください。</p>
+      <div class="manual-range-grid">
+        <label>限界音域・最低音<select id="manualLimitLow">${manualPitchOptions}</select></label>
+        <label>限界音域・最高音<select id="manualLimitHigh">${manualPitchOptions}</select></label>
+        <label>快適音域・最低音<select id="manualComfortLow">${manualPitchOptions}</select></label>
+        <label>快適音域・最高音<select id="manualComfortHigh">${manualPitchOptions}</select></label>
+      </div>
+      <button id="applyManualRange" type="button">この音域を保存しておすすめ曲を見る</button>
+      <p id="manualRangeFeedback" role="status" aria-live="polite">最低音と最高音をセットで入力してください。どちらか一方の音域だけでも登録できます。</p>
+    </section>
+  </details>
 
   <!-- 測定結果 -->
 
@@ -4893,7 +4914,7 @@ function stopRangeMeasurement() {
   updateRangeKeys()
 
   saveRangeData()
-
+  syncManualRangeForm()
   renderRecommendations()
 
 
@@ -4995,7 +5016,7 @@ document.querySelector(
 localStorage.removeItem(
   RANGE_STORAGE_KEY
 )
-
+    syncManualRangeForm()
     resetQuickMeasurementUi()
     document.querySelector('#resultSummaryCard')?.classList.add('hidden')
 
@@ -5130,6 +5151,50 @@ if (new URLSearchParams(location.search).has('search')) {
   setTimeout(() => initializeSongCatalog(), 80)
 }
 
+function syncManualRangeForm() {
+  for(const [selector,value] of [
+    ['#manualLimitLow',limitLowestMidi],['#manualLimitHigh',limitHighestMidi],
+    ['#manualComfortLow',comfortLowestMidi],['#manualComfortHigh',comfortHighestMidi],
+  ]) {
+    const input=document.querySelector(selector)
+    if(input)input.value=value===null?'':String(value)
+  }
+}
+document.querySelector('#applyManualRange')?.addEventListener('click',()=>{
+  const feedback=document.querySelector('#manualRangeFeedback')
+  const value=selector=>document.querySelector(selector)?.value??''
+  let input
+  try {
+    input=validateManualRanges({
+      limitLow:value('#manualLimitLow'),limitHigh:value('#manualLimitHigh'),
+      comfortLow:value('#manualComfortLow'),comfortHigh:value('#manualComfortHigh')
+    })
+  } catch(error) {
+    feedback.textContent=error.message
+    return
+  }
+  if(measuringMode)stopRangeMeasurement()
+  else if(running)stopMicrophone()
+  limitLowestMidi=input.limitLowestMidi
+  limitHighestMidi=input.limitHighestMidi
+  comfortLowestMidi=input.comfortLowestMidi
+  comfortHighestMidi=input.comfortHighestMidi
+  confirmedNotes.clear()
+  for(const [selector,midi] of [
+    ['#limitLowestNote',limitLowestMidi],['#limitHighestNote',limitHighestMidi],
+    ['#comfortLowestNote',comfortLowestMidi],['#comfortHighestNote',comfortHighestMidi],
+  ]) document.querySelector(selector).textContent=midi===null?'---':midiToNoteName(midi)
+  updateRangeKeys()
+  saveRangeData()
+  renderRecommendations()
+  renderResultSummary()
+  if(selectedSong)showSongAnalysis(selectedSong)
+  syncManualRangeForm()
+  feedback.textContent='手入力の音域を保存しました。おすすめ曲と曲診断に反映します。'
+  trackUsageEvent('manual_range_saved')
+  initializeSongCatalog()
+})
+
 document.querySelector('#quickMeasureButton')?.addEventListener('click', startQuickMeasurement)
 
 document.querySelector('#shareRangeResult')?.addEventListener('click', shareRangeResult)
@@ -5206,6 +5271,7 @@ if (restoredRange) {
 
   updateSavedRangeDisplay()
   renderResultSummary()
+  syncManualRangeForm()
 
 } else {
 
