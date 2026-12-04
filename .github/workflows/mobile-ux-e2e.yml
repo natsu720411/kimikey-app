@@ -1,0 +1,53 @@
+name: Mobile UX browser tests
+on:
+  push:
+    branches:
+      - main
+      - feat/kimikey-six-ux-growth-fixes-20261205
+    paths:
+      - '.github/workflows/mobile-ux-e2e.yml'
+      - 'playwright.mobile.config.cjs'
+      - 'scripts/e2e/**'
+      - 'src/main.js'
+      - 'src/manual-range.js'
+      - 'src/practice-challenge.js'
+      - 'src/song-search.js'
+      - 'package.json'
+  workflow_dispatch:
+  schedule:
+    # Saturday 10:30 JST
+    - cron: '30 1 * * 6'
+permissions:
+  contents: read
+concurrency:
+  group: kimikey-mobile-e2e
+  cancel-in-progress: false
+jobs:
+  browser-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Install Playwright (CI-only without lockfile edits)
+        run: npm install --no-save --package-lock=false @playwright/test@1.65.2
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run mobile Chromium end-to-end tests
+        run: npx playwright test --config=playwright.mobile.config.cjs
+        env:
+          CI: 'true'
+      - name: Upload failure screenshots and traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kimikey-mobile-browser-failures
+          path: |
+            test-results
+            playwright-report
+          retention-days: 7
+          if-no-files-found: ignore
