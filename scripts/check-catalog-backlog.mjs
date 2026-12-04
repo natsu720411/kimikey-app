@@ -12,5 +12,6 @@ for(const id of expected){
   if(!song||!Number.isFinite(song.minMidi)||!Number.isFinite(song.maxMidi))throw Error('Sourced range missing from backlog: '+id)
   verified++
 }
-const missing=UI_SONGS.filter(s=>!Number.isFinite(s.minMidi)||!Number.isFinite(s.maxMidi))
+const missing=UI_SONGS.filter(s=>s.rangeVerified!==true||!/^https:\/\//.test(s.rangeSource||'')||!Number.isFinite(s.minMidi)||!Number.isFinite(s.maxMidi))
+if(missing.length!==UI_SONGS.length-verified)throw Error('Backlog must include every unsourced catalog song')
 console.log('Catalog backlog check passed: '+UI_SONGS.length+' unique, '+verified+' sourced, '+missing.length+' without range')
