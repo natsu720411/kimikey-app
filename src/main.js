@@ -23,6 +23,8 @@ import {
   yinPitchDetection,
   getSmoothedFrequency,
   frequencyHistory,
+  estimatePitchConfidence,
+  pitchQualityFeedback,
 } from './pitch-detection.js'
 import {
   createMicrophoneInput,
@@ -387,6 +389,7 @@ app.innerHTML = `
       ノイズ軽減を使う（騒がしい場所向け）
     </label>
     <p class="mic-help">静かな部屋で音程が不安定な場合はオフにしてください。変更は次のマイク開始時から反映します。</p>
+    <output id="pitchQualityStatus" role="status" aria-live="polite" class="pitch-quality-status">音程の安定度はマイク開始後に表示します</output>
 
   </section>
   </details>
@@ -1232,6 +1235,7 @@ const RECENT_STORAGE_KEY = 'kimikey-recent-songs-v1'
 const QUICK_MEASURE_SECONDS = 12
 
 let lastPitchAnalysisAt = 0
+let lastQualityFeedbackAt = 0
 const PITCH_ANALYSIS_INTERVAL_MS = 48
 let microphoneStarting = false
 
@@ -4349,8 +4353,19 @@ function detectPitch() {
     )
 
 
+  const pitchConfidence = frequency > 0
+    ? estimatePitchConfidence(buffer, audioContext.sampleRate, frequency)
+    : 0
+  if (frameTime - lastQualityFeedbackAt > 300) {
+    const quality = document.querySelector('#pitchQualityStatus')
+    if (quality) quality.textContent = frequency > 0
+      ? pitchQualityFeedback(pitchConfidence)
+      : (rms < micThreshold ? '声を出すと音程の安定度を表示します' : '音程を認識できません。周囲の音を減らしてください')
+    lastQualityFeedbackAt = frameTime
+  }
+
   if (
-    frequency > 0
+    frequency > 0 && pitchConfidence >= 0.33
   ) {
 
     const now =
@@ -4484,6 +4499,7 @@ async function startMicrophone() {
     lastValidPitchTime =
       performance.now()
     lastPitchAnalysisAt = 0
+    lastQualityFeedbackAt = 0
 
     voiceCandidateStart = null
     lastRawMidi = null
@@ -4556,6 +4572,8 @@ function stopMicrophoneInput() {
   microphone = null
   analyser = null
   lastPitchAnalysisAt = 0
+  const quality = document.querySelector('#pitchQualityStatus')
+  if (quality) quality.textContent = 'マイク停止中'
 
   clearCurrentNote()
 

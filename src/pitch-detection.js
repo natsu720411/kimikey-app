@@ -80,3 +80,25 @@ export function getSmoothedFrequency(frequency) {
   const sorted = [...frequencyHistory].sort((a, b) => a - b)
   return sorted[Math.floor(sorted.length / 2)]
 }
+
+
+// Normalized periodicity quality from the live waveform. No audio leaves the device.
+export function estimatePitchConfidence(buffer,sampleRate,frequency){
+  if(!buffer||buffer.length<1024||!Number.isFinite(sampleRate)||!Number.isFinite(frequency)||frequency<=0)return 0
+  const lag=Math.round(sampleRate/frequency)
+  if(lag<2||lag>=buffer.length/2)return 0
+  let diff=0,power=0
+  const step=Math.max(1,Math.floor((buffer.length-lag)/1024))
+  for(let i=0;i+lag<buffer.length;i+=step){
+    const a=buffer[i],b=buffer[i+lag]
+    diff+=(a-b)*(a-b)
+    power+=a*a+b*b
+  }
+  if(power<1e-7)return 0
+  return Math.max(0,Math.min(1,1-diff/power))
+}
+export function pitchQualityFeedback(confidence){
+  if(confidence>=.8)return '音程が安定しています'
+  if(confidence>=.45)return '音程に少し揺れがあります。声を伸ばしてください'
+  return '周囲の音や声の揺れが大きいため、静かな場所でお試しください'
+}
