@@ -2,28 +2,6 @@
 // NO predicted vocal ranges: confirm each min/max from a song-specific source before adding range data.
 export const TRENDING_SONGS_20261205 = [
   {
-    "artist": "EBiDAN",
-    "title": "Yes! 東京",
-    "year": 2026,
-    "rangeVerified": false,
-    "catalogOnly": true,
-    "chartType": "hot100",
-    "chartRank": 1,
-    "chartSource": "https://www.billboard-japan.com/charts/detail?a=hot100&day=07&month=12&year=2026",
-    "chartDate": "2026-12-02"
-  },
-  {
-    "artist": "Ayumu Imazu",
-    "title": "結び",
-    "year": 2026,
-    "rangeVerified": false,
-    "catalogOnly": true,
-    "chartType": "hot100",
-    "chartRank": 2,
-    "chartSource": "https://www.billboard-japan.com/charts/detail?a=hot100&day=07&month=12&year=2026",
-    "chartDate": "2026-12-02"
-  },
-  {
     "artist": "ENHYPEN",
     "title": "I Want You",
     "year": 2026,
@@ -154,5 +132,27 @@ export const TRENDING_SONGS_20261205 = [
     "chartRank": 1,
     "chartSource": "https://www.oricon.co.jp/music/rankinglab/st/2026-12-07/",
     "chartDate": "2026-12-07"
+  },
+  {
+    "artist": "BEYOOOOONDS",
+    "title": "勝利のセンタク",
+    "year": 2026,
+    "rangeVerified": false,
+    "catalogOnly": true,
+    "chartType": "single-release",
+    "chartRank": 3,
+    "chartSource": "https://www.billboard-japan.com/d_news/detail/167909/2",
+    "chartDate": "2026-12-02"
+  },
+  {
+    "artist": "supercell",
+    "title": "夜と青",
+    "year": 2026,
+    "rangeVerified": false,
+    "catalogOnly": true,
+    "chartType": "hotshot",
+    "chartRank": 9,
+    "chartSource": "https://www.billboard-japan.com/charts/detail?a=HotShotSongs&day=07&month=12&year=2026",
+    "chartDate": "2026-12-02"
   }
 ]

@@ -21,7 +21,9 @@ for(const s of latest){
   throw Error('Unsafe chart song: '+key(s))
  seen.add(id)
 }
-const chartLabel=s=>s.chartType==='hot100'?'Billboard JAPAN Hot 100・12月2日公開／'+s.chartRank+'位'
+const chartLabel=s=>s.chartType==='single-release'?'Billboard週間シングル・11月25日発売の両A面シングルが'+s.chartRank+'位'
+ :s.chartType==='hotshot'?'Billboard JAPAN Hot Shot Songs・12月2日公開／'+s.chartRank+'位'
+ :s.chartType==='hot100'?'Billboard JAPAN Hot 100・12月2日公開／'+s.chartRank+'位'
  :s.chartType==='streaming'?'オリコン週間ストリーミング・12月7日付／'+s.chartRank+'位'
  :'Billboard先ヨミ・12月4日公開／暫定'+s.chartRank+'位'
 const cards=latest.map(s=>
@@ -40,6 +42,9 @@ const html='<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta nam
  '<p class="lead">12月2日公開のBillboard JAPAN Hot 100、12月7日付オリコン週間ストリーミング、12月4日の速報から未登録曲を選びました。</p>'+
  '<p class="note">今回の14曲はすべて<strong>曲名検索に対応</strong>しています。最低音・最高音は出典がないため推測せず「音域未確認」と表示します。INI「Present」は2025年発表ですが、現在の再ヒット曲として収録。速報の暫定順位は週間確定順位ではありません。</p>'+
  '<ul>'+cards+'</ul>'+
+ '<h2>すでにキミキーに登録済みの人気曲</h2>'+
+ '<p>今回のランキング上位では、Ayumu Imazu「結び」とEBiDAN「Yes! 東京」は既存の曲データがあるため重複追加していません。<a href="/?search='+encodeURIComponent('Ayumu Imazu 結び')+'">「結び」を検索</a>／<a href="/?search='+encodeURIComponent('Yes! 東京')+'">「Yes! 東京」を検索</a></p>'+
+
  '<p><a href="/">音域を測定する</a> ・ <a href="/song-range-index/">音域確認済み曲を探す</a> ・ <a href="/latest-chart-songs/">11月の追加曲を見る</a></p>'+
  '</article></main></body></html>'
 const dir=path.join(pub,'trending-songs-202612')
