@@ -35,3 +35,11 @@
 公式ドキュメント：https://developers.google.com/webmaster-tools/v1/searchanalytics/query
 https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/properties/runReport
 https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets
+
+## 2026年12月の改善：新しいレポートと検索UI
+
+GitHub Actionsの週次Artifactには、Google公式APIから取得した実データだけを用いた `google-seo-opportunities.json` を含めます。`currentWindow` と `previousWindow`、全体指標、クエリ・ページ・クエリ×ページごとの改善候補を比較できます。以前の `seo-opportunities.md` は2026年11月24日の手動スナップショットで、最新の意思決定には使用しません。毎週最新のJSONを優先してください。
+
+`seo-audit.json` は全HTMLページの静的内部リンク、重複タイトル、サイトマップ漏れと不正URLを調査します。`range-backlog.md` と `.csv` は統合曲カタログ全体を対象に、音域データが未登録の曲を整理します。検出した疑義があっても、出典が確認できない音域や効果測定中のSEO本文を勝手に書き換えません。
+
+GA4のイベント数も必要な場合は、GitHub Actions Variables に数字の `GA4_PROPERTY_ID` を設定し、サービスアカウントにそのGA4プロパティの閲覧者権限を付与してください。**Search Console側の連携だけではGA4は取得されません。**

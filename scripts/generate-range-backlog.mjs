@@ -1,7 +1,8 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { SONGS } from '../src/songs.js'
+import { SONGS } from '../src/songs-ui.js'
+import { VERIFIED_RANGE_ALL } from '../src/songs-verified-all.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -9,11 +10,11 @@ const rootDir = path.resolve(__dirname, '..')
 const reportsDir = path.join(rootDir, 'reports')
 const demandFilePath = path.join(reportsDir, 'range-demand.csv')
 
+const verifiedKeys = new Set(VERIFIED_RANGE_ALL.map(song => song.artist+'\u0000'+song.title))
 function hasRangeData(song) {
-  return (
-    Number.isFinite(song.minMidi) &&
-    Number.isFinite(song.maxMidi)
-  )
+  // Use the vetted batch registry as the authority; old numeric estimates are not yet validated.
+  return verifiedKeys.has(song.artist+'\u0000'+song.title) &&
+    Number.isFinite(song.minMidi) && Number.isFinite(song.maxMidi)
 }
 
 function normalizeKey(artist, title) {
@@ -231,18 +232,18 @@ const artistGroups = [...artistMap.entries()].sort(
 const demandedSongs = missingSongs.filter(song => song.requestCount > 0)
 
 const markdownLines = [
-  '# キミキー 音域未登録曲バックログ',
+  '# キミキー 音域未登録・出典未確認曲バックログ',
   '',
   '> このファイルは `npm run report:ranges` で自動生成されます。',
-  '> 曲の最低音・最高音は推測で入力せず、信頼できる情報源で確認してから `src/songs.js` を更新してください。',
+  '> 曲の最低音・最高音は推測で入力せず、信頼できる曲単位の出典で確認後、適切な `src/songs-verified-batch-*.js` の音域情報を更新してください。',
   '> `reports/range-demand.csv` に Analytics の需要件数を入れると、リクエストが多い曲ほど上位になります。',
   '',
   '## 集計',
   '',
-  `- 登録曲総数: ${SONGS.length}曲`,
-  `- 音域登録済み: ${registeredCount}曲`,
-  `- 音域未登録: ${missingSongs.length}曲`,
-  `- 音域未登録アーティスト数: ${artistGroups.length}`,
+  `- 統合検索カタログ総数: ${SONGS.length}曲`,
+  `- 音域データあり: ${registeredCount}曲`,
+  `- 音域未登録・出典未確認: ${missingSongs.length}曲`,
+  `- 音域未登録・出典未確認アーティスト数: ${artistGroups.length}`,
   `- 需要データあり: ${demandedSongs.length}曲`,
   '',
 ]
@@ -262,7 +263,7 @@ if (demandedSongs.length > 0) {
 markdownLines.push('## アーティスト別', '')
 
 if (artistGroups.length === 0) {
-  markdownLines.push('音域未登録曲はありません。', '')
+  markdownLines.push('音域未登録・出典未確認曲はありません。', '')
 } else {
   for (const [artist, artistSongs] of artistGroups) {
     const artistRequests = artistSongs.reduce(
@@ -299,7 +300,7 @@ missingSongs.forEach((song, index) => {
     song.requestCount,
     song.artist,
     song.title,
-    '音域未登録',
+    '音域未登録・出典未確認',
   ])
 })
 
@@ -331,7 +332,7 @@ const tableRows = missingSongs
         <td class="requests">${song.requestCount}</td>
         <td>${htmlEscape(song.artist)}</td>
         <td>${htmlEscape(song.title)}</td>
-        <td><span class="status">音域未登録</span></td>
+        <td><span class="status">音域未登録・出典未確認</span></td>
         <td>
           <div class="actions">
             <a
@@ -363,7 +364,7 @@ const htmlText = `<!doctype html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>キミキー 音域未登録曲バックログ</title>
+  <title>キミキー 音域未登録・出典未確認曲バックログ</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -558,7 +559,7 @@ const htmlText = `<!doctype html>
 </head>
 <body>
   <main>
-    <h1>キミキー 音域未登録曲バックログ</h1>
+    <h1>キミキー 音域未登録・出典未確認曲バックログ</h1>
     <p class="note">
       音域データを追加する順番を決めるためのローカル管理画面です。<br />
       requests が多い曲ほど、実際のユーザー需要が高い候補です。<br />
@@ -568,7 +569,7 @@ const htmlText = `<!doctype html>
     <section class="stats">
       <div class="card">登録曲総数<strong>${SONGS.length}</strong></div>
       <div class="card">音域登録済み<strong>${registeredCount}</strong></div>
-      <div class="card">音域未登録<strong>${missingSongs.length}</strong></div>
+      <div class="card">音域未登録・出典未確認<strong>${missingSongs.length}</strong></div>
       <div class="card">需要データあり<strong>${demandedSongs.length}</strong></div>
     </section>
 
@@ -815,7 +816,7 @@ await Promise.all([
 console.log('🎵 音域バックログを生成しました')
 console.log(`登録曲総数: ${SONGS.length}曲`)
 console.log(`音域登録済み: ${registeredCount}曲`)
-console.log(`音域未登録: ${missingSongs.length}曲`)
+console.log(`音域未登録・出典未確認: ${missingSongs.length}曲`)
 console.log(`需要データあり: ${demandedSongs.length}曲`)
 console.log('入力: reports/range-demand.csv')
 console.log('出力: reports/range-backlog.md')

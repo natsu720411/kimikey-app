@@ -38,6 +38,8 @@ jobs:
       - run: npm ci
       - name: Generate and inspect site
         run: npm run build
+      - name: Update consolidated range backlog
+        run: npm run seo:backlog
       - name: Check Google authentication
         id: google
         env:
@@ -72,5 +74,9 @@ jobs:
             reports/seo-opportunities.md
             reports/seo-auto-fix.json
             reports/google-seo-weekly.md
+            reports/google-seo-opportunities.json
+            reports/discovery-upgrades.json
+            reports/range-backlog.md
+            reports/range-backlog.csv
           retention-days: 14
           if-no-files-found: warn
