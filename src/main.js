@@ -289,6 +289,25 @@ app.innerHTML = `
   </section>
   </details>
 
+  <!-- 自分のペースで続ける7日間の音程練習 -->
+  <details id="pitchChallengePanel" class="collapsible-panel pitch-challenge-panel">
+    <summary>📅 7日間の音程練習チャレンジ <span>進捗を見る</span></summary>
+    <section class="pitch-challenge-card" aria-labelledby="pitchChallengeHeading">
+      <h2 id="pitchChallengeHeading">7日間・音程安定チャレンジ</h2>
+      <p>無理のない高さで、1日数分の音程練習。練習した日に自分で記録します。録音データは保存しません。</p>
+      <progress id="pitchChallengeProgress" value="0" max="7" aria-label="練習達成日数"></progress>
+      <p id="pitchChallengeCount">0 / 7日完了</p>
+      <h3 id="pitchChallengeTask">Day 1：好きな音を1つ伸ばす</h3>
+      <p id="pitchChallengeDescription"></p>
+      <div class="pitch-challenge-actions">
+        <button id="pitchChallengeOpenPractice" type="button">ピッチ練習を開く</button>
+        <button id="pitchChallengeComplete" type="button">今日の練習を記録する</button>
+        <button id="pitchChallengeReset" type="button">進捗をリセット</button>
+      </div>
+      <p id="pitchChallengeFeedback" role="status" aria-live="polite">練習後に記録してください（端末の日付で1日1回）。</p>
+    </section>
+  </details>
+
   <!-- 音程グラフ -->
 
   <details class="collapsible-panel">
@@ -5193,6 +5212,46 @@ document.querySelector('#applyManualRange')?.addEventListener('click',()=>{
   trackUsageEvent('manual_range_saved')
   initializeSongCatalog()
 })
+
+function renderPitchChallenge() {
+  const entries=loadChallenge()
+  const done=entries.length
+  const bar=document.querySelector('#pitchChallengeProgress')
+  if(bar)bar.value=done
+  document.querySelector('#pitchChallengeCount').textContent=done+' / 7日完了'
+  const step=PRACTICE_STEPS[Math.min(done,PRACTICE_STEPS.length-1)]
+  document.querySelector('#pitchChallengeTask').textContent=done===7?'🎉 7日間のチャレンジ達成！':step.title
+  document.querySelector('#pitchChallengeDescription').textContent=done===7?
+    'お疲れさまでした。無理のないペースで続けてください。':step.detail
+  const button=document.querySelector('#pitchChallengeComplete')
+  if(button) {
+    const allowed=canCompleteChallenge(entries)
+    button.disabled=!allowed
+    button.textContent=done===7?'7日間達成！':allowed?'今日の練習を記録する':'今日の分は記録済み'
+  }
+}
+document.querySelector('#pitchChallengeComplete')?.addEventListener('click',()=>{
+  const result=completeChallengeDay()
+  document.querySelector('#pitchChallengeFeedback').textContent=result.saved?
+    '今日の練習を記録しました。次の練習は明日以降です。':
+    '今日は記録済み、または7日間を達成済みです。'
+  if(result.saved)trackUsageEvent('pitch_challenge_day_complete',{day_number:result.completed})
+  renderPitchChallenge()
+})
+document.querySelector('#pitchChallengeOpenPractice')?.addEventListener('click',()=>{
+  const panel=document.querySelector('#pitchPracticePanel')
+  if(panel) {
+    panel.open=true
+    panel.scrollIntoView({behavior:'smooth',block:'center'})
+  }
+})
+document.querySelector('#pitchChallengeReset')?.addEventListener('click',()=>{
+  if(!confirm('7日間の練習記録を最初からやり直しますか？'))return
+  const success=resetChallenge()
+  document.querySelector('#pitchChallengeFeedback').textContent=success?'進捗をリセットしました。':'リセットできませんでした。'
+  renderPitchChallenge()
+})
+renderPitchChallenge()
 
 document.querySelector('#quickMeasureButton')?.addEventListener('click', startQuickMeasurement)
 

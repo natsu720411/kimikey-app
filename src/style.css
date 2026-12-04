@@ -2505,3 +2505,14 @@ h1 {
 @media(max-width:560px){.manual-range-grid{grid-template-columns:1fr}.manual-range-card{padding:12px}}
 
 .recommendation-cta{font-weight:700;font-size:.86rem;text-decoration:underline;color:#235a99;display:inline-block;margin-top:6px}
+
+/* Local-only seven-day practice challenge */
+.pitch-challenge-card{margin:12px 0;padding:16px;background:#f7f9ff;border:1px solid #d6dfef;border-radius:14px;line-height:1.6}
+.pitch-challenge-card h2{font-size:1.16rem;margin:0 0 7px}
+.pitch-challenge-card h3{font-size:1.05rem;margin:12px 0 5px}
+.pitch-challenge-card progress{width:100%;height:18px;accent-color:#4a75b4}
+.pitch-challenge-actions{display:flex;flex-wrap:wrap;gap:9px}
+.pitch-challenge-actions button{font:inherit;font-weight:650;min-height:44px;padding:9px 13px;border-radius:9px;border:1px solid #99b3d9;background:#e9f1ff;color:#244b83;cursor:pointer}
+.pitch-challenge-actions button:disabled{opacity:.6;cursor:default}
+#pitchChallengeFeedback{font-size:.86rem;min-height:1.8em}
+@media(max-width:560px){.pitch-challenge-card{padding:12px}}
