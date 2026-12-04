@@ -27,7 +27,7 @@ const root = path.resolve(
   '..'
 )
 
-const EXPECTED_VERIFIED_COUNT = 1881
+const EXPECTED_VERIFIED_COUNT = 1886
 const validLabel = /^(low|mid1|mid2|hi|hihi)[A-G](?:#)?$/
 
 const bandStartMidi = {
@@ -147,6 +147,9 @@ const hubs = [
   'popular-song-ranges-26',
   'popular-song-ranges-27',
   'popular-song-ranges-28',
+  'popular-song-ranges-29',
+  'popular-song-ranges-30',
+  'popular-song-ranges-31',
 ]
 
 for (const hub of hubs) {
@@ -601,5 +604,5 @@ if (!songRangeIndexHtml.includes('/highest-note-songs/')) {
 }
 
 console.log(
-  `✅ Expanded catalog check passed: ${EXPECTED_VERIFIED_COUNT} verified ranges, 28 SEO hubs + crawl/range architecture, expanded search catalog present, range ordering and app-data mapping OK`
+  `✅ Expanded catalog check passed: ${EXPECTED_VERIFIED_COUNT} verified ranges, 31 SEO hubs + crawl/range architecture, expanded search catalog present, range ordering and app-data mapping OK`
 )
