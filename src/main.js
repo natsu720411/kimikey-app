@@ -1006,7 +1006,7 @@ app.innerHTML = `
       id="songSearchResults"
       class="song-search-results"
     ></div>
-    <details class="song-request-panel">
+    <details id="songRequestPanel" class="song-request-panel">
       <summary>見つからない曲の音域をリクエストする</summary>
       <p>リクエストはGitHubのフォームに送信できます（GitHubログインが必要）。個人情報や録音は記入しないでください。</p>
       <div class="song-request-form">

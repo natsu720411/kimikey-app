@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 
 SITE="https://kimikey-app.vercel.app/"
 HOST="kimikey-app.vercel.app"
-EVENTS=("song_selected","song_range_requested","karaoke_setlist_add","pitch_practice_start","vocal_measurement_start","vocal_measurement_complete","quick_measurement_complete","karaoke_note_saved")
+EVENTS=("song_selected","song_search_no_results","manual_range_saved","pitch_challenge_day_complete","song_range_requested","karaoke_setlist_add","pitch_practice_start","vocal_measurement_start","vocal_measurement_complete","quick_measurement_complete","karaoke_note_saved")
 TOOLS={"/":"音域測定・曲検索"}
 def windows(today=None):
     today=today or datetime.now(ZoneInfo("Asia/Tokyo")).date()
