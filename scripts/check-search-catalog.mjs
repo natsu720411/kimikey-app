@@ -7,9 +7,9 @@ import { CATALOG_500_2_SONGS } from '../src/songs-catalog-500-2.js'
 
 const key = song => `${song.artist}\u0000${song.title}`
 
-if (CATALOG_500_2_SONGS.length !== 550) {
+if (CATALOG_500_2_SONGS.length !== 565) {
   throw new Error(
-    `Expected 550 second-catalog entries, got ${CATALOG_500_2_SONGS.length}`
+    `Expected 565 second-catalog entries (550 original + 15 TikTok), got ${CATALOG_500_2_SONGS.length}`
   )
 }
 
@@ -59,5 +59,5 @@ fs.writeFileSync(
 )
 
 console.log(
-  `✅ Search catalog expansion passed: 550 candidates, ${netAdded} net-new unique songs, ${afterKeys.size} searchable unique songs in base + catalogs`
+  `✅ Search catalog expansion passed: ${CATALOG_500_2_SONGS.length} candidates, ${netAdded} net-new unique songs, ${afterKeys.size} searchable unique songs in base + catalogs`
 )
