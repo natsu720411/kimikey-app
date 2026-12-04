@@ -2,6 +2,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { SONGS } from '../src/songs-ui.js'
+import { VERIFIED_RANGE_ALL } from '../src/songs-verified-all.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -9,15 +10,11 @@ const rootDir = path.resolve(__dirname, '..')
 const reportsDir = path.join(rootDir, 'reports')
 const demandFilePath = path.join(reportsDir, 'range-demand.csv')
 
+const verifiedKeys = new Set(VERIFIED_RANGE_ALL.map(song => song.artist+'\u0000'+song.title))
 function hasRangeData(song) {
-  // Unsourced numeric values are not a verified vocal range and must stay in the research queue.
-  return (
-    song.rangeVerified === true &&
-    typeof song.rangeSource === 'string' &&
-    /^https:\/\//.test(song.rangeSource) &&
-    Number.isFinite(song.minMidi) &&
-    Number.isFinite(song.maxMidi)
-  )
+  // Use the vetted batch registry as the authority; old numeric estimates are not yet validated.
+  return verifiedKeys.has(song.artist+'\u0000'+song.title) &&
+    Number.isFinite(song.minMidi) && Number.isFinite(song.maxMidi)
 }
 
 function normalizeKey(artist, title) {
