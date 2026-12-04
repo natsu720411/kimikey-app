@@ -1,5 +1,7 @@
 import './style.css'
 import { initKaraokeExtras } from './karaoke-extras.js'
+import {validateManualRanges} from './manual-range.js'
+import {PRACTICE_STEPS,loadChallenge,completeChallengeDay,canCompleteChallenge,resetChallenge} from './practice-challenge.js'
 import { loadKaraokeNotes, saveKaraokeNote, removeKaraokeNote, karaokeNotesCsv } from './karaoke-notes.js'
 import {
   calculateSongKey,
@@ -128,6 +130,8 @@ for (
     black: isBlackKey(midi)
   })
 }
+
+const manualPitchOptions = '<option value="">未設定</option>' + keys.map(key=>`<option value="${key.midi}">${key.name}</option>`).join('')
 
 const whiteKeys =
   keys.filter(
@@ -283,6 +287,25 @@ app.innerHTML = `
     </div>
 
   </section>
+  </details>
+
+  <!-- 自分のペースで続ける7日間の音程練習 -->
+  <details id="pitchChallengePanel" class="collapsible-panel pitch-challenge-panel">
+    <summary>📅 7日間の音程練習チャレンジ <span>進捗を見る</span></summary>
+    <section class="pitch-challenge-card" aria-labelledby="pitchChallengeHeading">
+      <h2 id="pitchChallengeHeading">7日間・音程安定チャレンジ</h2>
+      <p>無理のない高さで、1日数分の音程練習。練習した日に自分で記録します。録音データは保存しません。</p>
+      <progress id="pitchChallengeProgress" value="0" max="7" aria-label="練習達成日数"></progress>
+      <p id="pitchChallengeCount">0 / 7日完了</p>
+      <h3 id="pitchChallengeTask">Day 1：好きな音を1つ伸ばす</h3>
+      <p id="pitchChallengeDescription"></p>
+      <div class="pitch-challenge-actions">
+        <button id="pitchChallengeOpenPractice" type="button">ピッチ練習を開く</button>
+        <button id="pitchChallengeComplete" type="button">今日の練習を記録する</button>
+        <button id="pitchChallengeReset" type="button">進捗をリセット</button>
+      </div>
+      <p id="pitchChallengeFeedback" role="status" aria-live="polite">練習後に記録してください（端末の日付で1日1回）。</p>
+    </section>
   </details>
 
   <!-- 音程グラフ -->
@@ -575,6 +598,23 @@ app.innerHTML = `
 
   </section>
 
+
+  <!-- マイクを使わない音域登録 -->
+  <details id="manualRangePanel" class="collapsible-panel">
+    <summary>⌨️ マイクなしで音域を手入力 <span>タップして開く</span></summary>
+    <section class="manual-range-card" aria-labelledby="manualRangeHeading">
+      <h2 id="manualRangeHeading">音域の手入力</h2>
+      <p>音名が分かる場合に入力できます。登録すると以前の音域を上書きします。分からない場合はマイク測定をご利用ください。</p>
+      <div class="manual-range-grid">
+        <label>限界音域・最低音<select id="manualLimitLow">${manualPitchOptions}</select></label>
+        <label>限界音域・最高音<select id="manualLimitHigh">${manualPitchOptions}</select></label>
+        <label>快適音域・最低音<select id="manualComfortLow">${manualPitchOptions}</select></label>
+        <label>快適音域・最高音<select id="manualComfortHigh">${manualPitchOptions}</select></label>
+      </div>
+      <button id="applyManualRange" type="button">この音域を保存しておすすめ曲を見る</button>
+      <p id="manualRangeFeedback" role="status" aria-live="polite">最低音と最高音をセットで入力してください。どちらか一方の音域だけでも登録できます。</p>
+    </section>
+  </details>
 
   <!-- 測定結果 -->
 
@@ -966,7 +1006,7 @@ app.innerHTML = `
       id="songSearchResults"
       class="song-search-results"
     ></div>
-    <details class="song-request-panel">
+    <details id="songRequestPanel" class="song-request-panel">
       <summary>見つからない曲の音域をリクエストする</summary>
       <p>リクエストはGitHubのフォームに送信できます（GitHubログインが必要）。個人情報や録音は記入しないでください。</p>
       <div class="song-request-form">
@@ -1783,6 +1823,7 @@ function renderRecommendations() {
 
       card.className =
         'song-card'
+      card.setAttribute('aria-label',song.title+' / '+song.artist+' を診断する')
 
       card.href =
         getSongPageHref(song)
@@ -1812,6 +1853,7 @@ function renderRecommendations() {
             ${badgeText}
           </small>
           <small class="recommendation-reason">${rangeReason}</small>
+          <span class="recommendation-cta">タップして曲診断 →</span>
 
         </div>
 
@@ -1836,10 +1878,9 @@ function renderRecommendations() {
         'click',
         event => {
           event.preventDefault()
-
-          showSongAnalysis(
-            song
-          )
+          trackUsageEvent('song_selected',{source:'recommendations',
+            range_available: song.rangeVerified===true?'yes':'reference'})
+          showSongAnalysis(song)
         }
       )
 
@@ -3766,20 +3807,7 @@ document.querySelector(
 updateSensitivity(5)
 
 
-// ==========================================
-// 曲紹介ページから引き継いだ曲を、保存音域の読み込み後に診断
-const linkedSongId =
-  new URLSearchParams(window.location.search).get('song')
-
-const linkedSong =
-  SONGS.find(song => String(song.id) === linkedSongId)
-
-if (linkedSong) {
-  showSongAnalysis(linkedSong)
-}
-
-
-// ==========================================
+// 曲ページからの指定曲は、カタログ読み込み完了後に開きます。
 
 // オクターブボタン
 // ==========================================
@@ -4893,7 +4921,7 @@ function stopRangeMeasurement() {
   updateRangeKeys()
 
   saveRangeData()
-
+  syncManualRangeForm()
   renderRecommendations()
 
 
@@ -4995,7 +5023,7 @@ document.querySelector(
 localStorage.removeItem(
   RANGE_STORAGE_KEY
 )
-
+    syncManualRangeForm()
     resetQuickMeasurementUi()
     document.querySelector('#resultSummaryCard')?.classList.add('hidden')
 
@@ -5110,6 +5138,16 @@ async function initializeSongCatalog() {
       renderPersonalSongs()
       karaokeExtras.refresh()
       if (hasAnyRange()) renderRecommendations()
+      const linkedSongId = new URLSearchParams(window.location.search).get('song')
+      if(linkedSongId) {
+        const linkedSong=SONGS.find(song=>String(song.id)===linkedSongId)
+        if(linkedSong) {
+          showSongAnalysis(linkedSong)
+        } else {
+          const notice=document.querySelector('#songFilterSummary')
+          if(notice)notice.textContent='指定した曲が見つかりません。曲名で検索してください。'
+        }
+      }
     } catch (error) {
       console.error('Song catalog could not be loaded', error)
       if (results) results.textContent = '曲データを読み込めませんでした。通信環境を確認して再読み込みしてください。'
@@ -5122,13 +5160,98 @@ async function initializeSongCatalog() {
 const catalogInput = document.querySelector('#songSearch')
 if (catalogInput) catalogInput.disabled = true
 document.querySelector('#songSearchResults').textContent = '曲データを読み込み中...'
-if (new URLSearchParams(location.search).has('search')) {
+if (new URLSearchParams(location.search).has('search') ||
+    new URLSearchParams(location.search).has('song')) {
   initializeSongCatalog()
 } else if ('requestIdleCallback' in window) {
   window.requestIdleCallback(() => initializeSongCatalog(), {timeout: 900})
 } else {
   setTimeout(() => initializeSongCatalog(), 80)
 }
+
+function syncManualRangeForm() {
+  for(const [selector,value] of [
+    ['#manualLimitLow',limitLowestMidi],['#manualLimitHigh',limitHighestMidi],
+    ['#manualComfortLow',comfortLowestMidi],['#manualComfortHigh',comfortHighestMidi],
+  ]) {
+    const input=document.querySelector(selector)
+    if(input)input.value=value===null?'':String(value)
+  }
+}
+document.querySelector('#applyManualRange')?.addEventListener('click',()=>{
+  const feedback=document.querySelector('#manualRangeFeedback')
+  const value=selector=>document.querySelector(selector)?.value??''
+  let input
+  try {
+    input=validateManualRanges({
+      limitLow:value('#manualLimitLow'),limitHigh:value('#manualLimitHigh'),
+      comfortLow:value('#manualComfortLow'),comfortHigh:value('#manualComfortHigh')
+    })
+  } catch(error) {
+    feedback.textContent=error.message
+    return
+  }
+  if(measuringMode)stopRangeMeasurement()
+  else if(running)stopMicrophone()
+  limitLowestMidi=input.limitLowestMidi
+  limitHighestMidi=input.limitHighestMidi
+  comfortLowestMidi=input.comfortLowestMidi
+  comfortHighestMidi=input.comfortHighestMidi
+  confirmedNotes.clear()
+  for(const [selector,midi] of [
+    ['#limitLowestNote',limitLowestMidi],['#limitHighestNote',limitHighestMidi],
+    ['#comfortLowestNote',comfortLowestMidi],['#comfortHighestNote',comfortHighestMidi],
+  ]) document.querySelector(selector).textContent=midi===null?'---':midiToNoteName(midi)
+  updateRangeKeys()
+  saveRangeData()
+  renderRecommendations()
+  renderResultSummary()
+  if(selectedSong)showSongAnalysis(selectedSong)
+  syncManualRangeForm()
+  feedback.textContent='手入力の音域を保存しました。おすすめ曲と曲診断に反映します。'
+  trackUsageEvent('manual_range_saved')
+  initializeSongCatalog()
+})
+
+function renderPitchChallenge() {
+  const entries=loadChallenge()
+  const done=entries.length
+  const bar=document.querySelector('#pitchChallengeProgress')
+  if(bar)bar.value=done
+  document.querySelector('#pitchChallengeCount').textContent=done+' / 7日完了'
+  const step=PRACTICE_STEPS[Math.min(done,PRACTICE_STEPS.length-1)]
+  document.querySelector('#pitchChallengeTask').textContent=done===7?'🎉 7日間のチャレンジ達成！':step.title
+  document.querySelector('#pitchChallengeDescription').textContent=done===7?
+    'お疲れさまでした。無理のないペースで続けてください。':step.detail
+  const button=document.querySelector('#pitchChallengeComplete')
+  if(button) {
+    const allowed=canCompleteChallenge(entries)
+    button.disabled=!allowed
+    button.textContent=done===7?'7日間達成！':allowed?'今日の練習を記録する':'今日の分は記録済み'
+  }
+}
+document.querySelector('#pitchChallengeComplete')?.addEventListener('click',()=>{
+  const result=completeChallengeDay()
+  document.querySelector('#pitchChallengeFeedback').textContent=result.saved?
+    '今日の練習を記録しました。次の練習は明日以降です。':
+    '今日は記録済み、または7日間を達成済みです。'
+  if(result.saved)trackUsageEvent('pitch_challenge_day_complete',{day_number:result.completed})
+  renderPitchChallenge()
+})
+document.querySelector('#pitchChallengeOpenPractice')?.addEventListener('click',()=>{
+  const panel=document.querySelector('#pitchPracticePanel')
+  if(panel) {
+    panel.open=true
+    panel.scrollIntoView({behavior:'smooth',block:'center'})
+  }
+})
+document.querySelector('#pitchChallengeReset')?.addEventListener('click',()=>{
+  if(!confirm('7日間の練習記録を最初からやり直しますか？'))return
+  const success=resetChallenge()
+  document.querySelector('#pitchChallengeFeedback').textContent=success?'進捗をリセットしました。':'リセットできませんでした。'
+  renderPitchChallenge()
+})
+renderPitchChallenge()
 
 document.querySelector('#quickMeasureButton')?.addEventListener('click', startQuickMeasurement)
 
@@ -5206,6 +5329,7 @@ if (restoredRange) {
 
   updateSavedRangeDisplay()
   renderResultSummary()
+  syncManualRangeForm()
 
 } else {
 

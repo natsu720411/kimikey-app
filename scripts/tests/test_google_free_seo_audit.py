@@ -82,4 +82,10 @@ class TestAudit(unittest.TestCase):
         self.assertTrue(any(a["metric"]=="impressions" and a["scope"]=="site" for a in alerts))
         self.assertTrue(any(a["scope"]=="page" for a in alerts))
 
+    def test_ga4_event_names_include_manual_range_practice_and_missed_search(self):
+        from google_free_seo_audit import EVENTS
+        self.assertIn("song_search_no_results",EVENTS)
+        self.assertIn("manual_range_saved",EVENTS)
+        self.assertIn("pitch_challenge_day_complete",EVENTS)
+
 if __name__=="__main__":unittest.main()

@@ -23,6 +23,8 @@ export function initSongSearch({
 
   let artistListQuery = ''
   let initialSearchApplied = false
+  let noResultsTimer = null
+  let lastNoResultsQuery = ''
 
 
   function hasRangeData(song) {
@@ -734,6 +736,7 @@ export function initSongSearch({
   function renderSearchResults(
     searchText = ''
   ) {
+    clearTimeout(noResultsTimer)
     if (!initialSearchApplied) {
       initialSearchApplied = true
       const queryFromLink =
@@ -801,9 +804,28 @@ export function initSongSearch({
       container.innerHTML = `
         <div class="no-song">
           曲またはアーティストが見つかりません
+          <p><a href="#songRequestPanel">音域登録をリクエストする</a></p>
         </div>
       `
-
+      container.querySelector('a[href="#songRequestPanel"]')?.addEventListener('click',()=>{
+        const panel=document.querySelector('#songRequestPanel')
+        if(panel)panel.open=true
+      })
+      // Only send event counts and string length, NEVER raw search terms.
+      // Allow a user to finish typing before counting a genuinely missed search.
+      const normalizedQuery = normalizeSearchText(searchText)
+      if(normalizedQuery.length>=2) {
+        const reportKey=normalizedQuery+'|'+JSON.stringify(getFilterState())
+        noResultsTimer=setTimeout(()=>{
+          if(reportKey===lastNoResultsQuery)return
+          if(normalizeSearchText(input.value)!==normalizedQuery)return
+          lastNoResultsQuery=reportKey
+          trackAnalyticsEvent('song_search_no_results',{
+            query_length:Math.min(normalizedQuery.length,100),
+            filters_active:hasActiveFilters()?'yes':'no',
+          })
+        },900)
+      }
       return
     }
 
