@@ -1,5 +1,5 @@
 import './style.css'
-import { SONGS } from './songs-ui.js'
+import { initKaraokeExtras } from './karaoke-extras.js'
 import { loadKaraokeNotes, saveKaraokeNote, removeKaraokeNote, karaokeNotesCsv } from './karaoke-notes.js'
 import {
   calculateSongKey,
@@ -35,6 +35,10 @@ import {
   highlightCurrentNote,
   clearCurrentNote,
 } from './piano.js'
+
+// Defer the ~2,000-song catalog until after the first paint to keep microphone controls responsive.
+let SONGS = []
+let catalogInitialization = null
 
 function playTone(frequency) {
   return playPianoTone(frequency, { frequencyToMidi, midiToNoteName })
@@ -735,6 +739,19 @@ app.innerHTML = `
       <div id="karaokeSavedSongs" class="personal-song-list"></div>
       <button type="button" id="exportKaraokeNotes" class="karaoke-export-button">記録をCSVで保存</button>
     </div>
+    <section class="setlist-card" aria-labelledby="setlistHeading">
+      <h3 id="setlistHeading">🎙️ 自分のカラオケセットリスト</h3>
+      <p>歌う順番と使用キーをこの端末に保存。お気に入り・記録済みの曲を優先して選べます。</p>
+      <div class="setlist-add-row">
+        <select id="setlistSongPicker" aria-label="セットリストへ追加する曲"><option>曲一覧を読み込み中...</option></select>
+        <button type="button" id="addSetlistSong">セットリストに追加</button>
+      </div>
+      <div id="setlistSongs" class="setlist-songs"></div>
+      <div class="setlist-foot">
+        <button type="button" id="exportSetlist">セットリストをCSV保存</button>
+      </div>
+      <p id="setlistFeedback" role="status" aria-live="polite"></p>
+    </section>
   </section>
 
 
@@ -946,6 +963,16 @@ app.innerHTML = `
       id="songSearchResults"
       class="song-search-results"
     ></div>
+    <details class="song-request-panel">
+      <summary>見つからない曲の音域をリクエストする</summary>
+      <p>リクエストはGitHubのフォームに送信できます（GitHubログインが必要）。個人情報や録音は記入しないでください。</p>
+      <div class="song-request-form">
+        <label>曲名<input id="requestSongTitle" type="text" maxlength="120" placeholder="曲名を入力"></label>
+        <label>アーティスト<input id="requestSongArtist" type="text" maxlength="120" placeholder="アーティストを入力"></label>
+        <button id="sendSongRequest" type="button">GitHubでリクエストを作成</button>
+      </div>
+      <p id="requestSongFeedback" role="status" aria-live="polite"></p>
+    </details>
 <div class="popular-songs-block">
 
 <div class="popular-songs-title">
@@ -1037,6 +1064,8 @@ app.innerHTML = `
 </div>
 
     <div class="analysis-actions">
+      <button type="button" id="addSelectedToSetlist" class="favorite-song-button">🎙️ セットリストに追加</button>
+      <button type="button" id="requestSongRange" class="song-request-button" hidden>この曲の音域登録をリクエスト</button>
       <button id="favoriteSelectedSong" class="favorite-song-button" type="button">
         ☆ お気に入りに追加
       </button>
@@ -1257,6 +1286,7 @@ function toggleFavoriteSong(song) {
   saveStoredSongKeys(FAVORITE_STORAGE_KEY, next)
   renderPersonalSongs()
   updateSelectedSongActions()
+  karaokeExtras.refresh()
 }
 
 function addRecentSong(song) {
@@ -1265,6 +1295,7 @@ function addRecentSong(song) {
   const next = [identity, ...current.filter(value => value !== identity)].slice(0, 12)
   saveStoredSongKeys(RECENT_STORAGE_KEY, next)
   renderPersonalSongs()
+  karaokeExtras.refresh()
 }
 
 function createPersonalSongButton(song, favorite = false) {
@@ -2536,6 +2567,10 @@ function showSongAnalysis(song) {
       link.rel = 'noopener noreferrer'
       link.textContent = '参照元を確認'
       sourceElement.append(' ・ ', link)
+    } else if (hasNumbers) {
+      const warning = document.createElement('strong')
+      warning.textContent = ' ・ ※出典未確認のためキー判定は参考情報です。'
+      sourceElement.append(warning)
     }
   }
 
@@ -2543,6 +2578,7 @@ function showSongAnalysis(song) {
   addRecentSong(song)
   updateSelectedSongActions()
   showKaraokeNoteForm(song)
+  karaokeExtras.updateSelected(song)
 
 
   const card =
@@ -5015,8 +5051,13 @@ localStorage.removeItem(
 // 起動
 // ==========================================
 
-// 人気10曲
-renderPopularSongs()
+// The song catalog is loaded independently from the microphone and graph controls.
+const karaokeExtras = initKaraokeExtras({
+  getSongs: () => SONGS,
+  getFavorites: getFavoriteKeys,
+  openSong: showSongAnalysis,
+  trackEvent: trackUsageEvent,
+})
 
 document.querySelectorAll('.collapsible-panel').forEach(panel => {
   panel.addEventListener('toggle', () => {
@@ -5025,22 +5066,51 @@ document.querySelectorAll('.collapsible-panel').forEach(panel => {
 })
 
 // 検索欄
-const renderSearchResults = initSongSearch({
-  songs: SONGS,
-  onSongSelected: showSongAnalysis,
-  getSongPageHref,
-  getSongFit: song => {
-    if (!hasAnyRange()) return false
-    const result = calculateSongKey(song, {
-      limitLowestMidi,
-      limitHighestMidi,
-      comfortLowestMidi,
-      comfortHighestMidi,
-    })
-    return Boolean(result && (result.fitsComfort || result.fitsLimit))
-  },
-})
-renderSearchResults('')
+async function initializeSongCatalog() {
+  if (catalogInitialization) return catalogInitialization
+  catalogInitialization = (async () => {
+    const input = document.querySelector('#songSearch')
+    const results = document.querySelector('#songSearchResults')
+    try {
+      const module = await import('./songs-ui.js')
+      SONGS = module.SONGS
+      renderPopularSongs()
+      const renderSearchResults = initSongSearch({
+        songs: SONGS,
+        onSongSelected: showSongAnalysis,
+        getSongPageHref,
+        getSongFit: song => {
+          if (!hasAnyRange()) return false
+          const result = calculateSongKey(song, {
+            limitLowestMidi, limitHighestMidi,
+            comfortLowestMidi, comfortHighestMidi,
+          })
+          return Boolean(result && (result.fitsComfort || result.fitsLimit))
+        },
+      })
+      renderSearchResults('')
+      renderPersonalSongs()
+      karaokeExtras.refresh()
+      if (hasAnyRange()) renderRecommendations()
+    } catch (error) {
+      console.error('Song catalog could not be loaded', error)
+      if (results) results.textContent = '曲データを読み込めませんでした。通信環境を確認して再読み込みしてください。'
+    } finally {
+      if (input) input.disabled = false
+    }
+  })()
+  return catalogInitialization
+}
+const catalogInput = document.querySelector('#songSearch')
+if (catalogInput) catalogInput.disabled = true
+document.querySelector('#songSearchResults').textContent = '曲データを読み込み中...'
+if (new URLSearchParams(location.search).has('search')) {
+  initializeSongCatalog()
+} else if ('requestIdleCallback' in window) {
+  window.requestIdleCallback(() => initializeSongCatalog(), {timeout: 900})
+} else {
+  setTimeout(() => initializeSongCatalog(), 80)
+}
 
 document.querySelector('#quickMeasureButton')?.addEventListener('click', startQuickMeasurement)
 
@@ -5058,6 +5128,7 @@ document.querySelector('#saveKaraokeSong')?.addEventListener('click', () => {
     saved ? '記録を保存しました' : '保存できませんでした。端末の空き容量や設定をご確認ください。'
   if (saved) {
     renderKaraokeSavedSongs()
+    karaokeExtras.refresh()
     trackUsageEvent('karaoke_note_saved')
   }
 })
@@ -5067,6 +5138,7 @@ document.querySelector('#deleteKaraokeSong')?.addEventListener('click', () => {
   if (done) {
     showKaraokeNoteForm(selectedSong)
     renderKaraokeSavedSongs()
+    karaokeExtras.refresh()
     document.querySelector('#karaokeSongFeedback').textContent = 'この曲の記録を削除しました'
   }
 })
