@@ -227,13 +227,134 @@ const CATALOG_500_2 = {
   ],
 }
 
-export const CATALOG_500_2_SONGS =
-  Object.entries(CATALOG_500_2).flatMap(
-    ([artist, titles]) =>
-      titles.map(title => ({
-        title,
-        artist,
-        rangeVerified: false,
-        catalogOnly: true,
-      }))
-  )
+// TikTok Japan 2026-11-27 / 2026-12-04 chart-based picks.
+// Search-only until song-specific vocal-range evidence is verified.
+const TIKTOK_PICK_20261205 = [
+  {
+    "artist": "ILLIT",
+    "title": "You're Under Arrest",
+    "rangeVerified": false,
+    "catalogOnly": true,
+    "chartSource": "https://chartex.com/tiktok/songs/7-days/japan",
+    "chartDate": "2026-12-05"
+  },
+  {
+    "artist": "コレサワ",
+    "title": "にゃんにゃんにゃん",
+    "rangeVerified": false,
+    "catalogOnly": true,
+    "chartSource": "https://utaten.com/ranking/tiktok",
+    "chartDate": "2026-12-05"
+  },
+  {
+    "artist": "くるり",
+    "title": "琥珀色の街、上海蟹の朝",
+    "rangeVerified": false,
+    "catalogOnly": true,
+    "chartSource": "https://utaten.com/ranking/tiktok",
+    "chartDate": "2026-12-05"
+  },
+  {
+    "artist": "Official髭男dism",
+    "title": "恋の前ならえ",
+    "rangeVerified": false,
+    "catalogOnly": true,
+    "chartSource": "https://utaten.com/ranking/tiktok",
+    "chartDate": "2026-12-05"
+  },
+  {
+    "artist": "BESTie",
+    "title": "Love Options",
+    "rangeVerified": false,
+    "catalogOnly": true,
+    "chartSource": "https://chartex.com/tiktok/songs/7-days/japan",
+    "chartDate": "2026-12-05"
+  },
+  {
+    "artist": "アカシック",
+    "title": "ピンク",
+    "rangeVerified": false,
+    "catalogOnly": true,
+    "chartSource": "https://utaten.com/ranking/tiktok",
+    "chartDate": "2026-12-05"
+  },
+  {
+    "artist": "コレサワ",
+    "title": "バスタイム",
+    "rangeVerified": false,
+    "catalogOnly": true,
+    "chartSource": "https://utaten.com/ranking/tiktok",
+    "chartDate": "2026-12-05"
+  },
+  {
+    "artist": "マカロニえんぴつ",
+    "title": "運命さがし",
+    "rangeVerified": false,
+    "catalogOnly": true,
+    "chartSource": "https://utaten.com/ranking/tiktok",
+    "chartDate": "2026-12-05"
+  },
+  {
+    "artist": "back number",
+    "title": "アップルパイ",
+    "rangeVerified": false,
+    "catalogOnly": true,
+    "chartSource": "https://utaten.com/ranking/tiktok",
+    "chartDate": "2026-12-05"
+  },
+  {
+    "artist": "アカシック",
+    "title": "You&I",
+    "rangeVerified": false,
+    "catalogOnly": true,
+    "chartSource": "https://utaten.com/ranking/tiktok",
+    "chartDate": "2026-12-05"
+  },
+  {
+    "artist": "ARI",
+    "title": "ワッサー (feat. PAIN)",
+    "rangeVerified": false,
+    "catalogOnly": true,
+    "chartSource": "https://utaten.com/ranking/tiktok",
+    "chartDate": "2026-12-05"
+  },
+  {
+    "artist": "Yumcha",
+    "title": "アイサレタイ",
+    "rangeVerified": false,
+    "catalogOnly": true,
+    "chartSource": "https://utaten.com/ranking/tiktok",
+    "chartDate": "2026-12-05"
+  },
+  {
+    "artist": "M!LK",
+    "title": "ザッツ!超常",
+    "rangeVerified": false,
+    "catalogOnly": true,
+    "chartSource": "https://utaten.com/ranking/tiktok",
+    "chartDate": "2026-12-05"
+  },
+  {
+    "artist": "RESCENE",
+    "title": "Pretty Girl",
+    "rangeVerified": false,
+    "catalogOnly": true,
+    "chartSource": "https://www.clubdam.com/playlist/playlist_tiktok.html",
+    "chartDate": "2026-12-05"
+  },
+  {
+    "artist": "コレサワ",
+    "title": "一生推せる女の子",
+    "rangeVerified": false,
+    "catalogOnly": true,
+    "chartSource": "https://chartex.com/tiktok/songs/7-days/japan",
+    "chartDate": "2026-12-05"
+  }
+]
+
+export const CATALOG_500_2_SONGS = [
+  ...Object.entries(CATALOG_500_2).flatMap(([artist, titles]) =>
+    titles.map(title => ({ title, artist, rangeVerified: false, catalogOnly: true }))
+  ),
+  ...TIKTOK_PICK_20261205,
+]
