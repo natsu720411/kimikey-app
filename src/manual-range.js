@@ -10,7 +10,7 @@ function readPair(low, high, label) {
     throw new Error(label + 'の範囲が正しくありません。最低音が最高音以下になるようにしてください')
   return { low: a, high: b }
 }
-export function validateManualRanges({limitLow='',limitHigh='',comfortLow='',comfortHigh='}={}) {
+export function validateManualRanges({limitLow='',limitHigh='',comfortLow='',comfortHigh=''}={}) {
   const limit=readPair(limitLow,limitHigh,'限界音域')
   const comfort=readPair(comfortLow,comfortHigh,'快適音域')
   if (limit.low===null && comfort.low===null)
