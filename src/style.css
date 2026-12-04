@@ -2503,3 +2503,5 @@ h1 {
 #applyManualRange{border:1px solid #99b3d9;background:#e9f1ff;color:#244b83;border-radius:9px;font:inherit;font-weight:650;min-height:44px;padding:9px 13px;cursor:pointer}
 #manualRangeFeedback{font-size:.86rem;min-height:1.8em}
 @media(max-width:560px){.manual-range-grid{grid-template-columns:1fr}.manual-range-card{padding:12px}}
+
+.recommendation-cta{font-weight:700;font-size:.86rem;text-decoration:underline;color:#235a99;display:inline-block;margin-top:6px}

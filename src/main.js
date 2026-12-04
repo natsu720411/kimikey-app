@@ -1804,6 +1804,7 @@ function renderRecommendations() {
 
       card.className =
         'song-card'
+      card.setAttribute('aria-label',song.title+' / '+song.artist+' を診断する')
 
       card.href =
         getSongPageHref(song)
@@ -1833,6 +1834,7 @@ function renderRecommendations() {
             ${badgeText}
           </small>
           <small class="recommendation-reason">${rangeReason}</small>
+          <span class="recommendation-cta">タップして曲診断 →</span>
 
         </div>
 
@@ -1857,10 +1859,9 @@ function renderRecommendations() {
         'click',
         event => {
           event.preventDefault()
-
-          showSongAnalysis(
-            song
-          )
+          trackUsageEvent('song_selected',{source:'recommendations',
+            range_available: song.rangeVerified===true?'yes':'reference'})
+          showSongAnalysis(song)
         }
       )
 
@@ -3787,20 +3788,7 @@ document.querySelector(
 updateSensitivity(5)
 
 
-// ==========================================
-// 曲紹介ページから引き継いだ曲を、保存音域の読み込み後に診断
-const linkedSongId =
-  new URLSearchParams(window.location.search).get('song')
-
-const linkedSong =
-  SONGS.find(song => String(song.id) === linkedSongId)
-
-if (linkedSong) {
-  showSongAnalysis(linkedSong)
-}
-
-
-// ==========================================
+// 曲ページからの指定曲は、カタログ読み込み完了後に開きます。
 
 // オクターブボタン
 // ==========================================
@@ -5131,6 +5119,16 @@ async function initializeSongCatalog() {
       renderPersonalSongs()
       karaokeExtras.refresh()
       if (hasAnyRange()) renderRecommendations()
+      const linkedSongId = new URLSearchParams(window.location.search).get('song')
+      if(linkedSongId) {
+        const linkedSong=SONGS.find(song=>String(song.id)===linkedSongId)
+        if(linkedSong) {
+          showSongAnalysis(linkedSong)
+        } else {
+          const notice=document.querySelector('#songFilterSummary')
+          if(notice)notice.textContent='指定した曲が見つかりません。曲名で検索してください。'
+        }
+      }
     } catch (error) {
       console.error('Song catalog could not be loaded', error)
       if (results) results.textContent = '曲データを読み込めませんでした。通信環境を確認して再読み込みしてください。'
@@ -5143,7 +5141,8 @@ async function initializeSongCatalog() {
 const catalogInput = document.querySelector('#songSearch')
 if (catalogInput) catalogInput.disabled = true
 document.querySelector('#songSearchResults').textContent = '曲データを読み込み中...'
-if (new URLSearchParams(location.search).has('search')) {
+if (new URLSearchParams(location.search).has('search') ||
+    new URLSearchParams(location.search).has('song')) {
   initializeSongCatalog()
 } else if ('requestIdleCallback' in window) {
   window.requestIdleCallback(() => initializeSongCatalog(), {timeout: 900})
