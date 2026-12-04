@@ -807,6 +807,10 @@ export function initSongSearch({
           <p><a href="#songRequestPanel">音域登録をリクエストする</a></p>
         </div>
       `
+      container.querySelector('a[href="#songRequestPanel"]')?.addEventListener('click',()=>{
+        const panel=document.querySelector('#songRequestPanel')
+        if(panel)panel.open=true
+      })
       // Only send event counts and string length, NEVER raw search terms.
       // Allow a user to finish typing before counting a genuinely missed search.
       const normalizedQuery = normalizeSearchText(searchText)

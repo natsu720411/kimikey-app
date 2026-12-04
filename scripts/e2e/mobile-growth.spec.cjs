@@ -50,6 +50,6 @@ test('unmatched search shows the request form entry point',async({page})=>{
  await search.fill('zzzxqnotfound')
  await expect(page.locator('#songSearchResults .no-song')).toContainText('見つかりません')
  await expect(page.locator('#songSearchResults a[href="#songRequestPanel"]')).toBeVisible()
- await page.locator('#songRequestPanel summary').click()
+ await page.locator('#songSearchResults a[href="#songRequestPanel"]').click()
  await expect(page.locator('#sendSongRequest')).toBeVisible()
 })
