@@ -67,4 +67,19 @@ class TestAudit(unittest.TestCase):
         self.assertEqual(report["opportunities"][0]["previousImpressions"],20)
         self.assertEqual(report["opportunities"][0]["reason"],"低CTR")
 
+    def test_seo_anomaly_thresholds_ignore_small_samples(self):
+        from google_free_seo_audit import detect_seo_anomalies
+        now={"impressions":180,"clicks":2,"ctr":.01,"position":12}
+        prev={"impressions":240,"clicks":4,"ctr":.02,"position":9}
+        self.assertEqual(detect_seo_anomalies((now,prev),{}),[])
+    def test_seo_anomaly_large_page_decline_is_reported(self):
+        from google_free_seo_audit import detect_seo_anomalies
+        now={"impressions":600,"clicks":4,"ctr":.006,"position":12}
+        prev={"impressions":1000,"clicks":14,"ctr":.014,"position":8}
+        data={"ページ":({("https://kimikey-app.vercel.app/songs/example/",):dict(impressions=45,clicks=0,ctr=0,position=10)},
+                        {("https://kimikey-app.vercel.app/songs/example/",):dict(impressions=120,clicks=1,ctr=.008,position=9)})}
+        alerts=detect_seo_anomalies((now,prev),data)
+        self.assertTrue(any(a["metric"]=="impressions" and a["scope"]=="site" for a in alerts))
+        self.assertTrue(any(a["scope"]=="page" for a in alerts))
+
 if __name__=="__main__":unittest.main()

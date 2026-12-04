@@ -1,0 +1,47 @@
+name: Weekly mobile Lighthouse
+
+on:
+  schedule:
+    # 水曜 09:15 JST = 水曜 00:15 UTC
+    - cron: '15 0 * * 3'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/main.js'
+      - 'src/style.css'
+      - 'src/songs-ui.js'
+      - 'vite.config.js'
+      - '.github/workflows/mobile-lighthouse.yml'
+      - 'lighthouserc.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kimikey-mobile-lighthouse
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit public pages on a simulated mobile device
+        id: lighthouse
+        uses: treosh/lighthouse-ci-action@v12
+        continue-on-error: true
+        with:
+          urls: |
+            https://kimikey-app.vercel.app/
+            https://kimikey-app.vercel.app/guides/narrow-range-songs/
+          configPath: './lighthouserc.json'
+          uploadArtifacts: true
+          temporaryPublicStorage: false
+      - name: Note audit results
+        if: always()
+        run: |
+          echo '## Mobile Lighthouse check' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Main page and narrow-range search page checked. Review Lighthouse artifact scores and web-vitals; simulated results are not actual visitor data.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Audit result: ${{ steps.lighthouse.outcome }}' >> "$GITHUB_STEP_SUMMARY"

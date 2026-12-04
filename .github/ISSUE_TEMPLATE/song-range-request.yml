@@ -1,0 +1,36 @@
+name: 楽曲の音域リクエスト
+description: まだ音域が確認できていない曲の登録をリクエスト
+title: "[音域リクエスト] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ご希望ありがとうございます。楽曲の最低音・最高音は、出典を確認できた場合のみ登録します。
+        本名・メールアドレス・録音などの個人情報は記入しないでください。
+        送信にはGitHubアカウントが必要です。
+  - type: input
+    id: title
+    attributes:
+      label: 曲名
+      placeholder: 例：○○
+    validations:
+      required: true
+  - type: input
+    id: artist
+    attributes:
+      label: アーティスト
+      placeholder: 例：○○
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 音域の参考資料（任意）
+      description: 公開されている曲単位の出典URLがあれば貼ってください。推測値は登録しません。
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 注意
+      options:
+        - label: 個人情報を含めていません
+          required: true

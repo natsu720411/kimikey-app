@@ -43,3 +43,9 @@ GitHub Actionsの週次Artifactには、Google公式APIから取得した実デ�
 `seo-audit.json` は全HTMLページの静的内部リンク、重複タイトル、サイトマップ漏れと不正URLを調査します。`range-backlog.md` と `.csv` は統合曲カタログ全体を対象に、音域データが未登録の曲を整理します。検出した疑義があっても、出典が確認できない音域や効果測定中のSEO本文を勝手に書き換えません。
 
 GA4のイベント数も必要な場合は、GitHub Actions Variables に数字の `GA4_PROPERTY_ID` を設定し、サービスアカウントにそのGA4プロパティの閲覧者権限を付与してください。**Search Console側の連携だけではGA4は取得されません。**
+
+## GA4の利用イベント・SEO異常検知
+
+サイト内の利用イベントは `song_selected` / `song_range_requested`（フォームを開いた件数であり、GitHubに提出された件数ではありません）/ `karaoke_setlist_add` / `vocal_measurement_start` / `vocal_measurement_complete` / `quick_measurement_complete` / `karaoke_note_saved` / `pitch_practice_start` を記録します。個別の声や音域数値・録音は送信しません。GA4の **Google Analytics Data API に使う数字のプロパティID** が必要です。GitHub Actions Variables の `GA4_PROPERTY_ID` に登録し、サービスアカウントに当該GA4プロパティの閲覧権限を付与してください。サイト上の `G-` から始まる測定IDは `GA4_PROPERTY_ID` と別物です。
+
+`google-seo-weekly.md` と `google-seo-opportunities.json` に集計が十分な場合のみ減少アラートを追加します。**警告は原因断定ではなく、ページを直ちに自動書換えする指示でもありません**。変更日や季節性の確認を優先します。
