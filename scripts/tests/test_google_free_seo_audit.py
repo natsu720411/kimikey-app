@@ -52,4 +52,19 @@ class TestAudit(unittest.TestCase):
         out=render(*periods,(zeros,zeros),{"クエリ":({},{})})
         self.assertIn("2026-11-21",out)
         self.assertIn("読み取り専用",out)
+    def test_machine_readable_opportunity_feed(self):
+        from google_free_seo_audit import opportunity_feed
+        periods=windows(date(2026,12,1))
+        totals_data={"clicks":1,"impressions":100,"ctr":.01,"position":8}
+        current={("絆の奇跡 音域","https://kimikey-app.vercel.app/artists/sample/"):
+            {"clicks":0,"impressions":95,"ctr":0,"position":9}}
+        previous={("絆の奇跡 音域","https://kimikey-app.vercel.app/artists/sample/"):
+            {"clicks":1,"impressions":20,"ctr":.05,"position":12}}
+        report=opportunity_feed(*periods,(totals_data,totals_data),{"クエリ×ページ":(current,previous)})
+        self.assertIn("Google Search Console official API",report["dataSource"])
+        self.assertEqual(report["opportunities"][0]["kind"],"query_page")
+        self.assertEqual(report["opportunities"][0]["impressions"],95)
+        self.assertEqual(report["opportunities"][0]["previousImpressions"],20)
+        self.assertEqual(report["opportunities"][0]["reason"],"低CTR")
+
 if __name__=="__main__":unittest.main()
