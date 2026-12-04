@@ -287,16 +287,7 @@ export function initSongSearch({
           }
         )
 
-        if (!rangeAvailable) {
-          trackAnalyticsEvent(
-            'range_data_requested',
-            {
-              song_title: song.title,
-              artist_name: song.artist,
-            }
-          )
-        }
-
+        // Merely viewing an unverified song is not an explicit range request.
         onSongSelected(song)
       }
     )

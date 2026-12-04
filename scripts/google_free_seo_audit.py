@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 
 SITE="https://kimikey-app.vercel.app/"
 HOST="kimikey-app.vercel.app"
-EVENTS=("song_selected","range_data_requested","pitch_practice_start","vocal_measurement_start","vocal_measurement_complete","quick_measurement_complete","karaoke_note_saved")
+EVENTS=("song_selected","song_range_requested","karaoke_setlist_add","pitch_practice_start","vocal_measurement_start","vocal_measurement_complete","quick_measurement_complete","karaoke_note_saved")
 TOOLS={"/":"音域測定・曲検索"}
 def windows(today=None):
     today=today or datetime.now(ZoneInfo("Asia/Tokyo")).date()
@@ -127,6 +127,7 @@ def render(cur,prev,whole,data,analytics=None,analytics_error=None):
     for label,(now,older) in data.items():
         output.extend([f"## {label}｜表示回数の多い検索流入",report_top(now,older),
           f"### {label}｜優先改善候補",report_candidates(now,older)])
+    output.extend(["## 流入異常・減少の検知",render_anomalies(detect_seo_anomalies(whole,data))])
     output.append("判断基準：表示60回以上、平均掲載順位5〜20位、低CTRまたは表示回数増加。"
                   "前回変更から14日未満のページは原則見送り、同じクエリ・ページの推移を追跡してください。")
     if analytics is None:
@@ -161,6 +162,41 @@ def render(cur,prev,whole,data,analytics=None,analytics_error=None):
       "このGoogle API処理は読み取り専用です。技術的なSEO修正のみビルド時に安全なルールで自動補正します。",
       "公開リポジトリのGitHub Actionsレポートは第三者が閲覧できる場合があります。個人情報や認証鍵は記録しません。"])
     return "\n\n".join(output)+"\n"
+def detect_seo_anomalies(whole,data):
+    """Flag material changes; no automatic editing based on short-term noise."""
+    now,previous=whole
+    alerts=[]
+    prev_imp=previous["impressions"]
+    if prev_imp>=400 and now["impressions"]<=.70*prev_imp and prev_imp-now["impressions"]>=150:
+        alerts.append({"scope":"site","metric":"impressions",
+                       "current":round(now["impressions"]),"previous":round(prev_imp),
+                       "message":"全体の表示回数が30%以上減少"})
+    if previous["clicks"]>=10 and now["clicks"]<=.65*previous["clicks"] and previous["clicks"]-now["clicks"]>=5:
+        alerts.append({"scope":"site","metric":"clicks",
+                       "current":round(now["clicks"]),"previous":round(previous["clicks"]),
+                       "message":"全体のクリック数が35%以上減少"})
+    pages=data.get("ページ",({},{}))
+    current_pages,previous_pages=pages
+    for keys,before in previous_pages.items():
+        now_row=current_pages.get(keys,{"impressions":0,"clicks":0,"ctr":0,"position":0})
+        old_imps=before["impressions"]
+        lost=old_imps-now_row["impressions"]
+        if old_imps>=80 and lost>=40 and now_row["impressions"]<=.6*old_imps:
+            alerts.append({"scope":"page","metric":"impressions","page":keys[0],
+                           "current":int(now_row["impressions"]),"previous":int(old_imps),
+                           "message":"ページ表示回数が40%以上減少（原因要確認）"})
+    # Thresholds are conservative and used for triage, not a statistical significance test.
+    return sorted(alerts,key=lambda a:(a["scope"]!="site",-a["previous"]+a["current"]))[:10]
+def render_anomalies(alerts):
+    if not alerts:return "顕著な減少を示すページは検出されませんでした。"
+    lines=["要確認の変化（少数データ・季節性・Googleの集計遅延の可能性あり）:"]
+    for item in alerts:
+        label="サイト全体" if item["scope"]=="site" else item["page"]
+        lines.append("- "+label+": "+item["message"]+"（前期 "+str(item["previous"])+
+                     " → 今期 "+str(item["current"])+"）")
+    lines.append("SEO修正の前に検索語・ページの変動、直近の更新日と14日以上の経過を必ず確認してください。")
+    return "\n".join(lines)
+
 def opportunity_feed(cur,prev,whole,data):
     """Compact machine-readable GSC opportunities for the weekly ChatGPT task."""
     types={"クエリ":"query","ページ":"page","クエリ×ページ":"query_page"}
@@ -182,6 +218,7 @@ def opportunity_feed(cur,prev,whole,data):
         "previousWindow":{"start":str(prev[0]),"end":str(prev[1])},
         "currentTotals":whole[0],"previousTotals":whole[1],
         "criteria":"min 60 impressions, position 5-20, CTR low or impressions increasing",
+        "anomalies":detect_seo_anomalies(whole,data),
         "opportunities":opportunities,
         "note":"After any SEO edit, observe for at least 14 days before editing the same page again.",
     }
