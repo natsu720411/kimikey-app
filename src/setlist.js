@@ -19,7 +19,9 @@ export function writeSetlist(ids, storage = globalThis.localStorage) {
 export function addSetlistSong(id, storage = globalThis.localStorage) {
   if (typeof id !== 'string' || !id.includes('\u0000')) return false
   const current = loadSetlist(storage)
-  return current.includes(id) ? true : writeSetlist([...current,id],storage)
+  if (current.includes(id)) return true
+  if (current.length >= SETLIST_LIMIT) return false
+  return writeSetlist([...current,id],storage)
 }
 export function removeSetlistSong(id, storage = globalThis.localStorage) {
   return writeSetlist(loadSetlist(storage).filter(x=>x!==id),storage)
