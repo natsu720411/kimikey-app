@@ -811,6 +811,7 @@ app.innerHTML = `
 
     <nav class="song-browse-links" aria-label="曲の種類から探す">
       <a class="song-browse-link" href="/popular/">🔥 今人気の曲</a>
+       <a class="song-browse-link" href="/trending-songs-202612/">🆕 2026年12月の人気新曲</a>
       <a class="song-browse-link" href="/songs/">曲別の音域一覧</a>
       <a class="song-browse-link" href="/artists/">アーティスト別</a>
       <a class="song-browse-link" href="/artist-range-guide/">アーティスト別・確認済み音域</a>
