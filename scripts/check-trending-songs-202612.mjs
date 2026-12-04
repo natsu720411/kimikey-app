@@ -11,7 +11,8 @@ const page=read('trending-songs-202612/index.html')
 const stats=JSON.parse(read('trending-songs-stats.json'))
 const all=new Set([...base,...catalog].map(s=>s.artist+'\u0000'+s.title))
 if(latest.length!==14||all.size!==stats.searchableSongs||stats.verifiedSongs!==verified.length)throw Error('December chart stats are inconsistent')
-for(const pageName of ['index.html','songs/index.html','song-range-index/index.html','latest-chart-songs/index.html']){
+if(!fs.readFileSync(path.join(dir,'..','src','main.js'),'utf8').includes('href="/trending-songs-202612/"'))throw Error('Homepage app navigation missing')
+for(const pageName of ['songs/index.html','song-range-index/index.html','latest-chart-songs/index.html']){
  if(!read(pageName).includes('href="/trending-songs-202612/"'))throw Error('Missing December discovery link: '+pageName)
 }
 if(!read('sitemap.xml').includes('<loc>https://kimikey-app.vercel.app/trending-songs-202612/</loc>'))throw Error('December page missing from sitemap')
