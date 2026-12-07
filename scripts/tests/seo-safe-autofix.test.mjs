@@ -46,3 +46,16 @@ test('conflicting canonical or descriptions never overwritten automatically', ()
   assert.equal(r.html, conflict)
   assert.equal(r.warnings.length, 1)
 })
+
+import { normalizeSearchText, matchesSearch, songSearchValue } from "../../src/song-search.js"
+
+test('song search matches hiragana and half-width katakana', () => {
+  assert.equal(normalizeSearchText('ﾊｯﾋﾟｰ・バースデー'), normalizeSearchText('はっぴーばーすでー'))
+  assert.equal(matchesSearch('カラオケ 音域', 'からおけ 音域'), true)
+  assert.equal(matchesSearch('カラオケ', 'ピアノ'), false)
+})
+test('known title aliases are scoped to their actual artist and song', () => {
+  assert.equal(matchesSearch(songSearchValue({title:'絆ノ奇跡',artist:'MAN WITH A MISSION × milet'}),'絆の奇跡'),true)
+  assert.equal(matchesSearch(songSearchValue({title:'HAPPY BIRTHDAY',artist:'back number'}),'はっぴーばーすでー'),true)
+  assert.equal(matchesSearch(songSearchValue({title:'HAPPY BIRTHDAY',artist:'Other'}),'はっぴーばーすでー'),false)
+})

@@ -1,3 +1,27 @@
+// Normalize equivalent kana and punctuation without guessing readings of kanji.
+export function normalizeSearchText(value = '') {
+  return String(value)
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[\u30a1-\u30f6]/g, kana => String.fromCharCode(kana.charCodeAt(0) - 0x60))
+    .replace(/[\s・･._\-‐‑–—'’"“”!?！？。、「」()（）&＆+＋]/g, '')
+}
+
+// Match explicit aliases only for the corresponding catalog song.
+export function songSearchValue(song) {
+  const aliases = []
+  if (song.title === '絆ノ奇跡' && /man with a mission/i.test(song.artist)) aliases.push('絆の奇跡', 'きずなのきせき')
+  if (String(song.title).toUpperCase() === 'HAPPY BIRTHDAY' && /back number/i.test(song.artist)) aliases.push('ハッピーバースデー')
+  return [song.artist, song.title, ...aliases].filter(Boolean).join(' ')
+}
+
+export function matchesSearch(value, searchText = '') {
+  const normalizedValue = normalizeSearchText(value)
+  const tokens = String(searchText).normalize('NFKC').toLowerCase()
+    .split(/\s+/).map(normalizeSearchText).filter(Boolean)
+  return tokens.every(token => normalizedValue.includes(token))
+}
+
 export function initSongSearch({
   songs,
   onSongSelected,
@@ -50,45 +74,6 @@ export function initSongSearch({
       'event',
       eventName,
       parameters
-    )
-  }
-
-
-  function normalizeSearchText(
-    value = ''
-  ) {
-    return String(value)
-      .normalize('NFKC')
-      .toLowerCase()
-      .replace(
-        /[\s・･._\-‐‑–—'’"“”!?！？。、「」()（）&＆+＋]/g,
-        ''
-      )
-  }
-
-
-  function matchesSearch(
-    value,
-    searchText = ''
-  ) {
-    const normalizedValue =
-      normalizeSearchText(value)
-
-    const tokens =
-      String(searchText)
-        .normalize('NFKC')
-        .toLowerCase()
-        .split(/\s+/)
-        .map(normalizeSearchText)
-        .filter(Boolean)
-
-    if (tokens.length === 0) {
-      return true
-    }
-
-    return tokens.every(
-      token =>
-        normalizedValue.includes(token)
     )
   }
 
@@ -458,7 +443,7 @@ export function initSongSearch({
           artistSongs.filter(
             song =>
               matchesSearch(
-                song.title,
+                songSearchValue({...song, artist}),
                 searchText
               ) &&
               passesFilters(song)
@@ -788,7 +773,7 @@ export function initSongSearch({
         songs.filter(
           song =>
             matchesSearch(
-              `${song.artist} ${song.title}`,
+              songSearchValue(song),
               searchText
             ) &&
             passesFilters(song)
