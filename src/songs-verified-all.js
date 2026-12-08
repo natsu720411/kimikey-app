@@ -31,6 +31,7 @@ import { VERIFIED_RANGE_BATCH_30 } from './songs-verified-batch-30.js'
 import { VERIFIED_RANGE_BATCH_31 } from './songs-verified-batch-31.js'
 import { VERIFIED_RANGE_BATCH_32 } from './songs-verified-batch-32.js'
 import { VERIFIED_RANGE_BATCH_33 } from './songs-verified-batch-33.js'
+import { VERIFIED_RANGE_BATCH_34 } from './songs-verified-batch-34.js'
 
 const PREVIOUS_VERIFIED_RANGE_ALL = [
   ...VERIFIED_RANGE_100,
@@ -69,5 +70,5 @@ const PREVIOUS_VERIFIED_RANGE_ALL = [
 // Keep existing source-of-truth unchanged. Only genuinely new artist/title pairs enter the registry.
 const previousKeys = new Set(PREVIOUS_VERIFIED_RANGE_ALL.map(s => s.artist + '\u0000' + s.title))
 export const VERIFIED_RANGE_BATCH_32_NEW = VERIFIED_RANGE_BATCH_32.filter(s => !previousKeys.has(s.artist + '\u0000' + s.title))
-export const VERIFIED_RANGE_ALL = [...PREVIOUS_VERIFIED_RANGE_ALL, ...VERIFIED_RANGE_BATCH_32_NEW, ...VERIFIED_RANGE_BATCH_33]
+export const VERIFIED_RANGE_ALL = [...PREVIOUS_VERIFIED_RANGE_ALL, ...VERIFIED_RANGE_BATCH_32_NEW, ...VERIFIED_RANGE_BATCH_33, ...VERIFIED_RANGE_BATCH_34]
 

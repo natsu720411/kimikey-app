@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { SONGS as BASE_SONGS } from '../src/songs.js'
 import { CATALOG_ALL_SONGS } from '../src/songs-catalog-all.js'
 import { VERIFIED_RANGE_ALL } from '../src/songs-verified-all.js'
+import { VERIFIED_RANGE_BATCH_34 } from '../src/songs-verified-batch-34.js'
 import { VERIFIED_RANGE_BATCH_12 } from '../src/songs-verified-batch-12.js'
 import { VERIFIED_RANGE_BATCH_13 } from '../src/songs-verified-batch-13.js'
 import { VERIFIED_RANGE_BATCH_14 } from '../src/songs-verified-batch-14.js'
@@ -27,7 +28,7 @@ const root = path.resolve(
   '..'
 )
 
-const EXPECTED_VERIFIED_COUNT = 2500
+const EXPECTED_VERIFIED_COUNT = 2500 + VERIFIED_RANGE_BATCH_34.length
 const validLabel = /^(low|mid1|mid2|hi|hihi)[A-G](?:#)?$/
 
 const bandStartMidi = {
@@ -152,6 +153,7 @@ const hubs = [
   'popular-song-ranges-31',
   'popular-song-ranges-32',
   ...Array.from({ length: Math.ceil(603/100) }, (_,i) => 'popular-song-ranges-' + (33+i)),
+  ...Array.from({ length: Math.ceil(VERIFIED_RANGE_BATCH_34.length/100) }, (_,i) => 'popular-song-ranges-' + (40+i)),
 ]
 
 for (const hub of hubs) {
@@ -606,5 +608,5 @@ if (!songRangeIndexHtml.includes('/highest-note-songs/')) {
 }
 
 console.log(
-  `✅ Expanded catalog check passed: ${EXPECTED_VERIFIED_COUNT} verified ranges, 39 SEO hubs + crawl/range architecture, expanded search catalog present, range ordering and app-data mapping OK`
+  `✅ Expanded catalog check passed: ${EXPECTED_VERIFIED_COUNT} verified ranges, new SEO hubs + crawl/range architecture, expanded search catalog present, range ordering and app-data mapping OK`
 )

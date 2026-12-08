@@ -1,0 +1,37 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {SONGS} from '../../src/songs-ui.js'
+import {VERIFIED_RANGE_ALL} from '../../src/songs-verified-all.js'
+import {VERIFIED_RANGE_BATCH_34 as added} from '../../src/songs-verified-batch-34.js'
+const key=s=>s.artist+'\u0000'+s.title
+const noteBases={low:33,mid1:45,mid2:57,hi:69,hihi:81}
+const offsets={A:0,'A#':1,B:2,C:3,'C#':4,D:5,'D#':6,E:7,F:8,'F#':9,G:10,'G#':11}
+const midi=s=>{const m=String(s).match(/^(low|mid1|mid2|hi|hihi)([A-G]#?)$/);return m?noteBases[m[1]]+offsets[m[2]]:NaN}
+test('new sourced ranges are exact song matches, without duplicate or invented pitches',()=>{
+ assert.equal(SONGS.length,7000)
+ assert.equal(new Set(SONGS.map(key)).size,7000)
+ assert.ok(added.length>0 && added.length<=2500)
+ assert.equal(VERIFIED_RANGE_ALL.length,2500+added.length)
+ assert.equal(new Set(VERIFIED_RANGE_ALL.map(key)).size,VERIFIED_RANGE_ALL.length)
+ const baseline=new Set(VERIFIED_RANGE_ALL.slice(0,2500).map(key))
+ const known=new Map(SONGS.map(s=>[key(s),s]))
+ for(const row of added) {
+  const id=key(row)
+  assert.ok(!baseline.has(id),'preexisting verified range: '+id)
+  assert.equal(row.rangeVerified,true)
+  assert.match(row.rangeSource,/^https:\/\/(?:voice-key\.news|kkti\.app)\//)
+  assert.ok(midi(row.lowLabel)<=midi(row.highLabel) && Number.isFinite(midi(row.highLabel)),id)
+  const song=known.get(id)
+  assert.ok(song,id)
+  assert.equal(song.lowLabel,row.lowLabel,id)
+  assert.equal(song.highLabel,row.highLabel,id)
+  assert.equal(song.rangeSource,row.rangeSource,id)
+  assert.equal(song.minMidi,midi(row.lowLabel),id)
+  assert.equal(song.maxMidi,midi(row.highLabel),id)
+ }
+})
+test('unconfirmed songs are never counted as verified',()=>{
+ const verified=SONGS.filter(s=>s.rangeVerified===true&&Number.isFinite(s.minMidi)&&Number.isFinite(s.maxMidi))
+ assert.equal(verified.length,2500+added.length)
+ assert.equal(SONGS.filter(s=>s.rangeVerified!==true).length,4500-added.length)
+})

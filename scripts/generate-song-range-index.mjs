@@ -3,6 +3,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { VERIFIED_RANGE_BATCH_33 } from '../src/songs-verified-batch-33.js'
+import { VERIFIED_RANGE_BATCH_34 } from '../src/songs-verified-batch-34.js'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const publicDir = path.join(root, 'public')
@@ -53,7 +54,7 @@ function findSongHref(title) {
   return null
 }
 
-const rangeHubPaths = Array.from({ length: 32 + Math.ceil(VERIFIED_RANGE_BATCH_33.length / 100) }, (_, index) =>
+const rangeHubPaths = Array.from({ length: 32 + Math.ceil(VERIFIED_RANGE_BATCH_33.length / 100) + Math.ceil(VERIFIED_RANGE_BATCH_34.length / 100) }, (_, index) =>
   index === 0 ? 'popular-song-ranges' : 'popular-song-ranges-' + (index + 1)
 )
 

@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { VERIFIED_RANGE_BATCH_32 as newest } from '../../src/songs-verified-batch-32.js'
 import { VERIFIED_RANGE_ALL, VERIFIED_RANGE_BATCH_32_NEW } from '../../src/songs-verified-all.js'
+import { VERIFIED_RANGE_BATCH_34 } from '../../src/songs-verified-batch-34.js'
 import { SONGS } from '../../src/songs-ui.js'
 const key=s=>s.artist+'\u0000'+s.title
 const known=new Map(SONGS.map(s=>[key(s),s]))
@@ -15,8 +16,8 @@ test('48 individual source-attributed entries and no fabricated ranges',()=>{
  assert.equal(newest.length,48)
  assert.equal(new Set(newest.map(key)).size,48)
  assert.equal(VERIFIED_RANGE_BATCH_32_NEW.length,11)
- assert.equal(VERIFIED_RANGE_ALL.length,2500)
- assert.equal(new Set(VERIFIED_RANGE_ALL.map(key)).size,2500)
+ assert.equal(VERIFIED_RANGE_ALL.length,2500+VERIFIED_RANGE_BATCH_34.length)
+ assert.equal(new Set(VERIFIED_RANGE_ALL.map(key)).size,2500+VERIFIED_RANGE_BATCH_34.length)
  for(const r of newest){
   assert.ok(sources.has(r.rangeSource),'source missing: '+key(r))
   assert.match(r.lowLabel,/^(low|mid1|mid2|hi|hihi)[A-G]#?$/)

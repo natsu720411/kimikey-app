@@ -6,6 +6,7 @@ import { SONGS as BASE } from '../src/songs.js'
 import { CATALOG_ALL_SONGS } from '../src/songs-catalog-all.js'
 import { KARAOKE_EXPANSION_SONGS } from '../src/songs-karaoke-expansion.js'
 import { VERIFIED_RANGE_ALL } from '../src/songs-verified-all.js'
+import { VERIFIED_RANGE_BATCH_34 } from '../src/songs-verified-batch-34.js'
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..')
 const key=s=>s.artist+'\u0000'+s.title
 const target=7000
@@ -13,7 +14,7 @@ const exact=new Set(SONGS.map(key))
 const expected=new Set([...BASE,...CATALOG_ALL_SONGS].map(key))
 if(SONGS.length!==target||exact.size!==target||expected.size!==target)throw Error('7,000-song catalog missing: '+SONGS.length+' UI / '+exact.size+' unique / '+expected.size+' source')
 if(KARAOKE_EXPANSION_SONGS.length<4900)throw Error('Insufficient sourced additions: '+KARAOKE_EXPANSION_SONGS.length)
-if(VERIFIED_RANGE_ALL.length!==2500)throw Error('Existing verified vocal ranges were altered')
+if(VERIFIED_RANGE_ALL.length!==2500+VERIFIED_RANGE_BATCH_34.length)throw Error('Existing verified vocal ranges were altered')
 for(const song of KARAOKE_EXPANSION_SONGS){
  if(song.rangeVerified!==false||song.catalogOnly!==true||!song.artist||!song.title||
     !/^https:\/\//.test(song.sourceUrl)||!song.sourceRecordId||
