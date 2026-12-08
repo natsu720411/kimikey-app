@@ -15,8 +15,8 @@ test('48 individual source-attributed entries and no fabricated ranges',()=>{
  assert.equal(newest.length,48)
  assert.equal(new Set(newest.map(key)).size,48)
  assert.equal(VERIFIED_RANGE_BATCH_32_NEW.length,11)
- assert.equal(VERIFIED_RANGE_ALL.length,1897)
- assert.equal(new Set(VERIFIED_RANGE_ALL.map(key)).size,1897)
+ assert.equal(VERIFIED_RANGE_ALL.length,2500)
+ assert.equal(new Set(VERIFIED_RANGE_ALL.map(key)).size,2500)
  for(const r of newest){
   assert.ok(sources.has(r.rangeSource),'source missing: '+key(r))
   assert.match(r.lowLabel,/^(low|mid1|mid2|hi|hihi)[A-G]#?$/)
