@@ -208,7 +208,7 @@ def main():
             for li in index.select("li"):
                 a=li.select_one('a[href]')
                 if not a:continue
-                url=urljoin("https://kkti.app/",a.get("href",""))
+                url=urljoin("https://kkti.app/key/songs/",a.get("href",""))
                 if not re.match(r"^https://kkti\.app/key/songs/\d+/?$",url) or url in seenUrls:continue
                 label=li.get_text(" ",strip=True)
                 name=re.sub(r"\s*最高音\s*(?:low|mid1|mid2|hi|hihi)[A-G]#?.*$","",label,flags=re.I)
