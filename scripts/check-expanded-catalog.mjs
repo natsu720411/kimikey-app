@@ -604,5 +604,5 @@ if (!songRangeIndexHtml.includes('/highest-note-songs/')) {
 }
 
 console.log(
-  `✅ Expanded catalog check passed: ${EXPECTED_VERIFIED_COUNT} verified ranges, 31 SEO hubs + crawl/range architecture, expanded search catalog present, range ordering and app-data mapping OK`
+  `✅ Expanded catalog check passed: ${EXPECTED_VERIFIED_COUNT} verified ranges, 32 SEO hubs + crawl/range architecture, expanded search catalog present, range ordering and app-data mapping OK`
 )

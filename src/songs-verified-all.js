@@ -29,6 +29,7 @@ import { VERIFIED_RANGE_BATCH_28 } from './songs-verified-batch-28.js'
 import { VERIFIED_RANGE_BATCH_29 } from './songs-verified-batch-29.js'
 import { VERIFIED_RANGE_BATCH_30 } from './songs-verified-batch-30.js'
 import { VERIFIED_RANGE_BATCH_31 } from './songs-verified-batch-31.js'
+import { VERIFIED_RANGE_BATCH_32 } from './songs-verified-batch-32.js'
 
 export const VERIFIED_RANGE_ALL = [
   ...VERIFIED_RANGE_100,
@@ -62,4 +63,5 @@ export const VERIFIED_RANGE_ALL = [
   ...VERIFIED_RANGE_BATCH_29,
   ...VERIFIED_RANGE_BATCH_30,
   ...VERIFIED_RANGE_BATCH_31,
+  ...VERIFIED_RANGE_BATCH_32,
 ]
