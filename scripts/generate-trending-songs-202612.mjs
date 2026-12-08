@@ -5,6 +5,7 @@ import {SONGS as base} from '../src/songs.js'
 import {CATALOG_500_SONGS as oldA} from '../src/songs-catalog-500.js'
 import {CATALOG_500_2_SONGS as oldB} from '../src/songs-catalog-500-2.js'
 import {TRENDING_SONGS_20261205 as latest} from '../src/songs-trending-20261205.js'
+import {CATALOG_ALL_SONGS as fullCatalog} from '../src/songs-catalog-all.js'
 import {VERIFIED_RANGE_ALL as verified} from '../src/songs-verified-all.js'
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..')
 const pub=path.join(root,'public'),SITE='https://kimikey-app.vercel.app',route='/trending-songs-202612/'
@@ -50,7 +51,7 @@ const html='<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta nam
 const dir=path.join(pub,'trending-songs-202612')
 fs.mkdirSync(dir,{recursive:true})
 fs.writeFileSync(path.join(dir,'index.html'),html,'utf8')
-const total=new Set([...old,...latest].map(key)).size
+const total=new Set([...base,...fullCatalog].map(key)).size
 fs.writeFileSync(path.join(pub,'trending-songs-stats.json'),JSON.stringify({checkedAt:'2026-12-05',chartDate:'2026-12-02',addedSongs:latest.length,searchableSongs:total,verifiedSongs:verified.length},null,2)+'\n','utf8')
 for(const relative of ['songs/index.html','song-range-index/index.html','latest-chart-songs/index.html']){
  const file=path.join(pub,relative)
