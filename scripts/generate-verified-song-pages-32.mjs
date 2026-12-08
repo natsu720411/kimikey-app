@@ -3,7 +3,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { SONGS as BASE_SONGS } from '../src/songs.js'
 import { CATALOG_ALL_SONGS } from '../src/songs-catalog-all.js'
-import { VERIFIED_RANGE_BATCH_32 } from '../src/songs-verified-batch-32.js'
+import { VERIFIED_RANGE_BATCH_32_NEW as VERIFIED_RANGE_BATCH_32 } from '../src/songs-verified-all.js'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const publicDir = path.join(root, 'public')
@@ -64,7 +64,7 @@ function songPage(song) {
   const url = `${SITE}/songs/${song.slug}/`
   const title = `${song.title}（${song.artist}）の音域｜最低音${song.lowLabel}・最高音${song.highLabel}｜キミキー`
   const description = `${song.artist}「${song.title}」の音域は${song.lowLabel}〜${song.highLabel}。公開されている曲単位の音域情報を参照した最低音・最高音の目安です。`
-  return `<!doctype html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(description)}"><meta name="robots" content="index, follow"><link rel="canonical" href="${url}"><meta property="og:image" content="${SITE}/og-image.png"><style>${css}</style></head><body><main class="wrap"><a class="logo" href="/">🎤 キミキー</a><article class="card"><h1>${escapeHtml(song.title)}（${escapeHtml(song.artist)}）の音域</h1><p>公開されている曲単位の音域情報を参照した最低音・最高音です。地声・裏声・フェイク・コーラスなどの扱いは参照元によって異なるため、音域の目安としてご利用ください。</p><div class="ranges"><div class="box">最低音<strong>${song.lowLabel}</strong>${song.lowNote}</div><div class="box">最高音<strong>${song.highLabel}</strong>${song.highNote}</div></div><p>音域幅は約${song.maxMidi-song.minMidi}半音です。</p><p>参照：<a href="${escapeHtml(song.rangeSource)}" rel="noopener noreferrer nofollow" target="_blank">音域データ参照元</a></p><p><a href="/?song=${encodeURIComponent(song.id)}">🎤 自分の音域と比較する</a>　<a href="/karaoke-key-check/">🔑 キーを調べる</a></p><p><a href="/popular-song-ranges-32/">第32弾48曲の一覧へ</a></p></article></main></body></html>`
+  return `<!doctype html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(description)}"><meta name="robots" content="index, follow"><link rel="canonical" href="${url}"><meta property="og:image" content="${SITE}/og-image.png"><style>${css}</style></head><body><main class="wrap"><a class="logo" href="/">🎤 キミキー</a><article class="card"><h1>${escapeHtml(song.title)}（${escapeHtml(song.artist)}）の音域</h1><p>公開されている曲単位の音域情報を参照した最低音・最高音です。地声・裏声・フェイク・コーラスなどの扱いは参照元によって異なるため、音域の目安としてご利用ください。</p><div class="ranges"><div class="box">最低音<strong>${song.lowLabel}</strong>${song.lowNote}</div><div class="box">最高音<strong>${song.highLabel}</strong>${song.highNote}</div></div><p>音域幅は約${song.maxMidi-song.minMidi}半音です。</p><p>参照：<a href="${escapeHtml(song.rangeSource)}" rel="noopener noreferrer nofollow" target="_blank">音域データ参照元</a></p><p><a href="/?song=${encodeURIComponent(song.id)}">🎤 自分の音域と比較する</a>　<a href="/karaoke-key-check/">🔑 キーを調べる</a></p><p><a href="/popular-song-ranges-32/">第32弾11曲の一覧へ</a></p></article></main></body></html>`
 }
 
 fs.mkdirSync(songsDir,{recursive:true})
@@ -83,9 +83,9 @@ const artistSections=[...byArtist.entries()].map(([artist,artistSongs])=>{
   const links=artistSongs.map(song=>`<a class="song" href="/songs/${song.slug}/"><span><strong>${escapeHtml(song.title)}</strong></span><span>${song.lowLabel}〜${song.highLabel}</span></a>`).join('')
   return `<h2 class="artist">${escapeHtml(artist)}</h2><div class="songs">${links}</div>`
 }).join('')
-const hubDescription='音域資料を照合した48曲の確認済み音域を一覧で掲載。'
+const hubDescription='音域資料を照合した新規11曲の確認済み音域を一覧で掲載。'
 fs.writeFileSync(path.join(hubDir,'index.html'),
-`<!doctype html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>確認済み48曲の音域一覧 第32弾｜キミキー</title><meta name="description" content="${escapeHtml(hubDescription)}"><meta name="robots" content="index, follow"><link rel="canonical" href="${SITE}/popular-song-ranges-32/"><style>${css}</style></head><body><main class="wrap"><a class="logo" href="/">🎤 キミキー</a><article class="card"><h1>確認済み48曲の音域一覧 第32弾</h1><p>曲単位の公開情報で確認できた最低音・最高音を、音域の目安として掲載しています。</p>${artistSections}</article></main></body></html>`,'utf8')
+`<!doctype html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>新規音域11曲の音域一覧 第32弾｜キミキー</title><meta name="description" content="${escapeHtml(hubDescription)}"><meta name="robots" content="index, follow"><link rel="canonical" href="${SITE}/popular-song-ranges-32/"><style>${css}</style></head><body><main class="wrap"><a class="logo" href="/">🎤 キミキー</a><article class="card"><h1>新規音域11曲の音域一覧 第32弾</h1><p>曲単位の公開情報で確認できた最低音・最高音を、音域の目安として掲載しています。</p>${artistSections}</article></main></body></html>`,'utf8')
 
 const sitemapPath=path.join(publicDir,'sitemap.xml')
 let sitemap=fs.readFileSync(sitemapPath,'utf8')
@@ -95,3 +95,4 @@ const additions=urls.filter(url=>!sitemap.includes(`<loc>${url}</loc>`))
 if(additions) sitemap=sitemap.replace('</urlset>',`${additions}\n</urlset>`)
 fs.writeFileSync(sitemapPath,sitemap,'utf8')
 console.log(`✅ Thirty-second verified range pages: ${songs.length}`)
+console.log('Newly sourced songs: '+songs.map(s=>s.artist+' / '+s.title).join(' ; '))

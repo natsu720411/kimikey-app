@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { VERIFIED_RANGE_BATCH_32 as batch } from '../src/songs-verified-batch-32.js'
+import { VERIFIED_RANGE_BATCH_32_NEW as batch } from '../src/songs-verified-all.js'
 import { SONGS } from '../src/songs-ui.js'
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..')
 const dir=path.join(root,'dist')
@@ -27,4 +27,4 @@ const assets=fs.readdirSync(path.join(dir,'assets')).filter(n=>n.endsWith('.js')
 for(const sample of [batch[0],batch[Math.floor(batch.length/2)],batch.at(-1)]){
  if(!assets.includes(sample.title))throw Error('New sourced song not in client bundle: '+key(sample))
 }
-console.log('Verified batch 32: 48 source-attributed ranges, unique catalog, SEO index + links + sitemap + client bundle')
+console.log('Verified batch 32: 11 newly source-attributed ranges, unique catalog, SEO index + links + sitemap + client bundle')

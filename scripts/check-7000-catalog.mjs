@@ -13,7 +13,7 @@ const exact=new Set(SONGS.map(key))
 const expected=new Set([...BASE,...CATALOG_ALL_SONGS].map(key))
 if(SONGS.length!==target||exact.size!==target||expected.size!==target)throw Error('7,000-song catalog missing: '+SONGS.length+' UI / '+exact.size+' unique / '+expected.size+' source')
 if(KARAOKE_EXPANSION_SONGS.length<4900)throw Error('Insufficient sourced additions: '+KARAOKE_EXPANSION_SONGS.length)
-if(VERIFIED_RANGE_ALL.length!==1934)throw Error('Existing verified vocal ranges were altered')
+if(VERIFIED_RANGE_ALL.length!==1897)throw Error('Existing verified vocal ranges were altered')
 for(const song of KARAOKE_EXPANSION_SONGS){
  if(song.rangeVerified!==false||song.catalogOnly!==true||!song.artist||!song.title||
     !/^https:\/\//.test(song.sourceUrl)||!song.sourceRecordId||

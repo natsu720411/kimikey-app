@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { VERIFIED_RANGE_BATCH_32 as newest } from '../../src/songs-verified-batch-32.js'
-import { VERIFIED_RANGE_ALL } from '../../src/songs-verified-all.js'
+import { VERIFIED_RANGE_ALL, VERIFIED_RANGE_BATCH_32_NEW } from '../../src/songs-verified-all.js'
 import { SONGS } from '../../src/songs-ui.js'
 const key=s=>s.artist+'\u0000'+s.title
 const known=new Map(SONGS.map(s=>[key(s),s]))
@@ -14,7 +14,8 @@ const sources=new Set([
 test('48 individual source-attributed entries and no fabricated ranges',()=>{
  assert.equal(newest.length,48)
  assert.equal(new Set(newest.map(key)).size,48)
- assert.equal(VERIFIED_RANGE_ALL.length,1934)
+ assert.equal(VERIFIED_RANGE_BATCH_32_NEW.length,11)
+ assert.equal(VERIFIED_RANGE_ALL.length,1897)
  assert.equal(new Set(VERIFIED_RANGE_ALL.map(key)).size,1934)
  for(const r of newest){
   assert.ok(sources.has(r.rangeSource),'source missing: '+key(r))
@@ -24,8 +25,10 @@ test('48 individual source-attributed entries and no fabricated ranges',()=>{
   const found=known.get(key(r))
   assert.ok(found,'missing named artist/song: '+key(r))
   assert.equal(found.rangeVerified,true,'not registered as sourced range: '+key(r))
-  assert.equal(found.lowLabel,r.lowLabel)
-  assert.equal(found.highLabel,r.highLabel)
+  if(VERIFIED_RANGE_BATCH_32_NEW.some(s=>key(s)===key(r))){
+   assert.equal(found.lowLabel,r.lowLabel)
+   assert.equal(found.highLabel,r.highLabel)
+  }
   assert.ok(Number.isFinite(found.minMidi)&&Number.isFinite(found.maxMidi))
   assert.ok(found.minMidi<=found.maxMidi)
  }
