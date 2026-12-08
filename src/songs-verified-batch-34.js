@@ -3984,5 +3984,325 @@ export const VERIFIED_RANGE_BATCH_34 = [
     "highLabel": "hiC",
     "rangeVerified": true,
     "rangeSource": "https://kkti.app/key/songs/2743"
+  },
+  {
+    "artist": "aiko",
+    "title": "愛の病",
+    "lowLabel": "mid2B",
+    "highLabel": "hiC#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/21.html"
+  },
+  {
+    "artist": "aiko",
+    "title": "あした",
+    "lowLabel": "mid2C",
+    "highLabel": "hiD",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/21.html"
+  },
+  {
+    "artist": "aiko",
+    "title": "あたしの向こう",
+    "lowLabel": "mid1G",
+    "highLabel": "hiD",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/21.html"
+  },
+  {
+    "artist": "aiko",
+    "title": "あなたと握手",
+    "lowLabel": "mid1F#",
+    "highLabel": "hiC#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/21.html"
+  },
+  {
+    "artist": "aiko",
+    "title": "あなたの唄",
+    "lowLabel": "mid1G#",
+    "highLabel": "hiD#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/21.html"
+  },
+  {
+    "artist": "aiko",
+    "title": "あの子の夢",
+    "lowLabel": "mid2A",
+    "highLabel": "hiD#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/21.html"
+  },
+  {
+    "artist": "aiko",
+    "title": "アンドロメダ",
+    "lowLabel": "mid1E",
+    "highLabel": "hiC#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/21.html"
+  },
+  {
+    "artist": "aiko",
+    "title": "おやすみなさい",
+    "lowLabel": "mid2B",
+    "highLabel": "hiC#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/21.html"
+  },
+  {
+    "artist": "aiko",
+    "title": "オレンジな満月",
+    "lowLabel": "mid2A",
+    "highLabel": "hiD",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/21.html"
+  },
+  {
+    "artist": "aiko",
+    "title": "かばん",
+    "lowLabel": "mid1G",
+    "highLabel": "hiC#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/21.html"
+  },
+  {
+    "artist": "aiko",
+    "title": "彼の落書き",
+    "lowLabel": "mid2B",
+    "highLabel": "hiD#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/21.html"
+  },
+  {
+    "artist": "aiko",
+    "title": "雲は白リンゴは赤",
+    "lowLabel": "mid1F",
+    "highLabel": "hiD#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/21.html"
+  },
+  {
+    "artist": "aiko",
+    "title": "シアワセ",
+    "lowLabel": "mid2A#",
+    "highLabel": "hiD",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/21.html"
+  },
+  {
+    "artist": "aiko",
+    "title": "ジェット",
+    "lowLabel": "mid2A#",
+    "highLabel": "hiF",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/21.html"
+  },
+  {
+    "artist": "aiko",
+    "title": "舌打ち",
+    "lowLabel": "mid1G",
+    "highLabel": "hiC",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/21.html"
+  },
+  {
+    "artist": "ASIAN KUNG-FU GENERATION",
+    "title": "青空と黒い猫",
+    "lowLabel": "mid1C",
+    "highLabel": "hiC",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/148.html"
+  },
+  {
+    "artist": "ASIAN KUNG-FU GENERATION",
+    "title": "青の歌",
+    "lowLabel": "lowG",
+    "highLabel": "hiA",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/148.html"
+  },
+  {
+    "artist": "ASIAN KUNG-FU GENERATION",
+    "title": "新しい世界",
+    "lowLabel": "mid1G#",
+    "highLabel": "hiA",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/148.html"
+  },
+  {
+    "artist": "ASIAN KUNG-FU GENERATION",
+    "title": "アネモネの咲く春に",
+    "lowLabel": "lowG#",
+    "highLabel": "mid2G#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/148.html"
+  },
+  {
+    "artist": "ASIAN KUNG-FU GENERATION",
+    "title": "雨上がりの希望",
+    "lowLabel": "mid1C",
+    "highLabel": "mid2G",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/148.html"
+  },
+  {
+    "artist": "ASIAN KUNG-FU GENERATION",
+    "title": "暗号のワルツ",
+    "lowLabel": "mid1E",
+    "highLabel": "hiA",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/148.html"
+  },
+  {
+    "artist": "ASIAN KUNG-FU GENERATION",
+    "title": "アンダースタンド",
+    "lowLabel": "mid1E",
+    "highLabel": "hiC#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/148.html"
+  },
+  {
+    "artist": "ASIAN KUNG-FU GENERATION",
+    "title": "イエロー",
+    "lowLabel": "mid1A#",
+    "highLabel": "mid2G",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/148.html"
+  },
+  {
+    "artist": "ASIAN KUNG-FU GENERATION",
+    "title": "今を生きて",
+    "lowLabel": "mid2A",
+    "highLabel": "hiB",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/148.html"
+  },
+  {
+    "artist": "ASIAN KUNG-FU GENERATION",
+    "title": "嘘とワンダーランド",
+    "lowLabel": "mid1G",
+    "highLabel": "hiB",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/148.html"
+  },
+  {
+    "artist": "ASIAN KUNG-FU GENERATION",
+    "title": "AとZ",
+    "lowLabel": "mid1F#",
+    "highLabel": "hiC#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/148.html"
+  },
+  {
+    "artist": "ASIAN KUNG-FU GENERATION",
+    "title": "江ノ島エスカー",
+    "lowLabel": "mid1D",
+    "highLabel": "hiA",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/148.html"
+  },
+  {
+    "artist": "ASIAN KUNG-FU GENERATION",
+    "title": "エントランス",
+    "lowLabel": "mid1G",
+    "highLabel": "hiA",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/148.html"
+  },
+  {
+    "artist": "ASIAN KUNG-FU GENERATION",
+    "title": "エンパシー",
+    "lowLabel": "mid1C",
+    "highLabel": "hiC",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/148.html"
+  },
+  {
+    "artist": "ASIAN KUNG-FU GENERATION",
+    "title": "オールドスクール",
+    "lowLabel": "mid1F#",
+    "highLabel": "hiB",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/148.html"
+  },
+  {
+    "artist": "ASIAN KUNG-FU GENERATION",
+    "title": "おかえりジョニー",
+    "lowLabel": "lowF#",
+    "highLabel": "hiA#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/148.html"
+  },
+  {
+    "artist": "ASIAN KUNG-FU GENERATION",
+    "title": "お祭りのあと",
+    "lowLabel": "mid2A",
+    "highLabel": "hiA",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/148.html"
+  },
+  {
+    "artist": "ASIAN KUNG-FU GENERATION",
+    "title": "絵画教室",
+    "lowLabel": "mid1F",
+    "highLabel": "hiA",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/148.html"
+  },
+  {
+    "artist": "ASIAN KUNG-FU GENERATION",
+    "title": "解放区",
+    "lowLabel": "lowF",
+    "highLabel": "mid2G#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/148.html"
+  },
+  {
+    "artist": "ASIAN KUNG-FU GENERATION",
+    "title": "海岸通り",
+    "lowLabel": "mid1C#",
+    "highLabel": "mid2F#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/148.html"
+  },
+  {
+    "artist": "ASIAN KUNG-FU GENERATION",
+    "title": "踵で愛を打ち鳴らせ",
+    "lowLabel": "lowG",
+    "highLabel": "hiC",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/148.html"
+  },
+  {
+    "artist": "ASIAN KUNG-FU GENERATION",
+    "title": "架空生物のブルース",
+    "lowLabel": "mid1A#",
+    "highLabel": "mid2F#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/148.html"
+  },
+  {
+    "artist": "ASIAN KUNG-FU GENERATION",
+    "title": "鎌倉グッドバイ",
+    "lowLabel": "mid1E",
+    "highLabel": "mid2F#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/148.html"
+  },
+  {
+    "artist": "ASIAN KUNG-FU GENERATION",
+    "title": "君の街まで",
+    "lowLabel": "mid1G#",
+    "highLabel": "hiC#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/148.html"
+  },
+  {
+    "artist": "DREAMS COME TRUE",
+    "title": "もしも雪なら",
+    "lowLabel": "mid1G",
+    "highLabel": "hiE",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/94.html"
   }
 ]

@@ -1,19 +1,21 @@
 {
   "baselineVerified": 2500,
   "targetVerified": 5000,
-  "added": 498,
-  "projectedVerified": 2998,
-  "stillMissingForTarget": 2002,
+  "added": 538,
+  "projectedVerified": 3038,
+  "stillMissingForTarget": 1962,
   "pagesFetched": {
     "kkti.app": 60
   },
   "metrics": {
-    "kkti_added": 59
+    "kkti_added": 59,
+    "atwiki_manual_added": 40
   },
   "sourceDomains": [
     "kkti.app",
-    "voice-key.news"
+    "voice-key.news",
+    "w.atwiki.jp"
   ],
   "sourceCitationRequired": true,
-  "notes": "Voice-key high combines chest and falsetto; KKTI uses published lead-range highest. Unverified songs retain no made-up notes."
+  "notes": "Voice-key high combines chest and falsetto; KKTI uses published lead-range highest. Unverified songs retain no made-up notes. Manual atwiki references: highest of chest and falsetto excluding separate ad-lib/fake; community-reported reference, not independently measured."
 }

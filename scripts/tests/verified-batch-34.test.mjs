@@ -19,7 +19,7 @@ test('new sourced ranges are exact song matches, without duplicate or invented p
   const id=key(row)
   assert.ok(!baseline.has(id),'preexisting verified range: '+id)
   assert.equal(row.rangeVerified,true)
-  assert.match(row.rangeSource,/^https:\/\/(?:voice-key\.news|kkti\.app)\//)
+  assert.match(row.rangeSource,/^https:\/\/(?:voice-key\.news|kkti\.app|w\.atwiki\.jp)\//)
   assert.ok(midi(row.lowLabel)<=midi(row.highLabel) && Number.isFinite(midi(row.highLabel)),id)
   const song=known.get(id)
   assert.ok(song,id)
