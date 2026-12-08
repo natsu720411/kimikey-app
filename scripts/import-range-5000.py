@@ -203,6 +203,7 @@ def main():
         if index:
             links=index.select('a[href*="/key/songs/"]')
             print("KKTI HTML structure: li=%s anchors=%s first-anchor=%s"%(len(index.select('li')),len(links),str(links[0].parent)[:450] if links else 'none'),flush=True)
+            print("KKTI first source list item:",str(index.select("li")[0])[:900] if index.select("li") else "none",flush=True)
             seenUrls=set()
             for li in index.select("li"):
                 a=li.select_one('a[href]')
