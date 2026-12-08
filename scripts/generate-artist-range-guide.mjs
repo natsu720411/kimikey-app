@@ -44,7 +44,7 @@ const html = '<!doctype html><html lang="ja"><head><meta charset="UTF-8">'+
 '</head><body><main><p><a href="/">🎤 キミキー</a> ・ <a href="/song-range-index/">音域一覧</a></p>'+
 '<article><h1>アーティスト別の確認済み音域一覧</h1>'+
 '<p>最低音・最高音の参照元がある曲から、収録数の多いアーティスト40組を掲載。曲名から詳細ページへ進めます。音域は歌唱時の目安で、地声・裏声の扱いが出典によって異なる場合があります。</p>'+
-'<nav class="nav" aria-label="アーティストから選ぶ">'+nav+'</nav></article>'+sections+
+'<p><a href="/artist-karaoke-guides/">アーティスト別に最高音が低い曲から選ぶ（歌いやすい曲の比較）</a></p>'+ '<nav class="nav" aria-label="アーティストから選ぶ">'+nav+'</nav></article>'+sections+
 '<p><a href="/song-range-index/">全音域一覧に戻る</a> ・ <a href="/highest-note-songs/">最高音別に探す</a></p></main></body></html>'
 const out = path.join(root, 'public', 'artist-range-guide')
 fs.mkdirSync(out, { recursive:true })
