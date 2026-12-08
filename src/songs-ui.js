@@ -19,7 +19,22 @@ CATALOG_ALL_SONGS.forEach((song,index) => {
 })
 export const SONGS = [...all.values()].map(song => {
   const fromSource = verified.get(idKey(song))
-  if (!fromSource) return song
+  if (!fromSource) {
+    // Legacy records may carry old numeric estimates or an inherited verified flag.
+    // Only the source-reviewed registry above can mark a song as rangeVerified.
+    // Do not reuse an unreviewed numeric estimate for karaoke key recommendations.
+    if (song.rangeVerified === true) {
+      const { minMidi, maxMidi, lowMidi, highMidi, low, high, lowLabel, highLabel,
+        rangeSource, ...unverified } = song
+      return {
+        ...unverified,
+        rangeVerified: false,
+        catalogOnly: true,
+        sourceType: '音域未確認',
+      }
+    }
+    return song
+  }
   const minMidi = pitchToMidi(fromSource.lowLabel)
   const maxMidi = pitchToMidi(fromSource.highLabel)
   if (minMidi > maxMidi) throw new Error('Invalid verified range order for ' + idKey(song))
