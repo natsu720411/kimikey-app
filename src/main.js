@@ -17,6 +17,7 @@ import {
   updateSavedRangeDisplay as updateSavedRangeDisplayFromStorage,
 } from './range-storage.js'
 import { initSongSearch } from './song-search.js'
+import { RANGE_PRESETS, createRangeComparison, formatKaraokeKey } from './ui-vocal-range.js'
 import {
   midiToFrequency,
   frequencyToMidi,
@@ -161,18 +162,47 @@ app.innerHTML = `
 
   </header>
 
-  <section id="getting-started" class="getting-started" aria-labelledby="gettingStartedTitle">
-    <h2 id="gettingStartedTitle">はじめての方はこちら</h2>
-    <div class="step-list">
-      <div class="step-item"><span>1</span><strong>マイクを開始</strong></div>
-      <div class="step-arrow" aria-hidden="true">→</div>
-      <div class="step-item"><span>2</span><strong>音域を測定</strong></div>
-      <div class="step-arrow" aria-hidden="true">→</div>
-      <div class="step-item"><span>3</span><strong>歌いたい曲を診断</strong></div>
+  <section id="getting-started" class="getting-started start-hero" aria-labelledby="gettingStartedTitle">
+    <p class="hero-eyebrow">キミキー ｜ 無料・インストール不要</p>
+    <h2 id="gettingStartedTitle">あなたの声に合う曲とキーを見つけよう</h2>
+    <p class="hero-lead">声の高さを測る、または好きな曲を探す。やりたいことからすぐに始められます。</p>
+    <div class="hero-entry-grid">
+      <div class="hero-entry hero-measure">
+        <span class="hero-icon" aria-hidden="true">🎤</span>
+        <strong>自分の声を測る</strong>
+        <p>マイクで最低音・最高音を測定。おすすめの曲とキーを調べよう。</p>
+        <button id="quickMeasureButton" type="button" class="quick-measure-button">✨ かんたん音域測定（12秒）</button>
+        <small>録音ファイルは送信しません</small>
+      </div>
+      <div class="hero-entry hero-find">
+        <span class="hero-icon" aria-hidden="true">🔎</span>
+        <strong>歌いたい曲を探す</strong>
+        <p>曲名・アーティストから音域を確認。測定前でも検索できます。</p>
+        <form id="heroSongSearchForm" class="hero-search-form" role="search">
+          <label class="visually-hidden" for="heroSongSearchInput">歌いたい曲やアーティスト</label>
+          <input id="heroSongSearchInput" type="search" autocomplete="off" placeholder="例：Lemon、米津玄師" enterkeyhint="search">
+          <button type="submit">検索</button>
+        </form>
+        <button id="heroFocusSongSearch" class="hero-search-more" type="button">条件から曲を探す →</button>
+      </div>
     </div>
-    <button id="quickMeasureButton" class="quick-measure-button">✨ かんたん音域測定（12秒）</button>
-    <p class="quick-measure-help">1回タップして、低い声から高い声まで「あー」と伸ばすだけ。自動で終了します。</p>
-    <button id="micButton" class="main-button top-mic-button secondary-mic-button">🎤 マイクだけ開始</button>
+    <div class="hero-steps" aria-label="音域診断の流れ">
+      <span>① 声を測る</span><span aria-hidden="true">›</span><span>② 曲を選ぶ</span><span aria-hidden="true">›</span><span>③ おすすめキーを確認</span>
+    </div>
+    <details class="preset-disclosure" id="rangePresetPanel">
+      <summary>マイクなしでお試し（参考声域プリセット）</summary>
+      <p>実測の代わりに仮の音域を設定して、曲やキーの診断を体験できます。性別・声域の目安は個人差が大きいため、実際の声域を表すものではありません。保存済みの実測結果は上書きしません。</p>
+      <div class="preset-grid" role="group" aria-label="参考声域を選ぶ">
+        <button type="button" data-range-preset="male-low">男性・低め</button>
+        <button type="button" data-range-preset="male-mid">男性・平均</button>
+        <button type="button" data-range-preset="female-mid">女性・平均</button>
+        <button type="button" data-range-preset="female-high">女性・高め</button>
+      </div>
+      <p id="presetStatus" class="preset-status" role="status" aria-live="polite">選ぶと、体験用の音域を一時的に適用します。</p>
+      <button id="clearSampleRange" class="preset-restore" type="button" hidden>体験を終了・保存済み音域に戻す</button>
+    </details>
+    <p class="quick-measure-help">測定は低い声から高い声まで、無理のない範囲で「あー」と発声してください。</p>
+    <button id="micButton" class="main-button top-mic-button secondary-mic-button" type="button">🎤 マイクだけ開始</button>
   </section>
 
 
@@ -1060,6 +1090,13 @@ app.innerHTML = `
       ---
     </div>
     <p id="analysisRangeSource" class="analysis-range-source" aria-live="polite"></p>
+    <p id="savedKeySummary" class="saved-key-summary" aria-live="polite">保存済みのキーはありません</p>
+
+    <div id="keyHero" class="key-hero hidden" aria-live="polite">
+      <span class="key-hero-kicker">あなたにおすすめのカラオケキー</span>
+      <strong id="heroSuggestedKey">---</strong>
+      <span id="keyHeroHelp">自分の声域と曲の音域から計算した目安</span>
+    </div>
 
     <div class="analysis-grid">
 
@@ -1085,6 +1122,14 @@ app.innerHTML = `
 
     </div>
 
+
+    <section id="rangeComparison" class="range-comparison hidden" aria-label="声域と曲の音域を同じ目盛りで比較">
+      <h3>自分の声域と曲の音域を比較</h3>
+      <div class="range-plot-row"><div class="range-plot-label"><strong>自分の声域</strong><span id="userRangeLabel">---</span></div><div class="range-plot-track"><div id="userRangeBar" class="range-plot-fill user-fill"></div></div></div>
+      <div class="range-plot-row"><div class="range-plot-label"><strong>曲の音域（キー変更後）</strong><span id="songRangeLabel">---</span></div><div class="range-plot-track"><div id="songRangeBar" class="range-plot-fill song-fill"></div></div></div>
+      <div class="range-plot-axis"><span id="rangeAxisLow">---</span><span id="rangeAxisHigh">---</span></div>
+      <p id="rangeCompareNote" class="range-compare-note">音域の位置は同じ目盛りで比較しています。</p>
+    </section>
 
     <div
       id="keyJudgement"
@@ -1174,10 +1219,10 @@ app.innerHTML = `
     </div>
 
   </footer>
-  <nav class="mobile-quick-nav" aria-label="スマホ用ショートカット">
-    <a href="#getting-started">🎤 音域を測る</a>
-    <a href="#songBrowseTitle">🎵 曲を探す</a>
-    <a href="#personalSongsTitle">⭐ マイ曲リスト</a>
+  <nav class="mobile-quick-nav" aria-label="スマホの主要メニュー">
+    <a href="#songSearch"><span aria-hidden="true">🔎</span><strong>曲を探す</strong></a>
+    <a href="#getting-started"><span aria-hidden="true">🎤</span><strong>声を測る</strong></a>
+    <a href="#personalSongsTitle"><span aria-hidden="true">⭐</span><strong>保存した曲</strong></a>
   </nav>
 
 
@@ -1274,6 +1319,7 @@ let selectedSongAnalysis = null
 const FAVORITE_STORAGE_KEY = 'kimikey-favorite-songs-v1'
 const RECENT_STORAGE_KEY = 'kimikey-recent-songs-v1'
 const QUICK_MEASURE_SECONDS = 12
+let activeRangePreset = null
 
 let lastPitchAnalysisAt = 0
 let lastQualityFeedbackAt = 0
@@ -1368,6 +1414,10 @@ function showKaraokeNoteForm(song) {
     : null
   const suggested = Number.isInteger(proposed) ? proposed : 0
   shift.value = String(saved?.keyShift ?? suggested)
+  const savedSummary = document.querySelector('#savedKeySummary')
+  if (savedSummary) savedSummary.textContent = saved
+    ? '前回の記録：' + saved.status + ' ・ キー ' + formatKaraokeKey(saved.keyShift)
+    : 'まだキーの保存記録はありません'
   if (feedback) feedback.textContent = saved
     ? '前回の記録を読み込みました'
     : 'この端末だけに保存されます。'
@@ -1497,17 +1547,23 @@ function renderResultSummary({ scroll = false } = {}) {
 
   document.querySelector('#resultRangeText').textContent =
     `${midiToNoteName(range.low)} 〜 ${midiToNoteName(range.high)}`
-  document.querySelector('#resultRangeType').textContent = range.label
+  document.querySelector('#resultRangeType').textContent = activeRangePreset ? '体験用の参考声域' : range.label
   document.querySelector('#resultRangeWidth').textContent =
     `${width}半音（約${(width / 12).toFixed(1)}オクターブ）`
   document.querySelector('#resultCenterNote').textContent = midiToNoteName(center)
   document.querySelector('#resultRangeLevel').textContent = getRangeLevel(center)
-  document.querySelector('#resultSummaryMessage').textContent =
-    hasComfortRange()
+  document.querySelector('#resultSummaryMessage').textContent = activeRangePreset
+    ? 'これは実測結果ではありません。目安の声域で曲とキーの診断を試しています。正確に選ぶにはマイクで測定してください。'
+    : hasComfortRange()
       ? '快適音域を基準に、歌いやすい曲とおすすめキーを探せます。'
       : 'まずはこの音域で曲を探せます。快適音域も測るとキー判定がさらに細かくなります。'
 
   card.classList.remove('hidden')
+  const share = document.querySelector('#shareRangeResult')
+  if (share) {
+    share.disabled = Boolean(activeRangePreset)
+    share.title = activeRangePreset ? '体験用の声域は測定結果として共有できません' : ''
+  }
 
   if (scroll) {
     card.scrollIntoView({ behavior: 'smooth', block: 'center' })
@@ -1662,6 +1718,10 @@ async function startQuickMeasurement() {
 // ==========================================
 
 function saveRangeData() {
+  activeRangePreset = null
+  const restoreButton = document.querySelector('#clearSampleRange')
+  if (restoreButton) restoreButton.hidden = true
+  document.querySelectorAll('[data-range-preset]').forEach(b => b.setAttribute('aria-pressed','false'))
   saveRangeDataToStorage({ hasAnyRange, limitLowestMidi, limitHighestMidi, comfortLowestMidi, comfortHighestMidi })
 }
 
@@ -2595,6 +2655,30 @@ function renderKeyShiftTable(
 // 曲分析
 // ==========================================
 
+
+function renderSongRangeComparison(songLow, songHigh, keyShift) {
+  const range = getRangeForSummary()
+  const panel = document.querySelector('#rangeComparison')
+  if (!panel) return
+  const chart = range ? createRangeComparison(range.low, range.high, songLow, songHigh, keyShift) : null
+  panel.classList.toggle('hidden', !chart)
+  if (!chart) return
+  for (const [id, bar] of [['#userRangeBar', chart.user], ['#songRangeBar', chart.song]]) {
+    const el = document.querySelector(id)
+    el.style.left = bar.left.toFixed(2) + '%'
+    el.style.width = Math.max(bar.width, 1).toFixed(2) + '%'
+  }
+  document.querySelector('#userRangeLabel').textContent =
+    midiToNoteName(range.low) + ' 〜 ' + midiToNoteName(range.high)
+  document.querySelector('#songRangeLabel').textContent =
+    midiToNoteName(chart.shiftedLow) + ' 〜 ' + midiToNoteName(chart.shiftedHigh)
+  document.querySelector('#rangeAxisLow').textContent = midiToNoteName(chart.axisLow)
+  document.querySelector('#rangeAxisHigh').textContent = midiToNoteName(chart.axisHigh)
+  document.querySelector('#rangeCompareNote').textContent = activeRangePreset
+    ? '体験用の参考声域との比較です。実際の歌いやすさの判定にはマイク測定をお試しください。'
+    : '音域は同じ目盛りで表示しています。最高音が収まっても、声の出しやすさには個人差があります。'
+}
+
 function showSongAnalysis(song) {
 
   const sourceElement = document.querySelector('#analysisRangeSource')
@@ -2635,7 +2719,8 @@ function showSongAnalysis(song) {
   card.classList.remove(
     'hidden'
   )
-
+  document.querySelector('#keyHero')?.classList.add('hidden')
+  document.querySelector('#rangeComparison')?.classList.add('hidden')
 
   const songLow =
     getSongLowMidi(song)
@@ -2789,6 +2874,12 @@ function showSongAnalysis(song) {
     )} 〜 ${midiToNoteName(
       result.shiftedHigh
     )}`
+  document.querySelector('#heroSuggestedKey').textContent = formatKeyShift(result.shift)
+  document.querySelector('#keyHeroHelp').textContent = activeRangePreset
+    ? '参考声域で試したキーです（実測結果ではありません）'
+    : '測定した音域から計算したキーの目安です'
+  document.querySelector('#keyHero').classList.remove('hidden')
+  renderSongRangeComparison(songLow, songHigh, result.shift)
 
 
   if (
@@ -5009,6 +5100,10 @@ document.querySelector(
   'click',
   () => {
 
+    activeRangePreset = null
+    const restoreButton = document.querySelector('#clearSampleRange')
+    if (restoreButton) restoreButton.hidden = true
+    document.querySelectorAll('[data-range-preset]').forEach(b=>b.setAttribute('aria-pressed','false'))
     measuringMode = null
 
     limitLowestMidi = null
@@ -5126,6 +5221,10 @@ async function initializeSongCatalog() {
         songs: SONGS,
         onSongSelected: showSongAnalysis,
         getSongPageHref,
+        getSongNotes: loadKaraokeNotes,
+        getSongAnalysis: song => hasAnyRange()
+          ? calculateSongKey(song, {limitLowestMidi,limitHighestMidi,comfortLowestMidi,comfortHighestMidi})
+          : null,
         getSongFit: song => {
           if (!hasAnyRange()) return false
           const result = calculateSongKey(song, {
@@ -5158,6 +5257,25 @@ async function initializeSongCatalog() {
   })()
   return catalogInitialization
 }
+
+function focusMainSongSearch(query = null) {
+  const search = document.querySelector('#songSearch')
+  if (!search) return
+  if (query !== null) search.value = query
+  initializeSongCatalog().then(()=>{
+    search.dispatchEvent(new Event('input',{bubbles:true}))
+    search.scrollIntoView({behavior:'smooth',block:'center'})
+    search.focus({preventScroll:true})
+  })
+}
+document.querySelector('#heroSongSearchForm')?.addEventListener('submit',event=>{
+  event.preventDefault()
+  const query=document.querySelector('#heroSongSearchInput')?.value?.trim() ?? ''
+  focusMainSongSearch(query)
+  trackUsageEvent('hero_song_search',{has_query:query?'yes':'no'})
+})
+document.querySelector('#heroFocusSongSearch')?.addEventListener('click',()=>focusMainSongSearch())
+
 const catalogInput = document.querySelector('#songSearch')
 if (catalogInput) catalogInput.disabled = true
 document.querySelector('#songSearchResults').textContent = '曲データを読み込み中...'
@@ -5213,6 +5331,68 @@ document.querySelector('#applyManualRange')?.addEventListener('click',()=>{
   trackUsageEvent('manual_range_saved')
   initializeSongCatalog()
 })
+
+
+function refreshDisplayedRanges() {
+  for (const [id, midi] of [
+    ['#limitLowestNote',limitLowestMidi], ['#limitHighestNote',limitHighestMidi],
+    ['#comfortLowestNote',comfortLowestMidi], ['#comfortHighestNote',comfortHighestMidi],
+  ]) {
+    const node = document.querySelector(id)
+    if (node) node.textContent = Number.isFinite(midi) ? midiToNoteName(midi) : '---'
+  }
+  syncManualRangeForm()
+  updateRangeKeys()
+  renderRecommendations()
+  renderResultSummary()
+  if (selectedSong) showSongAnalysis(selectedSong)
+}
+function updatePresetButtons() {
+  document.querySelectorAll('[data-range-preset]').forEach(button=>{
+    button.setAttribute('aria-pressed', String(button.dataset.rangePreset === activeRangePreset?.id))
+  })
+  const restore = document.querySelector('#clearSampleRange')
+  if (restore) restore.hidden = !activeRangePreset
+}
+function applyRangePreset(id) {
+  const preset = RANGE_PRESETS.find(p=>p.id===id)
+  if (!preset) return
+  if (measuringMode) stopRangeMeasurement()
+  else if (running) stopMicrophone()
+  activeRangePreset = preset
+  limitLowestMidi = preset.low - 3
+  limitHighestMidi = preset.high + 2
+  comfortLowestMidi = preset.low
+  comfortHighestMidi = preset.high
+  confirmedNotes.clear()
+  refreshDisplayedRanges()
+  updatePresetButtons()
+  document.querySelector('#presetStatus').textContent =
+    preset.label + 'の仮の声域を適用中。実測値ではなく、この端末には保存しません。'
+  document.querySelector('#status').textContent = '体験用の声域です。マイクで測定すると実際の声域に切り替わります。'
+  trackUsageEvent('range_sample_preview',{preset_id:preset.id})
+  initializeSongCatalog()
+  document.querySelector('#resultSummaryCard')?.scrollIntoView({behavior:'smooth',block:'center'})
+}
+function clearRangePreset() {
+  if (!activeRangePreset) return
+  const stored = loadRangeDataFromStorage()
+  activeRangePreset = null
+  limitLowestMidi = stored?.limitLowestMidi ?? null
+  limitHighestMidi = stored?.limitHighestMidi ?? null
+  comfortLowestMidi = stored?.comfortLowestMidi ?? null
+  comfortHighestMidi = stored?.comfortHighestMidi ?? null
+  refreshDisplayedRanges()
+  updatePresetButtons()
+  document.querySelector('#presetStatus').textContent = stored
+    ? '保存済みの音域に戻しました。'
+    : '体験を終了しました。測定して自分の声域を確認できます。'
+  document.querySelector('#status').textContent = stored ? '保存した音域を復元しました' : '声を測定してください'
+}
+document.querySelectorAll('[data-range-preset]').forEach(button=>{
+  button.addEventListener('click',()=>applyRangePreset(button.dataset.rangePreset))
+})
+document.querySelector('#clearSampleRange')?.addEventListener('click',clearRangePreset)
 
 function renderPitchChallenge() {
   const entries=loadChallenge()
@@ -5271,6 +5451,8 @@ document.querySelector('#saveKaraokeSong')?.addEventListener('click', () => {
   if (saved) {
     renderKaraokeSavedSongs()
     karaokeExtras.refresh()
+    showKaraokeNoteForm(selectedSong)
+    document.dispatchEvent(new Event('kimikey:karaoke-note-changed'))
     trackUsageEvent('karaoke_note_saved')
   }
 })
@@ -5281,6 +5463,7 @@ document.querySelector('#deleteKaraokeSong')?.addEventListener('click', () => {
     showKaraokeNoteForm(selectedSong)
     renderKaraokeSavedSongs()
     karaokeExtras.refresh()
+    document.dispatchEvent(new Event('kimikey:karaoke-note-changed'))
     document.querySelector('#karaokeSongFeedback').textContent = 'この曲の記録を削除しました'
   }
 })

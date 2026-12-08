@@ -1,3 +1,5 @@
+import { formatKaraokeKey } from './ui-vocal-range.js'
+
 // Normalize equivalent kana and punctuation without guessing readings of kanji.
 export function normalizeSearchText(value = '') {
   return String(value)
@@ -27,6 +29,8 @@ export function initSongSearch({
   onSongSelected,
   getSongPageHref,
   getSongFit = null,
+  getSongAnalysis = null,
+  getSongNotes = null,
 }) {
   const container =
     document.querySelector(
@@ -49,6 +53,7 @@ export function initSongSearch({
   let initialSearchApplied = false
   let noResultsTimer = null
   let lastNoResultsQuery = ''
+  let cachedNotes = {}
 
 
   function hasRangeData(song) {
@@ -244,19 +249,30 @@ export function initSongSearch({
     const rangeText = rangeAvailable && song.lowLabel && song.highLabel
       ? ` ・ ${song.lowLabel}〜${song.highLabel}`
       : ''
-    const songStatus = `${song.artist} ・ ${status}${rangeText}`
+    const note = cachedNotes[song.artist + '\u0000' + song.title]
+    const suggestion = rangeAvailable && typeof getSongAnalysis === 'function'
+      ? getSongAnalysis(song) : null
+    const recommendedShift = Number.isInteger(suggestion?.shift) ? suggestion.shift : null
+    const noteHtml = note
+      ? '<span class="search-saved-key">前回：' + escapeHtml(note.status || '記録済み') + ' ／ キー ' + escapeHtml(formatKaraokeKey(note.keyShift)) + '</span>'
+      : ''
+    const suggestedHtml = recommendedShift !== null
+      ? '<span class="search-suggested-key">おすすめ ' + escapeHtml(formatKaraokeKey(recommendedShift)) + '</span>'
+      : ''
 
     item.innerHTML = `
-      <div>
+      <div class="search-card-body">
         <strong>${escapeHtml(song.title)}</strong>
-        <span>${escapeHtml(songStatus)}</span>
+        <span class="search-card-artist">${escapeHtml(song.artist)}</span>
+        <div class="search-card-tags">
+          <span class="search-range-status">${escapeHtml(status)}</span>
+          ${rangeAvailable && song.lowLabel && song.highLabel ? '<span class="search-note-range">' + escapeHtml(song.lowLabel+'〜'+song.highLabel) + '</span>' : ''}
+          ${suggestedHtml}
+        </div>
+        ${noteHtml}
       </div>
-
-      <span class="search-arrow">
-        ›
-      </span>
+      <span class="search-arrow" aria-hidden="true">›</span>
     `
-
     item.addEventListener(
       'click',
       event => {
@@ -732,6 +748,7 @@ export function initSongSearch({
       }
     }
     container.innerHTML = ''
+    cachedNotes = typeof getSongNotes === 'function' ? (getSongNotes() || {}) : {}
 
     if (!normalizeSearchText(searchText) && !hasActiveFilters()) {
       updateFilterSummary()
@@ -864,5 +881,6 @@ export function initSongSearch({
   })
 
 
+  document.addEventListener('kimikey:karaoke-note-changed', () => renderSearchResults(input.value))
   return renderSearchResults
 }
