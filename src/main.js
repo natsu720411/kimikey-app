@@ -1093,6 +1093,7 @@ app.innerHTML = `
       placeholder="例：Lemon / 米津玄師"
     >
 
+    <p id="songCatalogCount" class="song-catalog-count" role="status" aria-live="polite">曲データを読み込み中です</p>
     <div id="songFilterSummary" class="song-filter-summary"></div>
 
     <div
@@ -5394,6 +5395,11 @@ async function initializeSongCatalog() {
     try {
       const module = await import('./songs-ui.js')
       SONGS = module.SONGS
+      const count = document.querySelector('#songCatalogCount')
+      if (count) {
+        const sourced = SONGS.filter(song => song.rangeVerified === true && Number.isFinite(song.minMidi) && Number.isFinite(song.maxMidi)).length
+        count.textContent = SONGS.length.toLocaleString('ja-JP') + '曲から検索できます（音域確認済み ' + sourced.toLocaleString('ja-JP') + '曲）'
+      }
       renderPopularSongs()
       const renderSearchResults = initSongSearch({
         songs: SONGS,

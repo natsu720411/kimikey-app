@@ -2700,3 +2700,6 @@ body { background:linear-gradient(180deg,#f7faff 0%,#edf2fa 100%); color:#1d293b
  .advanced-record-inputs {grid-template-columns:1fr;}
  .itunes-media-flex audio {width:100%;}
 }
+
+/* Song catalog counts are derived from loaded and sourced data, not a hardcoded marketing value. */
+.song-catalog-count { margin:8px 0 10px;color:#356083;font-size:13px;font-weight:750;line-height:1.65; }
