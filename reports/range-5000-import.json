@@ -1,14 +1,17 @@
 {
   "baselineVerified": 2500,
   "targetVerified": 5000,
-  "added": 439,
-  "projectedVerified": 2939,
-  "stillMissingForTarget": 2061,
+  "added": 498,
+  "projectedVerified": 2998,
+  "stillMissingForTarget": 2002,
   "pagesFetched": {
-    "kkti.app": 1
+    "kkti.app": 60
   },
-  "metrics": {},
+  "metrics": {
+    "kkti_added": 59
+  },
   "sourceDomains": [
+    "kkti.app",
     "voice-key.news"
   ],
   "sourceCitationRequired": true,

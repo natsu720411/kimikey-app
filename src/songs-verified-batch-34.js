@@ -3512,5 +3512,477 @@ export const VERIFIED_RANGE_BATCH_34 = [
     "highLabel": "hiD",
     "rangeVerified": true,
     "rangeSource": "https://voice-key.news/teshima-aoi-key/"
+  },
+  {
+    "artist": "B'z",
+    "title": "ギリギリ chop",
+    "lowLabel": "mid1G",
+    "highLabel": "hiE",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/243"
+  },
+  {
+    "artist": "SUPER BEAVER",
+    "title": "主人公",
+    "lowLabel": "mid1B",
+    "highLabel": "mid2G#",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/187"
+  },
+  {
+    "artist": "RADWIMPS",
+    "title": "なんでもないや(Movie ver.)",
+    "lowLabel": "mid1C#",
+    "highLabel": "hiB",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/1530"
+  },
+  {
+    "artist": "ピノキオピー",
+    "title": "神っぽいな",
+    "lowLabel": "mid2A",
+    "highLabel": "hihiD#",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/1598"
+  },
+  {
+    "artist": "YOASOBI",
+    "title": "もしも命が描けたら",
+    "lowLabel": "mid1F",
+    "highLabel": "hiF#",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/8"
+  },
+  {
+    "artist": "RADWIMPS",
+    "title": "グランドエスケープ",
+    "lowLabel": "mid1C",
+    "highLabel": "mid2G",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/124"
+  },
+  {
+    "artist": "サカナクション",
+    "title": "ナイトフィッシングイズグッド",
+    "lowLabel": "mid1D#",
+    "highLabel": "hiA#",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/127"
+  },
+  {
+    "artist": "AI",
+    "title": "Story",
+    "lowLabel": "mid1G",
+    "highLabel": "hiC",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2152"
+  },
+  {
+    "artist": "優里",
+    "title": "ビリミリオン",
+    "lowLabel": "mid1D",
+    "highLabel": "hiC",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2163"
+  },
+  {
+    "artist": "緑黄色社会",
+    "title": "花になって",
+    "lowLabel": "mid2A",
+    "highLabel": "hiD#",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2164"
+  },
+  {
+    "artist": "Official髭男dism",
+    "title": "Same Blue",
+    "lowLabel": "mid1F",
+    "highLabel": "hiD#",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2174"
+  },
+  {
+    "artist": "MY FIRST STORY × HYDE",
+    "title": "夢幻",
+    "lowLabel": "mid1C#",
+    "highLabel": "hiA#",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2176"
+  },
+  {
+    "artist": "EXILE",
+    "title": "ふたつの唇",
+    "lowLabel": "mid1E",
+    "highLabel": "hiB",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2240"
+  },
+  {
+    "artist": "EXILE",
+    "title": "運命のヒト",
+    "lowLabel": "mid1D",
+    "highLabel": "hiB",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2241"
+  },
+  {
+    "artist": "NiziU",
+    "title": "AlwayS",
+    "lowLabel": "mid1E",
+    "highLabel": "hiF#",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2254"
+  },
+  {
+    "artist": "Novelbright",
+    "title": "透明",
+    "lowLabel": "mid1B",
+    "highLabel": "hiF",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2257"
+  },
+  {
+    "artist": "サザンオールスターズ",
+    "title": "栞のテーマ",
+    "lowLabel": "mid1A",
+    "highLabel": "mid2G",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2295"
+  },
+  {
+    "artist": "GReeeeN",
+    "title": "始まりの唄",
+    "lowLabel": "mid1A",
+    "highLabel": "hiC",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2300"
+  },
+  {
+    "artist": "GReeeeN",
+    "title": "恋文 ~ラブレター~",
+    "lowLabel": "mid1A",
+    "highLabel": "hiC#",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2301"
+  },
+  {
+    "artist": "WANDS",
+    "title": "明日もし君が壊れても",
+    "lowLabel": "mid1E",
+    "highLabel": "hiB",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2328"
+  },
+  {
+    "artist": "Ado",
+    "title": "ビバリウム",
+    "lowLabel": "mid1F#",
+    "highLabel": "hihiA",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2342"
+  },
+  {
+    "artist": "Ado",
+    "title": "リベリオン",
+    "lowLabel": "mid1G#",
+    "highLabel": "hiF#",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2346"
+  },
+  {
+    "artist": "Eve",
+    "title": "白雪",
+    "lowLabel": "lowG#",
+    "highLabel": "hiC",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2353"
+  },
+  {
+    "artist": "Eve",
+    "title": "花嵐",
+    "lowLabel": "mid1B",
+    "highLabel": "hiE",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2354"
+  },
+  {
+    "artist": "Eve",
+    "title": "冒険録",
+    "lowLabel": "lowF",
+    "highLabel": "hiC",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2355"
+  },
+  {
+    "artist": "Eve",
+    "title": "暴徒",
+    "lowLabel": "lowF#",
+    "highLabel": "hiD#",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2356"
+  },
+  {
+    "artist": "Eve",
+    "title": "藍才",
+    "lowLabel": "lowG#",
+    "highLabel": "hiC#",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2357"
+  },
+  {
+    "artist": "RADWIMPS",
+    "title": "五月の蝿",
+    "lowLabel": "mid1C#",
+    "highLabel": "mid2G#",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2358"
+  },
+  {
+    "artist": "SEKAI NO OWARI",
+    "title": "不死鳥",
+    "lowLabel": "mid1D",
+    "highLabel": "hiC",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2363"
+  },
+  {
+    "artist": "ずっと真夜中でいいのに。",
+    "title": "嘘じゃない",
+    "lowLabel": "mid2A",
+    "highLabel": "hiF#",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2367"
+  },
+  {
+    "artist": "Aimer",
+    "title": "太陽が昇らない世界",
+    "lowLabel": "mid1E",
+    "highLabel": "hiE",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2368"
+  },
+  {
+    "artist": "緑黄色社会",
+    "title": "PLAYER 1",
+    "lowLabel": "mid1F#",
+    "highLabel": "hiF#",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2374"
+  },
+  {
+    "artist": "UNISON SQUARE GARDEN",
+    "title": "徹頭徹尾夜な夜なドライブ",
+    "lowLabel": "mid2A#",
+    "highLabel": "hiA#",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2382"
+  },
+  {
+    "artist": "sumika",
+    "title": "絶叫セレナーデ",
+    "lowLabel": "mid1D",
+    "highLabel": "hiB",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2384"
+  },
+  {
+    "artist": "Tani Yuuki",
+    "title": "アンタレス",
+    "lowLabel": "mid1C",
+    "highLabel": "hiD#",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2400"
+  },
+  {
+    "artist": "サカナクション",
+    "title": "ドキュメント",
+    "lowLabel": "mid1C#",
+    "highLabel": "hiB",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2408"
+  },
+  {
+    "artist": "SUPER BEAVER",
+    "title": "らしさ",
+    "lowLabel": "mid1G",
+    "highLabel": "mid2G",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2422"
+  },
+  {
+    "artist": "結束バンド",
+    "title": "ギターと孤独と蒼い惑星",
+    "lowLabel": "mid1E",
+    "highLabel": "hiD#",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2426"
+  },
+  {
+    "artist": "菅田将暉",
+    "title": "星を仰ぐ",
+    "lowLabel": "mid1A#",
+    "highLabel": "hiC#",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2427"
+  },
+  {
+    "artist": "キタニタツヤ",
+    "title": "いらないもの",
+    "lowLabel": "mid1A#",
+    "highLabel": "hiC#",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2442"
+  },
+  {
+    "artist": "Eve",
+    "title": "あの娘シークレット",
+    "lowLabel": "mid1D",
+    "highLabel": "hiB",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2476"
+  },
+  {
+    "artist": "Eve",
+    "title": "トーキョーゲットー",
+    "lowLabel": "mid1A",
+    "highLabel": "hiD",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2490"
+  },
+  {
+    "artist": "藤井風",
+    "title": "ガーデン",
+    "lowLabel": "mid1B",
+    "highLabel": "hiA#",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2523"
+  },
+  {
+    "artist": "ゆず",
+    "title": "Reason",
+    "lowLabel": "mid1B",
+    "highLabel": "hiD",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2546"
+  },
+  {
+    "artist": "Eve",
+    "title": "夜は仄か",
+    "lowLabel": "lowD#",
+    "highLabel": "hiD#",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2551"
+  },
+  {
+    "artist": "Eve",
+    "title": "群青讃歌",
+    "lowLabel": "lowG",
+    "highLabel": "hiD#",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2556"
+  },
+  {
+    "artist": "結束バンド",
+    "title": "忘れてやらない",
+    "lowLabel": "mid2B",
+    "highLabel": "hiC#",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2591"
+  },
+  {
+    "artist": "ずっと真夜中でいいのに。",
+    "title": "勘ぐれい",
+    "lowLabel": "mid1F",
+    "highLabel": "hiF#",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2599"
+  },
+  {
+    "artist": "Eve",
+    "title": "アヴァン",
+    "lowLabel": "lowF#",
+    "highLabel": "hiF#",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2601"
+  },
+  {
+    "artist": "ずっと真夜中でいいのに。",
+    "title": "ミラーチューン",
+    "lowLabel": "mid2A#",
+    "highLabel": "hiF#",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2603"
+  },
+  {
+    "artist": "Eve",
+    "title": "インソムニア",
+    "lowLabel": "lowF",
+    "highLabel": "hiF",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2646"
+  },
+  {
+    "artist": "ヨルシカ",
+    "title": "又三郎",
+    "lowLabel": "mid1G",
+    "highLabel": "hiE",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2647"
+  },
+  {
+    "artist": "ずっと真夜中でいいのに。",
+    "title": "メディアノーチェ",
+    "lowLabel": "mid2A",
+    "highLabel": "hiG#",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2655"
+  },
+  {
+    "artist": "ずっと真夜中でいいのに。",
+    "title": "ばかじゃないのに",
+    "lowLabel": "mid2A",
+    "highLabel": "hiE",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2693"
+  },
+  {
+    "artist": "緑黄色社会",
+    "title": "結証",
+    "lowLabel": "mid2A#",
+    "highLabel": "hiD#",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2697"
+  },
+  {
+    "artist": "T.M.Revolution",
+    "title": "Ignited-イグナイテッド-",
+    "lowLabel": "mid1G#",
+    "highLabel": "hiA#",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2727"
+  },
+  {
+    "artist": "スピッツ",
+    "title": "ドルフィン・ラヴ",
+    "lowLabel": "mid1D",
+    "highLabel": "hiD",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2734"
+  },
+  {
+    "artist": "スピッツ",
+    "title": "ハネモノ",
+    "lowLabel": "mid1G",
+    "highLabel": "hiD",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2735"
+  },
+  {
+    "artist": "My Hair is Bad",
+    "title": "綾",
+    "lowLabel": "mid1C",
+    "highLabel": "hiC",
+    "rangeVerified": true,
+    "rangeSource": "https://kkti.app/key/songs/2743"
   }
 ]
