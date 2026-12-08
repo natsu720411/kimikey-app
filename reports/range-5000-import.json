@@ -1,0 +1,20 @@
+{
+  "baselineVerified": 2500,
+  "targetVerified": 5000,
+  "added": 439,
+  "projectedVerified": 2939,
+  "stillMissingForTarget": 2061,
+  "pagesFetched": {
+    "voice-key.news": 135,
+    "kkti.app": 1
+  },
+  "metrics": {
+    "voicekey_artist_pages": 133,
+    "voicekey_added": 439
+  },
+  "sourceDomains": [
+    "voice-key.news"
+  ],
+  "sourceCitationRequired": true,
+  "notes": "Voice-key high combines chest and falsetto; KKTI uses published lead-range highest. Unverified songs retain no made-up notes."
+}
