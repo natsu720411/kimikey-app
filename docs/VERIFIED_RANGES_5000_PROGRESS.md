@@ -37,3 +37,10 @@
 - 既存の登録済みデータを保持。曲名とアーティストが完全一致し、最低音・地声最高音・裏声最高音の表記を照合した曲のみ採用。重複する曲の参照音域が相違する場合は除外。
 - 追加元は音域データ! @ ウィキの各アーティスト別音域表。地声最高音と裏声最高音の高い方を使用。参照音域は独立した実測ではない。
 - アーティスト別追加件数: aiko 38曲、ASIAN KUNG-FU GENERATION 94曲、スピッツ 95曲、サザンオールスターズ 100曲、スキマスイッチ 48曲、UNISON SQUARE GARDEN 80曲、RADWIMPS 7曲。
+
+## 2026-12-09 4,000曲拡張
+
+- 3,500曲から500曲追加。累計4,000曲、7,000曲中57.1%。
+- 既存登録済みデータを保持。曲名・アーティストの完全一致、音階表記の順序、曲別参照URL、旧バッチとの重複を確認。候補のうち500曲を採用。
+- 参照元は音域データ! @ ウィキの各曲音域表。地声最高音と裏声最高音の高い方を使用。参考値であって独立した音源実測ではない。
+- アーティスト別: RADWIMPS 28曲、LiSA 2曲、KANA-BOON 18曲、DREAMS COME TRUE 30曲、My Hair is Bad 20曲、flumpool 6曲、GReeeeN 16曲、クリープハイプ 44曲、sumika 42曲、ずっと真夜中でいいのに。 34曲、10-FEET 9曲、DISH// 30曲、あいみょん 1曲、wacci 23曲、yama 3曲、B'z 4曲、ポルノグラフィティ 8曲、ゆず 1曲、BUMP OF CHICKEN 9曲、back number 1曲、Vaundy 2曲、SEKAI NO OWARI 25曲、Superfly 3曲、サカナクション 23曲、BLUE ENCOUNT 1曲、THE ORAL CIGARETTES 21曲、キタニタツヤ 23曲、モーニング娘。 2曲、Aimer 1曲、Eve 20曲、Uru 3曲、Novelbright 16曲、SPYAIR 4曲、MY FIRST STORY 1曲、ZARD 7曲、なとり 2曲、Tani Yuuki 13曲、Saucy Dog 2曲、アイナ・ジ・エンド 2曲。

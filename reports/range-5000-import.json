@@ -1,15 +1,15 @@
 {
   "baselineVerified": 2500,
   "targetVerified": 5000,
-  "added": 1000,
-  "projectedVerified": 3500,
-  "stillMissingForTarget": 1500,
+  "added": 1500,
+  "projectedVerified": 4000,
+  "stillMissingForTarget": 1000,
   "pagesFetched": {
     "kkti.app": 60
   },
   "metrics": {
     "kkti_added": 59,
-    "atwiki_manual_added": 502
+    "atwiki_manual_added": 1002
   },
   "sourceDomains": [
     "kkti.app",
@@ -19,17 +19,48 @@
   "sourceCitationRequired": true,
   "notes": "Voice-key high combines chest and falsetto; KKTI uses published lead-range highest. Unverified songs retain no made-up notes. Manual atwiki references: highest of chest and falsetto excluding separate ad-lib/fake; community-reported reference, not independently measured.",
   "lastBatch": {
-    "added": 462,
-    "eligible": 545,
-    "conflictsExcluded": 0,
+    "added": 500,
+    "eligible": 544,
     "byArtist": {
-      "aiko": 38,
-      "ASIAN KUNG-FU GENERATION": 94,
-      "スピッツ": 95,
-      "サザンオールスターズ": 100,
-      "スキマスイッチ": 48,
-      "UNISON SQUARE GARDEN": 80,
-      "RADWIMPS": 7
+      "RADWIMPS": 28,
+      "LiSA": 2,
+      "KANA-BOON": 18,
+      "DREAMS COME TRUE": 30,
+      "My Hair is Bad": 20,
+      "flumpool": 6,
+      "GReeeeN": 16,
+      "クリープハイプ": 44,
+      "sumika": 42,
+      "ずっと真夜中でいいのに。": 34,
+      "10-FEET": 9,
+      "DISH//": 30,
+      "あいみょん": 1,
+      "wacci": 23,
+      "yama": 3,
+      "B'z": 4,
+      "ポルノグラフィティ": 8,
+      "ゆず": 1,
+      "BUMP OF CHICKEN": 9,
+      "back number": 1,
+      "Vaundy": 2,
+      "SEKAI NO OWARI": 25,
+      "Superfly": 3,
+      "サカナクション": 23,
+      "BLUE ENCOUNT": 1,
+      "THE ORAL CIGARETTES": 21,
+      "キタニタツヤ": 23,
+      "モーニング娘。": 2,
+      "Aimer": 1,
+      "Eve": 20,
+      "Uru": 3,
+      "Novelbright": 16,
+      "SPYAIR": 4,
+      "MY FIRST STORY": 1,
+      "ZARD": 7,
+      "なとり": 2,
+      "Tani Yuuki": 13,
+      "Saucy Dog": 2,
+      "アイナ・ジ・エンド": 2
     }
   }
 }
