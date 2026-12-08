@@ -2631,3 +2631,17 @@ body { background:linear-gradient(180deg,#f7faff 0%,#edf2fa 100%); color:#1d293b
  .filter-chip{min-height:42px}
  .song-analysis-card .analysis-actions button{min-height:46px}
 }
+
+
+/* 2026-12-09: re-engagement shortcut for visitors with local song history. */
+.resume-song-card { margin:14px 0;padding:17px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:13px;background:#fff;border:1px solid #cbddee;border-radius:19px;box-shadow:0 7px 22px #28445c10;text-align:left; }
+.resume-song-card h2 { margin:2px 0 6px;font-size:16px;color:#24456c;line-height:1.4; }
+.resume-song-card strong { display:block;font-size:18px;line-height:1.5;overflow-wrap:anywhere; }
+.resume-song-card p { margin:4px 0;color:#526782;font-size:13px;line-height:1.6; }
+.resume-song-card small { flex:0 0 100%;font-size:11px;color:#5a6b80; }
+.resume-kicker { font-size:11px;color:#335d9b;font-weight:800; }
+.resume-actions { display:flex;flex-wrap:wrap;gap:8px;align-items:center; }
+.resume-actions button { min-height:44px;padding:10px 12px;border:1px solid #b9cee9;border-radius:11px;background:#edf4ff;color:#1d4f85;font-weight:750; }
+.resume-actions button:first-child { background:#23569a;border-color:#23569a;color:#fff; }
+.resume-song-card.hidden { display:none!important; }
+@media(max-width:620px){ .resume-song-card { display:block;padding:16px; } .resume-actions { margin-top:13px; } .resume-actions button { flex:1; } }

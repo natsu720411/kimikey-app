@@ -53,6 +53,8 @@ export function initSongSearch({
   let artistListQuery = ''
   let initialSearchApplied = false
   let noResultsTimer = null
+  let searchMetricTimer = null
+  let lastTrackedSearchKey = ''
   let lastNoResultsQuery = ''
   let cachedNotes = {}
 
@@ -286,8 +288,7 @@ export function initSongSearch({
         trackAnalyticsEvent(
           'song_selected',
           {
-            song_title: song.title,
-            artist_name: song.artist,
+            source:'search_results',
             range_available:
               rangeAvailable
                 ? 'yes'
@@ -742,6 +743,7 @@ export function initSongSearch({
   function renderSearchResults(
     searchText = ''
   ) {
+    clearTimeout(searchMetricTimer)
     clearTimeout(noResultsTimer)
     if (!initialSearchApplied) {
       initialSearchApplied = true
@@ -804,6 +806,26 @@ export function initSongSearch({
       )
 
 
+    // A stable search view is counted once per distinct query/filter state.
+    // Never transmit the search string, song title, or personal range.
+    const normalized = normalizeSearchText(searchText)
+    if (normalized.length >= 2) {
+      const stateKey = normalized + '|' + JSON.stringify(getFilterState())
+      if (stateKey !== lastTrackedSearchKey) {
+        searchMetricTimer = setTimeout(() => {
+          if (normalizeSearchText(input.value) !== normalized) return
+          lastTrackedSearchKey = stateKey
+          trackAnalyticsEvent('song_search_results_view', {
+            results_found: songResults.length ? 'yes' : 'no',
+            result_bucket: songResults.length === 0 ? '0'
+              : songResults.length <= 5 ? '1-5'
+              : songResults.length <= 20 ? '6-20' : '21+',
+            filters_active: hasActiveFilters() ? 'yes' : 'no',
+            query_length: Math.min(normalized.length,100),
+          })
+        },1200)
+      }
+    }
     if (
       artistResults.length === 0 &&
       songResults.length === 0

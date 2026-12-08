@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 
 SITE="https://kimikey-app.vercel.app/"
 HOST="kimikey-app.vercel.app"
-EVENTS=("song_selected","song_search_no_results","manual_range_saved","pitch_challenge_day_complete","song_range_requested","karaoke_setlist_add","pitch_practice_start","vocal_measurement_start","vocal_measurement_complete","quick_measurement_complete","karaoke_note_saved")
+EVENTS=("song_search_results_view","song_selected","song_search_no_results","hero_song_search","manual_range_saved","pitch_challenge_day_complete","song_range_requested","karaoke_setlist_add","pitch_practice_start","vocal_measurement_start","vocal_measurement_complete","quick_measurement_complete","karaoke_note_saved","saved_song_reopened","returning_saved_context","result_to_song_search","result_to_recommendations","seo_intent_cta_click")
 TOOLS={"/":"音域測定・曲検索"}
 def windows(today=None):
     today=today or datetime.now(ZoneInfo("Asia/Tokyo")).date()
@@ -150,6 +150,17 @@ def render(cur,prev,whole,data,analytics=None,analytics_error=None):
         if current["vocal_measurement_start"]:
             ratio=current["vocal_measurement_complete"]/current["vocal_measurement_start"]*100
             output.append(f"完了／開始イベント数の参考比率：{ratio:.1f}% 。利用者単位の厳密な完了率ではありません。")
+        output.append("### 検索から保存・再訪までの参考イベント")
+        output.append(table(["行動","イベント回数"],[
+            ["検索結果の確認",current["song_search_results_view"]],
+            ["曲の選択",current["song_selected"]],
+            ["カラオケキーの保存",current["karaoke_note_saved"]],
+            ["過去の曲を再開",current["saved_song_reopened"]],
+            ["保存データのある端末の訪問",current["returning_saved_context"]],
+            ["検索流入ページの案内をクリック",current["seo_intent_cta_click"]],
+        ]))
+        output.append("これらはそれぞれ独立したイベント件数であり、利用者単位のファネル転換率や継続率ではありません。検索文字列・楽曲名・声域そのものは送信しません。")
+
         by_page=defaultdict(int)
         for item in ga_rows(analytics["page"]):
             if item.get("eventName")=="vocal_measurement_complete":

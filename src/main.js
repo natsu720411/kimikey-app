@@ -17,6 +17,7 @@ import {
   updateSavedRangeDisplay as updateSavedRangeDisplayFromStorage,
 } from './range-storage.js'
 import { initSongSearch } from './song-search.js'
+import { pickResumeSong } from './revisit-experience.js'
 import { RANGE_PRESETS, createRangeComparison, formatKaraokeKey } from './ui-vocal-range.js'
 import {
   midiToFrequency,
@@ -205,6 +206,20 @@ app.innerHTML = `
     <button id="micButton" class="main-button top-mic-button secondary-mic-button" type="button">🎤 マイクだけ開始</button>
   </section>
 
+
+  <section id="resumeSongCard" class="resume-song-card hidden" aria-labelledby="resumeSongHeading">
+    <div>
+      <span class="resume-kicker">前回の続きから再開</span>
+      <h2 id="resumeSongHeading">前回調べた曲</h2>
+      <strong id="resumeSongName"></strong>
+      <p id="resumeSongDetail"></p>
+    </div>
+    <div class="resume-actions">
+      <button id="resumeSongButton" type="button">この曲のキーを確認</button>
+      <button id="resumeFindSongs" type="button">別の曲を探す</button>
+    </div>
+    <small>履歴と保存キーはこの端末内だけに保存されます。</small>
+  </section>
 
   <!-- 現在の音 -->
 
@@ -1374,6 +1389,36 @@ function findSongByIdentity(identity) {
   return SONGS.find(song => songIdentity(song) === identity) ?? null
 }
 
+let resumeSong = null
+const hadSavedDataOnEntry =
+  loadStoredSongKeys(RECENT_STORAGE_KEY).length > 0 ||
+  loadStoredSongKeys(FAVORITE_STORAGE_KEY).length > 0 ||
+  Object.keys(loadKaraokeNotes()).length > 0
+let reportedSavedContext = false
+
+function renderResumeSong() {
+  const card = document.querySelector('#resumeSongCard')
+  if (!card) return
+  const candidate = pickResumeSong(
+    loadStoredSongKeys(RECENT_STORAGE_KEY),
+    getFavoriteKeys(),
+    loadKaraokeNotes(),
+    SONGS,
+  )
+  resumeSong = candidate?.song ?? null
+  card.classList.toggle('hidden', !resumeSong)
+  if (!resumeSong) return
+  document.querySelector('#resumeSongName').textContent = resumeSong.title
+  document.querySelector('#resumeSongHeading').textContent = resumeSong.artist + 'の曲をもう一度'
+  document.querySelector('#resumeSongDetail').textContent = candidate.note
+    ? candidate.note.status + ' ・ 前回のキー ' + formatKaraokeKey(candidate.note.keyShift)
+    : '前回チェックした曲の音域とキーを再確認できます'
+  if (hadSavedDataOnEntry && !reportedSavedContext) {
+    reportedSavedContext = true
+    trackUsageEvent('returning_saved_context', {stored_data_present:'yes'})
+  }
+}
+
 function getFavoriteKeys() {
   return loadStoredSongKeys(FAVORITE_STORAGE_KEY)
 }
@@ -1412,7 +1457,10 @@ function createPersonalSongButton(song, favorite = false) {
     <span><strong>${song.title}</strong><small>${song.artist}</small></span>
     <span aria-hidden="true">${favorite ? '★' : '›'}</span>
   `
-  button.addEventListener('click', () => showSongAnalysis(song))
+  button.addEventListener('click', () => {
+    trackUsageEvent('saved_song_reopened',{saved_area:favorite?'favorites':'recent'})
+    showSongAnalysis(song)
+  })
   return button
 }
 
@@ -1465,7 +1513,10 @@ function renderKaraokeSavedSongs() {
     detail.textContent=song.artist+' ・ '+note.status+' ・ キー '+formatKaraokeKey(note.keyShift)
     text.append(name,detail)
     btn.append(text,'›')
-    btn.addEventListener('click',()=>showSongAnalysis(song))
+    btn.addEventListener('click',()=>{
+      trackUsageEvent('saved_song_reopened',{saved_area:'karaoke_note'})
+      showSongAnalysis(song)
+    })
     container.appendChild(btn)
   }
   if (!notes.length) {
@@ -1525,6 +1576,7 @@ function renderPersonalSongs() {
     recentSongs.forEach(song => recentContainer.appendChild(createPersonalSongButton(song)))
   }
   renderKaraokeSavedSongs()
+  renderResumeSong()
 }
 
 function updateSelectedSongActions() {
@@ -5491,6 +5543,7 @@ document.querySelector('#saveKaraokeSong')?.addEventListener('click', () => {
     saved ? '記録を保存しました' : '保存できませんでした。端末の空き容量や設定をご確認ください。'
   if (saved) {
     renderKaraokeSavedSongs()
+    renderResumeSong()
     karaokeExtras.refresh()
     showKaraokeNoteForm(selectedSong)
     document.dispatchEvent(new Event('kimikey:karaoke-note-changed'))
@@ -5503,6 +5556,7 @@ document.querySelector('#deleteKaraokeSong')?.addEventListener('click', () => {
   if (done) {
     showKaraokeNoteForm(selectedSong)
     renderKaraokeSavedSongs()
+    renderResumeSong()
     karaokeExtras.refresh()
     document.dispatchEvent(new Event('kimikey:karaoke-note-changed'))
     document.querySelector('#karaokeSongFeedback').textContent = 'この曲の記録を削除しました'
@@ -5528,9 +5582,21 @@ document.addEventListener('visibilitychange', () => {
 })
 
 document.querySelector('#scrollToRecommendations')?.addEventListener('click', () => {
+  trackUsageEvent('result_to_recommendations', {from:'result_card'})
   document.querySelector('#recommendations')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
 })
 
+document.querySelector('#resumeSongButton')?.addEventListener('click', () => {
+  if (!resumeSong) return
+  trackUsageEvent('saved_song_reopened',{saved_area:'home_resume'})
+  showSongAnalysis(resumeSong)
+})
+document.querySelector('#resumeFindSongs')?.addEventListener('click', () => {
+  const search = document.querySelector('#songSearch')
+  search?.scrollIntoView({behavior:'smooth',block:'center'})
+  search?.focus({preventScroll:true})
+  trackUsageEvent('resume_to_song_search')
+})
 document.querySelector('#backToSongSearch')?.addEventListener('click',()=>{
   const input=document.querySelector('#songSearch')
   input?.scrollIntoView({behavior:'smooth',block:'center'})
@@ -5538,6 +5604,7 @@ document.querySelector('#backToSongSearch')?.addEventListener('click',()=>{
   trackUsageEvent('analysis_back_to_search')
 })
 document.querySelector('#scrollToSongSearch')?.addEventListener('click', () => {
+  trackUsageEvent('result_to_song_search', {from:'result_card'})
   const input = document.querySelector('#songSearch')
   input?.scrollIntoView({ behavior: 'smooth', block: 'center' })
   setTimeout(() => input?.focus(), 350)
