@@ -1,0 +1,77 @@
+name: Collect sourced vocal ranges toward 5000
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-range-5000.yml'
+      - 'scripts/import-range-5000.py'
+permissions:
+  contents: write
+concurrency:
+  group: kimikey-range-import-5000
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 34
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate exact known song and verified identities
+        run: |
+          mkdir -p reports
+          node --input-type=module <<'JS'
+          import fs from 'node:fs'
+          import {SONGS} from './src/songs-ui.js'
+          import {VERIFIED_RANGE_ALL} from './src/songs-verified-all.js'
+          const keys = new Set(VERIFIED_RANGE_ALL.map(s=>s.artist+'\u0000'+s.title))
+          if(SONGS.length!==7000||keys.size!==2500)throw Error('Unexpected 7k baseline or vocal-range registry: '+SONGS.length+'/'+keys.size)
+          const songs = SONGS.map(s=>({artist:s.artist,title:s.title}))
+          fs.writeFileSync('reports/range-5000-baseline.json',JSON.stringify({songs,verified:[...keys]}))
+          console.log('Prepared '+songs.length+' songs and '+keys.size+' existing sourced ranges')
+          JS
+      - name: Install HTML parsing packages
+        run: pip install --disable-pip-version-check --quiet requests beautifulsoup4
+      - name: Cross-check public references and record source-backed additions
+        run: python scripts/import-range-5000.py
+      - name: Verify source citations, uniqueness and correct baseline
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs'
+          import {VERIFIED_RANGE_BATCH_34} from './src/songs-verified-batch-34.js'
+          import {SONGS} from './src/songs-ui.js'
+          import {VERIFIED_RANGE_ALL} from './src/songs-verified-all.js'
+          const check=new Set(SONGS.map(s=>s.artist+'\u0000'+s.title))
+          const prev=new Set(VERIFIED_RANGE_ALL.map(s=>s.artist+'\u0000'+s.title))
+          const unique=new Set()
+          for(const song of VERIFIED_RANGE_BATCH_34){
+           const key=song.artist+'\u0000'+song.title
+           if(!check.has(key)||prev.has(key)||unique.has(key)||!song.rangeVerified||!song.rangeSource.startsWith('https://')||
+             !/^(low|mid1|mid2|hi|hihi)[A-G]#?$/.test(song.lowLabel)|| !/^(low|mid1|mid2|hi|hihi)[A-G]#?$/.test(song.highLabel))
+             throw Error('Source range validation failed: '+key)
+           unique.add(key)
+          }
+          if(unique.size>2500||unique.size<1)throw Error('Invalid additional range count: '+unique.size)
+          const report=JSON.parse(fs.readFileSync('reports/range-5000-import.json','utf8'))
+          if(report.projectedVerified!==2500+unique.size)throw Error('Import stats mismatch')
+          console.log('Verified '+unique.size+' source-backed nonduplicate songs, projected verified '+report.projectedVerified)
+          JS
+      - name: Commit verified source snapshot and audit report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/songs-verified-batch-34.js reports/range-5000-import.json
+          if git diff --cached --quiet; then
+            echo "No new verified song ranges"
+            exit 0
+          fi
+          git commit -m "Collect source-backed karaoke vocal ranges toward 5,000"
+          git push origin HEAD:main
