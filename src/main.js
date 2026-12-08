@@ -1,5 +1,6 @@
 import './style.css'
 import { initKaraokeExtras } from './karaoke-extras.js'
+import { initKaraokeSuperpowers } from './karaoke-superpowers.js'
 import {validateManualRanges} from './manual-range.js'
 import {PRACTICE_STEPS,loadChallenge,completeChallengeDay,canCompleteChallenge,resetChallenge} from './practice-challenge.js'
 import { loadKaraokeNotes, saveKaraokeNote, removeKaraokeNote, karaokeNotesCsv } from './karaoke-notes.js'
@@ -995,6 +996,37 @@ app.innerHTML = `
   </section>
 
 
+  <section class="song-section smart-discovery-section" aria-labelledby="smartDiscoveryTitle">
+    <div class="section-heading"><span class="section-icon">🎲</span><div>
+      <h2 id="smartDiscoveryTitle">今日のカラオケ選びをもっと便利に</h2>
+      <p>歌ガチャ・持ち歌の一括登録・リリース年代で曲を探す</p>
+    </div></div>
+    <div class="smart-tool-grid">
+      <div class="smart-tool-card">
+        <h3>🎲 歌ガチャ</h3>
+        <p>音域データのある曲からランダムに提案します。</p>
+        <label>リリース年代
+          <select id="gachaDecade"><option value="">全年代</option><option value="2020">2020年代</option><option value="2010">2010年代</option><option value="2000">2000年代</option><option value="1990">1990年代</option><option value="1980">1980年代</option></select>
+        </label>
+        <label class="smart-check"><input id="gachaFit" type="checkbox"> 測定した音域に近い曲のみ</label>
+        <button id="gachaSpin" type="button">曲を選んでもらう</button>
+        <p id="gachaResult" role="status" aria-live="polite">まだ曲を選んでいません</p>
+        <div class="smart-tool-actions"><button id="gachaOpen" type="button" disabled>この曲を診断</button><button id="gachaAdd" type="button" disabled>セットリストに追加</button></div>
+      </div>
+      <div class="smart-tool-card">
+        <h3>📝 持ち歌をまとめて登録</h3>
+        <p>1行1曲で、<strong>アーティスト / 曲名</strong>を入力。曲名だけの場合は同名曲がないときのみ登録します。</p>
+        <label class="visually-hidden" for="bulkInput">持ち歌一覧</label>
+        <textarea id="bulkInput" rows="4" maxlength="8000" placeholder="米津玄師 / Lemon&#10;back number / HAPPY BIRTHDAY"></textarea>
+        <button id="bulkPreviewButton" type="button">一致した曲を確認</button>
+        <p id="bulkPreviewStatus" role="status" aria-live="polite">登録前に曲名を確認できます。最大40曲。</p>
+        <ul id="bulkPreviewList" class="bulk-preview-list"></ul>
+        <button id="bulkImportConfirm" type="button" disabled>確認した曲をセットリストに追加</button>
+      </div>
+    </div>
+    <p class="smart-discovery-note">年代はリリース年による区分で、10代・20代の人気ランキングを推測したものではありません。</p>
+  </section>
+
   <!-- 曲検索 -->
 
   <section class="song-section">
@@ -1048,6 +1080,7 @@ app.innerHTML = `
           <option value="76">hiE以下</option>
         </select>
       </label>
+      <label class="filter-select-label"><span>発売年代</span><select id="filterReleaseDecade"><option value="">全年代</option><option value="2020">2020年代</option><option value="2010">2010年代</option><option value="2000">2000年代</option><option value="1990">1990年代</option><option value="1980">1980年代</option></select></label>
       <button id="clearSongFilters" class="clear-filter-button" type="button">条件をクリア</button>
     </div>
 
@@ -1127,6 +1160,32 @@ app.innerHTML = `
       <span id="keyHeroHelp">自分の声域と曲の音域から計算した目安</span>
     </div>
 
+    <section id="smartKeyPanel" class="smart-key-panel hidden" aria-labelledby="smartKeyTitle">
+      <h3 id="smartKeyTitle">あなた向けの2つのキー提案</h3>
+      <p id="smartKeyExplanation">歌唱記録も参考にキーを提案します。</p>
+      <div class="smart-key-options">
+        <div><span>🎶 余裕を持って歌う試案</span><strong id="smartComfortKey">---</strong><button id="applySmartComfort" type="button">このキーを記録欄に設定</button></div>
+        <div><span>🔥 高音に挑戦する試案</span><strong id="smartChallengeKey">---</strong><button id="applySmartChallenge" type="button">このキーを記録欄に設定</button></div>
+      </div>
+      <p id="smartKeyChoiceStatus" class="smart-note" role="status" aria-live="polite"></p>
+      <p class="smart-note">「高かった」「低かった」などの前回記録は次回の試案に反映されます。実測の歌いやすさを保証するものではありません。</p>
+    </section>
+    <section id="octavePanel" class="smart-octave-panel hidden" aria-labelledby="octaveTitle">
+      <h3 id="octaveTitle">オク下・原曲の高さ・オク上</h3>
+      <div id="octaveRows"></div>
+      <p id="octaveNote" class="smart-note">オクターブの比較は参考値です。</p>
+    </section>
+    <section id="itunesMediaPanel" class="itunes-media-panel hidden" aria-labelledby="itunesMediaTitle">
+      <h3 id="itunesMediaTitle">🎧 曲のジャケット・正規プレビュー</h3>
+      <button id="itunesMediaLoad" type="button">Appleの曲情報を照合して表示</button>
+      <div class="itunes-media-flex">
+        <img id="itunesArtwork" width="100" height="100" loading="lazy" alt="" hidden>
+        <div><audio id="itunesPreview" controls preload="none" hidden></audio>
+        <a id="itunesStoreLink" target="_blank" rel="noopener noreferrer" hidden>iTunes Storeで楽曲を見る</a></div>
+      </div>
+      <p id="itunesMediaStatus" role="status" aria-live="polite">曲が一致した場合のみ提供します。</p>
+      <p class="smart-note">試聴・アルバム画像はApple提供のプロモーション素材です。曲の確認用として、iTunes Storeへのリンクと併記します。</p>
+    </section>
     <div class="analysis-grid">
 
       <div>
@@ -1210,11 +1269,27 @@ app.innerHTML = `
           </select>
         </label>
       </div>
+      <div class="advanced-record-inputs">
+        <label>歌った日<input id="singingDate" type="date"></label>
+        <label>カラオケ採点（任意・0〜100）<input id="singingScore" type="number" min="0" max="100" step="0.001" inputmode="decimal" placeholder="例：88.5"></label>
+        <label class="advanced-memo-label">練習メモ（任意・240文字）
+          <textarea id="singingMemo" rows="2" maxlength="240" placeholder="サビが高い、キー-2は歌いやすかった等"></textarea>
+        </label>
+      </div>
+      <details class="ocr-details"><summary>📷 DAM・JOYSOUNDの採点画像から点数を読み取る</summary>
+        <p>画像のOCR処理は端末内で実行します。初回に外部のOCR実行プログラム・日本語データを取得します。誤認識を避けるため、点数を確認してから記録を保存してください。</p>
+        <label>採点結果のスクリーンショット<input id="ocrScreenshot" type="file" accept="image/*"></label>
+        <button id="ocrReadButton" type="button">画像から点数を読み取る</button>
+        <p id="ocrStatus" role="status" aria-live="polite"></p>
+      </details>
       <div class="karaoke-record-actions">
         <button id="saveKaraokeSong" type="button">この曲の記録を保存</button>
         <button id="deleteKaraokeSong" type="button">記録を削除</button>
       </div>
       <p id="karaokeSongFeedback" role="status" aria-live="polite">この端末だけに保存されます。</p>
+      <p id="advancedSaveFeedback" role="status" aria-live="polite"></p>
+      <h4>過去の歌唱履歴（最新10件）</h4>
+      <div id="advancedHistory" class="advanced-history-list">記録はありません</div>
     </section>
     <button
       id="practiceSongKey"
@@ -1345,6 +1420,7 @@ let targetMidi = null
 
 let selectedSong = null
 let selectedSongAnalysis = null
+let smartTools = null
 
 const FAVORITE_STORAGE_KEY = 'kimikey-favorite-songs-v1'
 const RECENT_STORAGE_KEY = 'kimikey-recent-songs-v1'
@@ -2801,6 +2877,7 @@ function showSongAnalysis(song) {
   addRecentSong(song)
   updateSelectedSongActions()
   showKaraokeNoteForm(song)
+  smartTools?.selectSong(song)
   karaokeExtras.updateSelected(song)
 
 
@@ -5293,6 +5370,14 @@ const karaokeExtras = initKaraokeExtras({
   openSong: showSongAnalysis,
   trackEvent: trackUsageEvent,
 })
+smartTools = initKaraokeSuperpowers({
+  getSongs: () => SONGS,
+  getRange: () => ({limitLowestMidi,limitHighestMidi,comfortLowestMidi,comfortHighestMidi}),
+  getSelectedSong: () => selectedSong,
+  openSong: showSongAnalysis,
+  refreshSetlist: () => karaokeExtras.refresh(),
+  trackEvent: trackUsageEvent,
+})
 
 document.querySelectorAll('.collapsible-panel').forEach(panel => {
   panel.addEventListener('toggle', () => {
@@ -5546,6 +5631,8 @@ document.querySelector('#saveKaraokeSong')?.addEventListener('click', () => {
     renderResumeSong()
     karaokeExtras.refresh()
     showKaraokeNoteForm(selectedSong)
+    smartTools?.onSaved(selectedSong,status,key)
+    smartTools?.selectSong(selectedSong)
     document.dispatchEvent(new Event('kimikey:karaoke-note-changed'))
     trackUsageEvent('karaoke_note_saved')
   }
@@ -5560,6 +5647,7 @@ document.querySelector('#deleteKaraokeSong')?.addEventListener('click', () => {
     karaokeExtras.refresh()
     document.dispatchEvent(new Event('kimikey:karaoke-note-changed'))
     document.querySelector('#karaokeSongFeedback').textContent = 'この曲の記録を削除しました'
+    smartTools?.selectSong(selectedSong)
   }
 })
 document.querySelector('#exportKaraokeNotes')?.addEventListener('click', () => {

@@ -2645,3 +2645,58 @@ body { background:linear-gradient(180deg,#f7faff 0%,#edf2fa 100%); color:#1d293b
 .resume-actions button:first-child { background:#23569a;border-color:#23569a;color:#fff; }
 .resume-song-card.hidden { display:none!important; }
 @media(max-width:620px){ .resume-song-card { display:block;padding:16px; } .resume-actions { margin-top:13px; } .resume-actions button { flex:1; } }
+
+
+/* 2026-12: responsible vocal-key learning, local karaoke journaling and discovery. */
+.smart-discovery-section { border:1px solid #cbdcf1;background:linear-gradient(145deg,#f8fbff,#fff); }
+.smart-tool-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0; }
+.smart-tool-card { padding:17px;border:1px solid #dae5f3;border-radius:16px;background:#fff;display:flex;flex-direction:column;gap:10px;min-width:0; }
+.smart-tool-card h3 { margin:0;color:#1b4578;font-size:17px; }
+.smart-tool-card p { color:#526680;font-size:13px;line-height:1.7;margin:0; }
+.smart-tool-card label { display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:#526580; }
+.smart-tool-card .smart-check { flex-direction:row;align-items:center;gap:6px;font-size:13px; }
+.smart-tool-card textarea,.smart-tool-card select { min-width:0;width:100%;border:1px solid #b8cae3;border-radius:10px;background:#fff;color:#1d3859;font-size:15px;padding:10px; }
+.smart-tool-card textarea { resize:vertical;max-height:240px;line-height:1.6; }
+.smart-tool-card button,.smart-key-options button,#itunesMediaLoad,#ocrReadButton { border:1px solid #c5d6ed;border-radius:10px;background:#eaf3ff;color:#21508d;font-weight:750;font-size:13px;min-height:44px;padding:9px 11px; }
+.smart-tool-card button:disabled,.smart-key-options button:disabled { opacity:.45;cursor:not-allowed; }
+.smart-tool-card #gachaSpin,.smart-tool-card #bulkPreviewButton { background:#2059a0;color:white; }
+.smart-tool-actions { display:flex;gap:7px;flex-wrap:wrap; }
+.smart-tool-actions button { flex:1; }
+.smart-discovery-note,.smart-note {font-size:12px;color:#65748a;line-height:1.75;}
+.bulk-preview-list {max-height:180px;overflow:auto;margin:0;padding-left:20px;font-size:12px;color:#4e627b;}
+.bulk-preview-list li {padding:3px 0;}
+.smart-key-panel,.smart-octave-panel,.itunes-media-panel { margin:16px 0;border:1px solid #d8e5f3;border-radius:16px;padding:15px;background:#f9fbff;text-align:left; }
+.smart-key-panel h3,.smart-octave-panel h3,.itunes-media-panel h3 { font-size:17px;color:#284a72;margin:0 0 10px; }
+.smart-key-panel p,.smart-octave-panel p,.itunes-media-panel p { color:#536782;font-size:12px;line-height:1.75;margin:7px 0; }
+.smart-key-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;}
+.smart-key-options > div {display:flex;flex-direction:column;gap:9px;border:1px solid #cedded;background:#fff;border-radius:13px;padding:12px;align-items:flex-start;}
+.smart-key-options span {font-size:12px;font-weight:750;color:#486384;}
+.smart-key-options strong {font-size:36px;line-height:1;color:#1a5598;}
+.smart-key-options button {font-size:12px;width:100%;}
+.smart-octave-panel #octaveRows p {font-size:14px;padding:7px 0;border-bottom:1px solid #e0e8f1;margin:0;color:#2c405b;}
+.itunes-media-flex {display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin:12px 0;}
+.itunes-media-flex img {width:100px;height:100px;object-fit:cover;border-radius:10px;}
+.itunes-media-flex audio {max-width:100%;width:240px;}
+.itunes-media-flex a {display:block;margin-top:6px;font-size:13px;font-weight:700;color:#215da7;}
+.itunes-media-panel [hidden] {display:none!important;}
+.advanced-record-inputs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0;}
+.advanced-record-inputs label,.ocr-details label {display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:12px;color:#536680;}
+.advanced-record-inputs input,.advanced-record-inputs textarea,.ocr-details input {width:100%;min-width:0;border-radius:10px;border:1px solid #bdd0e8;padding:10px;background:white;color:#20344d;font-size:16px;}
+.advanced-record-inputs .advanced-memo-label {grid-column:1/-1;}
+.advanced-record-inputs textarea {resize:vertical;min-height:64px;line-height:1.5;}
+.ocr-details {border:1px solid #e0eaf5;border-radius:12px;padding:10px 14px;margin:12px 0;}
+.ocr-details summary {cursor:pointer;font-size:13px;font-weight:750;color:#2a5487;padding:7px 0;}
+.ocr-details p {font-size:12px;color:#556985;line-height:1.65;}
+.ocr-details input {padding:7px;font-size:12px;}
+.ocr-details #ocrReadButton {margin-top:9px;}
+.advanced-history-list {display:grid;gap:8px;text-align:left;}
+.advanced-history-entry {border:1px solid #e0e8f3;background:white;border-radius:10px;padding:9px 12px;}
+.advanced-history-entry strong {font-size:12px;color:#2e527c;display:block;}
+.advanced-history-entry p {font-size:12px;color:#536680;line-height:1.6;margin:5px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;}
+@media(max-width:660px){
+ .smart-tool-grid {grid-template-columns:1fr;}
+ .smart-tool-card {padding:14px;}
+ .smart-key-options {grid-template-columns:1fr;}
+ .advanced-record-inputs {grid-template-columns:1fr;}
+ .itunes-media-flex audio {width:100%;}
+}

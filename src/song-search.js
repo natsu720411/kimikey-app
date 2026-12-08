@@ -47,6 +47,7 @@ export function initSongSearch({
   const filterRecentRelease = document.querySelector('#filterRecentRelease')
   const filterSavedOnly = document.querySelector('#filterSavedOnly')
   const filterHighNote = document.querySelector('#filterHighNote')
+  const filterReleaseDecade = document.querySelector('#filterReleaseDecade')
   const clearSongFilters = document.querySelector('#clearSongFilters')
   const filterSummary = document.querySelector('#songFilterSummary')
 
@@ -93,6 +94,7 @@ export function initSongSearch({
       recentRelease: Boolean(filterRecentRelease?.checked),
       savedOnly: Boolean(filterSavedOnly?.checked),
       highNoteMax: Number(filterHighNote?.value || 0),
+      releaseDecade: Number(filterReleaseDecade?.value || 0),
     }
   }
 
@@ -103,7 +105,8 @@ export function initSongSearch({
       state.fitsRange ||
       state.recentRelease ||
       state.savedOnly ||
-      state.highNoteMax > 0
+      state.highNoteMax > 0 ||
+      state.releaseDecade > 0
     )
   }
 
@@ -112,6 +115,7 @@ export function initSongSearch({
 
     if (state.readyOnly && !hasRangeData(song)) return false
     if (state.savedOnly && !cachedNotes[song.artist + '\u0000' + song.title]) return false
+    if (state.releaseDecade > 0 && (!Number.isFinite(song.year) || song.year < state.releaseDecade || song.year >= state.releaseDecade + 10)) return false
 
     if (
       state.fitsRange &&
@@ -147,6 +151,7 @@ export function initSongSearch({
     if (state.recentRelease) labels.push('新曲')
     if (state.savedOnly) labels.push('キー保存済み')
     if (state.highNoteMax > 0) labels.push('最高音指定')
+    if (state.releaseDecade > 0) labels.push(state.releaseDecade + '年代リリース')
 
     if (labels.length === 0) {
       filterSummary.textContent = ''
@@ -892,6 +897,7 @@ export function initSongSearch({
     filterRecentRelease,
     filterSavedOnly,
     filterHighNote,
+    filterReleaseDecade,
   ]) {
     control?.addEventListener('change', () => {
       clearTimeout(searchTimer)
@@ -906,6 +912,7 @@ export function initSongSearch({
     if (filterRecentRelease) filterRecentRelease.checked = false
     if (filterSavedOnly) filterSavedOnly.checked = false
     if (filterHighNote) filterHighNote.value = ''
+    if (filterReleaseDecade) filterReleaseDecade.value = ''
     renderSearchResults(input.value)
   })
 
