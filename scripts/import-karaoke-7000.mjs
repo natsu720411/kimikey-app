@@ -31,7 +31,7 @@ export function extractRecord(record) {
   if(!record || typeof record!=='object')return null
   let title=safeString(record.title_primary,120)
   const originalArtist=safeString(record.artist_primary,120)
-  const artist=originalArtist ? safeString(originalArtist.split(/\s*｜\s*/)[0],120) : null
+  const artist=originalArtist ? safeString(originalArtist.split(/\s*[|｜]\s*/)[0],120) : null
   if(!title||!artist||!hasJapanese(title+' '+artist))return null
   // Remove clearly extraneous parentheses that describe a TV/anime tie-in, but keep artistic subtitles.
   const adjusted=title.replace(/\s*\((?=[^)]*(?:\bOP\b|\bED\b|\bOST\b|主題歌|挿入歌|テレビアニメ|アニメ版))[^)]{1,55}\)\s*$/i,'').trim()

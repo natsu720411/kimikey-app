@@ -33,4 +33,5 @@ test('insufficient records trigger a hard failure instead of fake songs',()=>{
 test('blog artist aliases keep only canonical primary artist',()=>{
  const row=sample(1,'秒針を噛む','ずっと真夜中でいいのに。｜ZUTOMAYO')
  assert.equal(extractRecord(row).artist,'ずっと真夜中でいいのに。')
+ assert.equal(extractRecord({...row,artist_primary:'ずっと真夜中でいいのに。|ZUTOMAYO'}).artist,'ずっと真夜中でいいのに。')
 })
