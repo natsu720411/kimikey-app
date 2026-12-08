@@ -5,13 +5,9 @@
   "projectedVerified": 2939,
   "stillMissingForTarget": 2061,
   "pagesFetched": {
-    "voice-key.news": 135,
     "kkti.app": 1
   },
-  "metrics": {
-    "voicekey_artist_pages": 133,
-    "voicekey_added": 439
-  },
+  "metrics": {},
   "sourceDomains": [
     "voice-key.news"
   ],
