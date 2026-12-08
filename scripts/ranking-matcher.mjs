@@ -14,7 +14,7 @@ export function matchChartEntry(raw, source, rank, catalog) {
   const matched=catalog.filter(song => {
     const title=normalizeChartText(song.title)
     const artist=normalizeChartText(song.artist)
-    return title.length >= 2 && artist.length >= 2 && text.includes(title+artist)
+    return title.length >= 1 && artist.length >= 2 && text.includes(title+artist)
   })
   if (matched.length !== 1) return null
   return { title:matched[0].title,artist:matched[0].artist,source,rank }
