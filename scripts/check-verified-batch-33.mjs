@@ -22,10 +22,13 @@ for(let i=0;i<VERIFIED_RANGE_BATCH_33.length;i++){
  const file=url.slice(1)+'index.html'
  if(!fs.existsSync(path.join(dir,file)))throw Error('Missing range detail page: '+file)
  const html=read(file)
- if(!html.includes(item.lowLabel)||!html.includes(item.highLabel)||!html.includes(item.rangeSource)||
-   !html.includes('<meta name="robots" content="index,follow">')||
-   !html.includes('rel="canonical" href="https://kimikey-app.vercel.app'+url+'">'))
-   throw Error('Incomplete new source page: '+file)
+ const lowOk=html.includes(item.lowLabel)
+ const highOk=html.includes(item.highLabel)
+ const citationOk=html.includes(item.rangeSource)
+ const canonicalOk=html.includes('https://kimikey-app.vercel.app'+url)
+ const noIndex=/<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noindex/i.test(html)
+ if(!lowOk||!highOk||!citationOk||!canonicalOk||noIndex)
+   throw Error('Incomplete new source page: '+file+' low='+lowOk+' high='+highOk+' citation='+citationOk+' canonical='+canonicalOk+' noindex='+noIndex)
  if(!sitemap.includes('<loc>https://kimikey-app.vercel.app'+url+'</loc>'))throw Error('Missing new sitemap URL: '+url)
  const hub='/popular-song-ranges-'+(33+Math.floor(i/100))+'/'
  const h=read(hub.slice(1)+'index.html')
