@@ -3,6 +3,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import * as cheerio from 'cheerio'
 import { SONGS } from '../src/songs.js'
+import { matchChartEntry, findExactSong } from './ranking-matcher.mjs'
 
 
 const __filename =
@@ -74,77 +75,9 @@ function createSongUrl(song) {
 // キミキー収録曲検索
 // ==========================================
 
-function findLocalSong(
-  title,
-  artist
-) {
-
-  const normalizedTitle =
-    normalizeText(title)
-
-  const normalizedArtist =
-    normalizeText(artist)
-
-
-  // 完全一致優先
-  let match =
-    SONGS.find(
-      song =>
-        normalizeText(
-          song.title
-        ) === normalizedTitle &&
-        normalizeText(
-          song.artist
-        ) === normalizedArtist
-    )
-
-
-  if (match) {
-    return match
-  }
-
-
-  // タイトル一致
-  match =
-    SONGS.find(
-      song =>
-        normalizeText(
-          song.title
-        ) === normalizedTitle
-    )
-
-
-  if (match) {
-    return match
-  }
-
-
-  // 部分一致
-  match =
-    SONGS.find(
-      song => {
-
-        const localTitle =
-          normalizeText(
-            song.title
-          )
-
-        return (
-          localTitle.includes(
-            normalizedTitle
-          ) ||
-          normalizedTitle.includes(
-            localTitle
-          )
-        )
-
-      }
-    )
-
-
-  return match ?? null
+function findLocalSong(title, artist) {
+  return findExactSong(title, artist, SONGS)
 }
-
 
 // ==========================================
 // HTML取得
@@ -323,84 +256,9 @@ async function fetchJoysoundRanking() {
 // 収録曲との照合
 // ==========================================
 
-function matchRankingEntry(
-  raw,
-  source,
-  rank
-) {
-
-  let bestMatch = null
-
-
-  for (
-    const song of SONGS
-  ) {
-
-    const title =
-      normalizeText(
-        song.title
-      )
-
-    const artist =
-      normalizeText(
-        song.artist
-      )
-
-    const rawText =
-      normalizeText(raw)
-
-
-    const titleIncluded =
-      rawText.includes(
-        title
-      )
-
-    const artistIncluded =
-      rawText.includes(
-        artist
-      )
-
-
-    if (
-      titleIncluded &&
-      artistIncluded
-    ) {
-
-      bestMatch = song
-
-      break
-    }
-
-
-    if (
-      titleIncluded &&
-      !bestMatch
-    ) {
-
-      bestMatch = song
-    }
-
-  }
-
-
-  if (!bestMatch) {
-    return null
-  }
-
-
-  return {
-    title:
-      bestMatch.title,
-
-    artist:
-      bestMatch.artist,
-
-    source,
-
-    rank
-  }
+function matchRankingEntry(raw, source, rank) {
+  return matchChartEntry(raw, source, rank, SONGS)
 }
-
 
 // ==========================================
 // メイン
@@ -594,86 +452,13 @@ async function main() {
   // 取得失敗時の保険
   // ==========================================
 
-  const fallback = [
-
-    {
-      title:
-        'マリーゴールド',
-      artist:
-        'あいみょん'
-    },
-
-    {
-      title:
-        '怪獣の花唄',
-      artist:
-        'Vaundy'
-    },
-
-    {
-      title:
-        '好きすぎて滅!',
-      artist:
-        'M!LK'
-    },
-
-    {
-      title:
-        '残酷な天使のテーゼ',
-      artist:
-        '高橋洋子'
-    },
-
-    {
-      title:
-        '水平線',
-      artist:
-        'back number'
-    },
-
-    {
-      title:
-        'ダーリン',
-      artist:
-        'Mrs. GREEN APPLE'
-    },
-
-    {
-      title:
-        'サウダージ',
-      artist:
-        'ポルノグラフィティ'
-    },
-
-    {
-      title:
-        'ドライフラワー',
-      artist:
-        '優里'
-    },
-
-    {
-      title:
-        '高嶺の花子さん',
-      artist:
-        'back number'
-    },
-
-    {
-      title:
-        'IRIS OUT',
-      artist:
-        '米津玄師'
-    }
-
-  ]
-
-
-  const rankingAvailable = songs.length >= 5
-  const finalSongs =
-    rankingAvailable
-      ? songs
-      : fallback
+  // Avoid presenting a fabricated top ten with a fresh timestamp when scraping fails.
+  // Keep the previous dated snapshot untouched. The published page already marks stale data.
+  if (songs.length < 5) {
+    console.warn('⚠️ 有効な楽曲照合が5件未満：前回のランキングを維持し、更新日を偽装しません')
+    return
+  }
+  const finalSongs = songs
 
   const finalSongsWithLinks =
     finalSongs.map(
@@ -702,11 +487,10 @@ async function main() {
       new Date()
         .toISOString(),
 
-    sources: [
-      'DAM',
-      'JOYSOUND'
-    ],
-    isFallback: !rankingAvailable,
+    sources: ['DAM','JOYSOUND'].filter(source => finalSongs.some(song => source === 'DAM' ? song.damRank : song.joysoundRank)),
+    sourceUrls: { DAM: DAM_URL, JOYSOUND: JOYSOUND_URL },
+    matchPolicy: 'exact_artist_and_title',
+    isFallback: false,
     matchedRankingCount: songs.length,
 
     songs:

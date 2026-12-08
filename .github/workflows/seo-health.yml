@@ -81,6 +81,7 @@ jobs:
             reports/seo-auto-fix.json
             reports/google-seo-weekly.md
             reports/google-seo-opportunities.json
+            reports/search-demand-priorities.md
             reports/discovery-upgrades.json
             reports/range-backlog.md
             reports/range-backlog.csv

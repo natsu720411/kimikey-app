@@ -2615,3 +2615,19 @@ body { background:linear-gradient(180deg,#f7faff 0%,#edf2fa 100%); color:#1d293b
   .hero-steps { font-size:10px; }
   .hero-search-form button { min-width:53px; }
 }
+
+/* 2026-12-08: saved-note management and mobile navigation follow-up */
+.saved-notes-controls{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:9px;margin:13px 0 8px;text-align:left}
+.saved-notes-controls label{display:flex;flex-direction:column;gap:5px;color:#51627d;font-weight:700;font-size:12px}
+.saved-notes-controls input,.saved-notes-controls select{min-width:0;width:100%;height:46px;padding:8px 10px;border:1px solid #b4c6df;border-radius:10px;background:#fff;color:#22334c;font-size:16px}
+.saved-notes-count{color:#5b6f87;font-size:12px;text-align:left;margin:6px 0}
+.saved-notes-more{width:100%;min-height:46px;margin-top:12px;padding:10px;border:1px solid #b0c7e8;background:#f3f8ff;color:#23518c;border-radius:11px;font-weight:700;cursor:pointer}
+.saved-notes-more[hidden]{display:none}
+.back-to-search-button{min-height:44px;padding:9px 13px;border:1px solid #bed0eb;border-radius:12px;background:#eef4ff;color:#255287;font-weight:700}
+@media(max-width:500px){
+ .saved-notes-controls{grid-template-columns:1fr}
+ #songAnalysisCard,#personalSongsTitle,#songSearch{scroll-margin-top:74px}
+ .song-filter-panel{gap:7px}
+ .filter-chip{min-height:42px}
+ .song-analysis-card .analysis-actions button{min-height:46px}
+}

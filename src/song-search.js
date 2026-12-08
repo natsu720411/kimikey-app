@@ -45,6 +45,7 @@ export function initSongSearch({
   const filterRangeReady = document.querySelector('#filterRangeReady')
   const filterFitsRange = document.querySelector('#filterFitsRange')
   const filterRecentRelease = document.querySelector('#filterRecentRelease')
+  const filterSavedOnly = document.querySelector('#filterSavedOnly')
   const filterHighNote = document.querySelector('#filterHighNote')
   const clearSongFilters = document.querySelector('#clearSongFilters')
   const filterSummary = document.querySelector('#songFilterSummary')
@@ -88,6 +89,7 @@ export function initSongSearch({
       readyOnly: Boolean(filterRangeReady?.checked),
       fitsRange: Boolean(filterFitsRange?.checked),
       recentRelease: Boolean(filterRecentRelease?.checked),
+      savedOnly: Boolean(filterSavedOnly?.checked),
       highNoteMax: Number(filterHighNote?.value || 0),
     }
   }
@@ -98,6 +100,7 @@ export function initSongSearch({
       state.readyOnly ||
       state.fitsRange ||
       state.recentRelease ||
+      state.savedOnly ||
       state.highNoteMax > 0
     )
   }
@@ -106,6 +109,7 @@ export function initSongSearch({
     const state = getFilterState()
 
     if (state.readyOnly && !hasRangeData(song)) return false
+    if (state.savedOnly && !cachedNotes[song.artist + '\u0000' + song.title]) return false
 
     if (
       state.fitsRange &&
@@ -139,6 +143,7 @@ export function initSongSearch({
     if (state.readyOnly) labels.push('音域あり')
     if (state.fitsRange) labels.push('自分に合う')
     if (state.recentRelease) labels.push('新曲')
+    if (state.savedOnly) labels.push('キー保存済み')
     if (state.highNoteMax > 0) labels.push('最高音指定')
 
     if (labels.length === 0) {
@@ -863,6 +868,7 @@ export function initSongSearch({
     filterRangeReady,
     filterFitsRange,
     filterRecentRelease,
+    filterSavedOnly,
     filterHighNote,
   ]) {
     control?.addEventListener('change', () => {
@@ -876,6 +882,7 @@ export function initSongSearch({
     if (filterRangeReady) filterRangeReady.checked = false
     if (filterFitsRange) filterFitsRange.checked = false
     if (filterRecentRelease) filterRecentRelease.checked = false
+    if (filterSavedOnly) filterSavedOnly.checked = false
     if (filterHighNote) filterHighNote.value = ''
     renderSearchResults(input.value)
   })

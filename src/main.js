@@ -809,7 +809,15 @@ app.innerHTML = `
     <div class="karaoke-saved-section">
       <h3>🎵 マイカラオケ記録</h3>
       <p>曲ごとのキーと「歌えた・高かった・低かった」を保存できます。</p>
+      <div class="saved-notes-controls">
+        <label>曲名で絞る<input id="savedSongSearch" type="search" autocomplete="off" placeholder="保存した曲名・アーティスト"></label>
+        <label>歌った感想<select id="savedSongStatusFilter">
+          <option value="">すべて</option><option value="練習中">練習中</option><option value="歌えた">歌えた</option><option value="高かった">高かった</option><option value="低かった">低かった</option>
+        </select></label>
+      </div>
+      <p id="savedRecordCount" class="saved-notes-count" role="status" aria-live="polite"></p>
       <div id="karaokeSavedSongs" class="personal-song-list"></div>
+      <button type="button" id="showMoreSavedNotes" class="saved-notes-more" hidden>保存した記録をもっと見る</button>
       <button type="button" id="exportKaraokeNotes" class="karaoke-export-button">記録をCSVで保存</button>
     </div>
     <section class="setlist-card" aria-labelledby="setlistHeading">
@@ -850,6 +858,8 @@ app.innerHTML = `
       <a class="song-browse-link" href="/guides/female-songs/">女性向けの曲</a>
       <a class="song-browse-link" href="/guides/low-voice-songs/">低音向けの曲</a>
       <a class="song-browse-link" href="/guides/high-note-songs/">高音向けの曲</a>
+      <a class="song-browse-link" href="/chart-picks-202612/">今週のチャートから曲を探す</a>
+      <a class="song-browse-link" href="/karaoke-gear-guide/">歌の練習・機材選びガイド</a>
     </nav>
     <div class="popular-search-entrances" aria-label="検索でよく調べられる曲と音域">
       <strong>よく調べられている音域</strong>
@@ -1008,6 +1018,10 @@ app.innerHTML = `
         <input id="filterRecentRelease" type="checkbox">
         <span>新曲</span>
       </label>
+      <label class="filter-chip">
+        <input id="filterSavedOnly" type="checkbox">
+        <span>キーを保存した曲</span>
+      </label>
       <label class="filter-select-label">
         <span>最高音</span>
         <select id="filterHighNote">
@@ -1161,6 +1175,7 @@ app.innerHTML = `
       <a id="openSelectedSongPage" class="open-song-page-button" href="/songs/">
         曲ページを見る
       </a>
+      <button id="backToSongSearch" class="back-to-search-button" type="button">🔎 別の曲を検索</button>
     </div>
 
     <section class="karaoke-record-panel" aria-labelledby="karaokeRecordHeading">
@@ -1423,36 +1438,62 @@ function showKaraokeNoteForm(song) {
     : 'この端末だけに保存されます。'
 }
 
+let savedNotesVisible = 8
 function renderKaraokeSavedSongs() {
   const container = document.querySelector('#karaokeSavedSongs')
   if (!container) return
-  container.replaceChildren()
+  const searchText = String(document.querySelector('#savedSongSearch')?.value ?? '')
+    .normalize('NFKC').toLocaleLowerCase('ja').trim()
+  const filterStatus = document.querySelector('#savedSongStatusFilter')?.value ?? ''
   const notes = Object.entries(loadKaraokeNotes())
-    .sort((a,b)=>b[1].updatedAt-a[1].updatedAt)
-    .slice(0,8)
-  if (!notes.length) {
-    const empty = document.createElement('p')
-    empty.className = 'personal-empty'
-    empty.textContent = '曲診断からキーと歌った感想を保存できます'
-    container.appendChild(empty)
-  }
-  for (const [id,note] of notes) {
-    const song = findSongByIdentity(id)
-    if (!song) continue
+    .map(([id,note])=>({id,note,song:findSongByIdentity(id)}))
+    .filter(x=>Boolean(x.song))
+    .sort((a,b)=>b.note.updatedAt-a.note.updatedAt)
+    .filter(({song,note})=>
+      (!filterStatus || note.status === filterStatus) &&
+      (!searchText || (song.artist+' '+song.title).normalize('NFKC').toLocaleLowerCase('ja').includes(searchText))
+    )
+  container.replaceChildren()
+  for (const {song,note} of notes.slice(0,savedNotesVisible)) {
     const btn = document.createElement('button')
-    btn.className = 'personal-song-item'
-    btn.type = 'button'
-    const text = document.createElement('span')
-    const name = document.createElement('strong')
-    name.textContent = song.title
-    const detail = document.createElement('small')
-    detail.textContent = `${song.artist} ・ ${note.status} ・ ${note.keyShift===0?'原キー':note.keyShift>0?'+'+note.keyShift:note.keyShift}`
+    btn.className='personal-song-item'
+    btn.type='button'
+    const text=document.createElement('span')
+    const name=document.createElement('strong')
+    name.textContent=song.title
+    const detail=document.createElement('small')
+    detail.textContent=song.artist+' ・ '+note.status+' ・ キー '+formatKaraokeKey(note.keyShift)
     text.append(name,detail)
     btn.append(text,'›')
     btn.addEventListener('click',()=>showSongAnalysis(song))
     container.appendChild(btn)
   }
+  if (!notes.length) {
+    const empty=document.createElement('p')
+    empty.className='personal-empty'
+    empty.textContent=searchText || filterStatus
+      ? '条件に合う保存記録はありません。条件を変えてください。'
+      : '曲診断からキーと歌った感想を保存できます'
+    container.appendChild(empty)
+  }
+  const count=document.querySelector('#savedRecordCount')
+  if(count)count.textContent=notes.length+'件の保存記録'
+  const more=document.querySelector('#showMoreSavedNotes')
+  if(more){
+    more.hidden=notes.length<=savedNotesVisible
+    more.textContent='さらに表示（'+Math.min(savedNotesVisible,notes.length)+' / '+notes.length+'件）'
+  }
 }
+for (const selector of ['#savedSongSearch','#savedSongStatusFilter']) {
+  document.querySelector(selector)?.addEventListener(selector.includes('Search')?'input':'change',()=>{
+    savedNotesVisible=8
+    renderKaraokeSavedSongs()
+  })
+}
+document.querySelector('#showMoreSavedNotes')?.addEventListener('click',()=>{
+  savedNotesVisible+=20
+  renderKaraokeSavedSongs()
+})
 
 function renderPersonalSongs() {
   const favoriteContainer = document.querySelector('#favoriteSongs')
@@ -5490,6 +5531,12 @@ document.querySelector('#scrollToRecommendations')?.addEventListener('click', ()
   document.querySelector('#recommendations')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
 })
 
+document.querySelector('#backToSongSearch')?.addEventListener('click',()=>{
+  const input=document.querySelector('#songSearch')
+  input?.scrollIntoView({behavior:'smooth',block:'center'})
+  input?.focus({preventScroll:true})
+  trackUsageEvent('analysis_back_to_search')
+})
 document.querySelector('#scrollToSongSearch')?.addEventListener('click', () => {
   const input = document.querySelector('#songSearch')
   input?.scrollIntoView({ behavior: 'smooth', block: 'center' })
