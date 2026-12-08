@@ -128,11 +128,23 @@ def main():
             "rangeVerified":True,"rangeSource":source
         }
         return True
+    if DEST.exists():
+        try:
+            existing_rows=json.loads(DEST.read_text(encoding="utf-8").split(" = ",1)[1])
+            loaded=0
+            for old in existing_rows:
+                matches=existing_lookup.get(normal(old["title"]+" "+old["artist"]),[])
+                if len(matches)==1 and add(matches[0],old["lowLabel"],old["highLabel"],old["rangeSource"]):
+                    loaded+=1
+            print("Retained earlier vetted batch additions:",loaded,flush=True)
+        except (ValueError,KeyError,IndexError) as exc:
+            raise RuntimeError("Cached source snapshot invalid: "+str(exc))
+
     def log_progress(label):
         print("%s: new=%s / needed=%s pages=%s"%(label,len(imported),target_new,dict(http.pages)),flush=True)
     # Artist pages provide a table: title | voiced lowest | chest high | falsetto high.
     # Highest of chest and falsetto describes full lead vocal span.
-    index=http.get("https://voice-key.news/artist-key/")
+    index=None if imported else http.get("https://voice-key.news/artist-key/")
     artist_entries = []
     if index:
         used = set()
@@ -189,13 +201,17 @@ def main():
         index=http.get("https://kkti.app/key/songs/")
         entries=[]
         if index:
-            for a in index.select('a[href]'):
-                url=urljoin("https://kkti.app/",a["href"])
-                if not re.match(r"^https://kkti\.app/key/songs/\d+/?$",url):continue
-                label=a.get_text(" ",strip=True)
-                name=re.sub(r"\s+最高音\s+(?:low|mid1|mid2|hi|hihi)[A-G]#?.*$","",label,flags=re.I)
+            seenUrls=set()
+            for li in index.select("li"):
+                a=li.select_one('a[href]')
+                if not a:continue
+                url=urljoin("https://kkti.app/",a.get("href",""))
+                if not re.match(r"^https://kkti\.app/key/songs/\d+/?$",url) or url in seenUrls:continue
+                label=li.get_text(" ",strip=True)
+                name=re.sub(r"\s*最高音\s*(?:low|mid1|mid2|hi|hihi)[A-G]#?.*$","",label,flags=re.I)
                 matches=existing_lookup.get(normal(name),[])
                 if len(matches)!=1 or song_key(matches[0]) in imported:continue
+                seenUrls.add(url)
                 entries.append((matches[0],url))
         print("KKTI relevant unmatched candidates:",len(entries),flush=True)
         for n,(song,url) in enumerate(entries):
