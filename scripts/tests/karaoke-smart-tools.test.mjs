@@ -32,6 +32,7 @@ test('gacha requires sourced ranges and supports release decades',()=>{
  const items=[x,y,z,{...x,title:'未登録',rangeVerified:false}]
  assert.equal(gachaCandidates(items,range,{decade:2020}).length,3)
  assert.equal(gachaCandidates(items,range,{decade:2010}).length,0)
+ assert.equal(gachaCandidates([...items,{...x,title:'発売年不明',year:undefined}],range,{decade:2020}).length,3)
  assert.ok(gachaCandidates(items,range,{fitOnly:true}).every(s=>s.rangeVerified))
 })
 test('local journal keeps accurate score/date/memo with input validation',()=>{
@@ -46,6 +47,7 @@ test('local journal keeps accurate score/date/memo with input validation',()=>{
 test('OCR parses explicitly labelled scores only and never guesses',()=>{
  assert.equal(parseKaraokeScoreText('SCORE 97.345 点'),97.345)
  assert.equal(parseKaraokeScoreText('総合得点 88.5 点'),88.5)
+ assert.equal(parseKaraokeScoreText('採点 96.758点'),96.758)
  assert.equal(parseKaraokeScoreText('90.00 2026年'),null)
  assert.equal(parseKaraokeScoreText('SCORE 92 SCORE 93'),null)
 })

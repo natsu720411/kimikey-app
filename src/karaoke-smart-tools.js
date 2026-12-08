@@ -75,7 +75,7 @@ export function gachaCandidates(songs,range,{decade=null,fitOnly=false}={}){
   return songs.filter(s=>{
     const low=getSongLowMidi(s),high=getSongHighMidi(s)
     if(s.rangeVerified!==true||!Number.isFinite(low)||!Number.isFinite(high))return false
-    if(Number.isInteger(decade)&&(s.year<decade||s.year>decade+9))return false
+    if(Number.isInteger(decade)&&(!Number.isInteger(s.year)||s.year<decade||s.year>decade+9))return false
     if(fitOnly){
       const rec=range?calculateSongKey(s,range):null
       if(!rec||(!rec.fitsComfort&&!rec.fitsLimit))return false
@@ -118,7 +118,7 @@ export function appendJournal(id,value,storage=globalThis.localStorage){
 export function parseKaraokeScoreText(text){
   const input=String(text??'').normalize('NFKC')
   if(!/(?:得点|点数|採点|score|SCORE)/i.test(input))return null
-  const candidates=[...input.matchAll(/(?:得点|点数|採点結果|総合得点|SCORE)\s*[:：]?\s*(\d{1,3}(?:\.\d{1,3})?)(?:\s*点)?/gi)]
+  const candidates=[...input.matchAll(/(?:得点|点数|採点結果|採点|総合得点|SCORE)\s*[:：]?\s*(\d{1,3}(?:\.\d{1,3})?)(?:\s*点)?/gi)]
     .map(m=>Number(m[1])).filter(v=>v>=0&&v<=100)
   if(candidates.length!==1)return null
   return candidates[0]
