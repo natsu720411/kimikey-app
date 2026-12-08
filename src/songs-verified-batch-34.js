@@ -12000,5 +12000,1069 @@ export const VERIFIED_RANGE_BATCH_34 = [
     "highLabel": "hiD",
     "rangeVerified": true,
     "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1301.html"
+  },
+  {
+    "artist": "アイナ・ジ・エンド",
+    "title": "宝石の日々",
+    "lowLabel": "mid1F",
+    "highLabel": "hiD#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1301.html"
+  },
+  {
+    "artist": "imase",
+    "title": "アウトライン",
+    "lowLabel": "mid1B",
+    "highLabel": "hiA#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1342.html"
+  },
+  {
+    "artist": "imase",
+    "title": "うたう",
+    "lowLabel": "mid1C",
+    "highLabel": "hiD",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/895.html"
+  },
+  {
+    "artist": "imase",
+    "title": "渦",
+    "lowLabel": "mid1C#",
+    "highLabel": "hiA#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1342.html"
+  },
+  {
+    "artist": "imase",
+    "title": "でもね、たまには",
+    "lowLabel": "mid1C",
+    "highLabel": "hiE",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1342.html"
+  },
+  {
+    "artist": "imase",
+    "title": "逃避行",
+    "lowLabel": "mid1C",
+    "highLabel": "hiD",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1342.html"
+  },
+  {
+    "artist": "imase",
+    "title": "Dried Flower",
+    "lowLabel": "lowF",
+    "highLabel": "hiC#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1342.html"
+  },
+  {
+    "artist": "imase",
+    "title": "名前のない日々",
+    "lowLabel": "mid1C",
+    "highLabel": "hiD",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1342.html"
+  },
+  {
+    "artist": "imase",
+    "title": "惑星ロマンス",
+    "lowLabel": "mid1C",
+    "highLabel": "mid2G#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1342.html"
+  },
+  {
+    "artist": "結束バンド",
+    "title": "青い春と西の空",
+    "lowLabel": "mid2A",
+    "highLabel": "hiF",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1230.html"
+  },
+  {
+    "artist": "結束バンド",
+    "title": "青春コンプレックス",
+    "lowLabel": "mid2A",
+    "highLabel": "hiC#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1230.html"
+  },
+  {
+    "artist": "結束バンド",
+    "title": "月並みに輝け",
+    "lowLabel": "mid2A#",
+    "highLabel": "hiD#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1230.html"
+  },
+  {
+    "artist": "米津玄師",
+    "title": "LOST CORNER",
+    "lowLabel": "lowG",
+    "highLabel": "hiA#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/932.html"
+  },
+  {
+    "artist": "星野源",
+    "title": "ばらばら",
+    "lowLabel": "lowG#",
+    "highLabel": "mid2B",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/397.html"
+  },
+  {
+    "artist": "Creepy Nuts",
+    "title": "眠れ",
+    "lowLabel": "mid1C#",
+    "highLabel": "mid2D#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/397.html"
+  },
+  {
+    "artist": "嵐",
+    "title": "PIKA☆NCHI",
+    "lowLabel": "mid1E",
+    "highLabel": "hiA",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/397.html"
+  },
+  {
+    "artist": "福山雅治",
+    "title": "Gang★",
+    "lowLabel": "mid1B",
+    "highLabel": "mid2E",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/397.html"
+  },
+  {
+    "artist": "嵐",
+    "title": "瞳の中のGalaxy",
+    "lowLabel": "mid1E",
+    "highLabel": "mid2F#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/397.html"
+  },
+  {
+    "artist": "桑田佳祐",
+    "title": "風の詩を聴かせて",
+    "lowLabel": "mid1A",
+    "highLabel": "hiA",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/397.html"
+  },
+  {
+    "artist": "Official髭男dism",
+    "title": "みどりの雨避け",
+    "lowLabel": "mid1D",
+    "highLabel": "mid2G",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/397.html"
+  },
+  {
+    "artist": "Kis-My-Ft2",
+    "title": "Everybody Go",
+    "lowLabel": "mid1C#",
+    "highLabel": "mid2G",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/397.html"
+  },
+  {
+    "artist": "SMAP",
+    "title": "らいおんハート",
+    "lowLabel": "mid1D",
+    "highLabel": "mid2G",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/397.html"
+  },
+  {
+    "artist": "嵐",
+    "title": "Turning Up",
+    "lowLabel": "mid1C#",
+    "highLabel": "mid2G#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/397.html"
+  },
+  {
+    "artist": "倖田來未",
+    "title": "TABOO",
+    "lowLabel": "mid1E",
+    "highLabel": "hiB",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/485.html"
+  },
+  {
+    "artist": "TOMOO",
+    "title": "ソナーレ",
+    "lowLabel": "mid1G#",
+    "highLabel": "hiD#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/485.html"
+  },
+  {
+    "artist": "宇多田ヒカル",
+    "title": "何色でもない花",
+    "lowLabel": "mid1G",
+    "highLabel": "hiA",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/485.html"
+  },
+  {
+    "artist": "TOMOO",
+    "title": "あわいに",
+    "lowLabel": "mid1G",
+    "highLabel": "hiD",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/485.html"
+  },
+  {
+    "artist": "TOMOO",
+    "title": "オセロ",
+    "lowLabel": "mid1F",
+    "highLabel": "hiC",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/485.html"
+  },
+  {
+    "artist": "あいみょん",
+    "title": "ノット・オーケー",
+    "lowLabel": "mid1F",
+    "highLabel": "hiA#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/485.html"
+  },
+  {
+    "artist": "TOMOO",
+    "title": "エンドレス",
+    "lowLabel": "mid1F",
+    "highLabel": "hiC",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/485.html"
+  },
+  {
+    "artist": "Kiroro",
+    "title": "最後のKiss",
+    "lowLabel": "mid2A",
+    "highLabel": "hiB",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/485.html"
+  },
+  {
+    "artist": "乃木坂46",
+    "title": "命は美しい",
+    "lowLabel": "mid1F",
+    "highLabel": "hiD",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/485.html"
+  },
+  {
+    "artist": "オフコース",
+    "title": "さよなら",
+    "lowLabel": "mid1E",
+    "highLabel": "hiB",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/857.html"
+  },
+  {
+    "artist": "JUDY AND MARY",
+    "title": "ラッキープール",
+    "lowLabel": "mid2C",
+    "highLabel": "hiE",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1075.html"
+  },
+  {
+    "artist": "ZARD",
+    "title": "愛が見えない",
+    "lowLabel": "mid1G",
+    "highLabel": "hiC#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1085.html"
+  },
+  {
+    "artist": "今井美樹",
+    "title": "PRIDE",
+    "lowLabel": "mid2A#",
+    "highLabel": "hiA#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1088.html"
+  },
+  {
+    "artist": "安室奈美恵",
+    "title": "How to be a Girl",
+    "lowLabel": "mid2C#",
+    "highLabel": "hiC",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1088.html"
+  },
+  {
+    "artist": "SMAP",
+    "title": "ダイナマイト",
+    "lowLabel": "mid1C#",
+    "highLabel": "hiB",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1088.html"
+  },
+  {
+    "artist": "小泉今日子",
+    "title": "優しい雨",
+    "lowLabel": "mid1F",
+    "highLabel": "hiC",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1089.html"
+  },
+  {
+    "artist": "ZARD",
+    "title": "眠れない夜を抱いて",
+    "lowLabel": "mid1G#",
+    "highLabel": "hiC#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1091.html"
+  },
+  {
+    "artist": "宇多田ヒカル",
+    "title": "Movin' on without you",
+    "lowLabel": "mid1E",
+    "highLabel": "hiE",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1092.html"
+  },
+  {
+    "artist": "安室奈美恵",
+    "title": "I HAVE NEVER SEEN",
+    "lowLabel": "mid2A#",
+    "highLabel": "hiC",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1092.html"
+  },
+  {
+    "artist": "Eve",
+    "title": "アイオライト",
+    "lowLabel": "mid1A#",
+    "highLabel": "hiC#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/895.html"
+  },
+  {
+    "artist": "CUTIE STREET",
+    "title": "キュートなキューたい",
+    "lowLabel": "mid2B",
+    "highLabel": "hiF",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/895.html"
+  },
+  {
+    "artist": "Kanaria",
+    "title": "アイデンティティ",
+    "lowLabel": "mid2A",
+    "highLabel": "hiG",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/472.html"
+  },
+  {
+    "artist": "DECO*27",
+    "title": "愛迷エレジー",
+    "lowLabel": "mid2B",
+    "highLabel": "hiC",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/472.html"
+  },
+  {
+    "artist": "DECO*27",
+    "title": "アニマル",
+    "lowLabel": "mid1F#",
+    "highLabel": "hiG",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/472.html"
+  },
+  {
+    "artist": "DECO*27",
+    "title": "アンドロイドガール",
+    "lowLabel": "mid1E",
+    "highLabel": "hiF#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/472.html"
+  },
+  {
+    "artist": "Kanaria",
+    "title": "エンヴィーベイビー",
+    "lowLabel": "mid2C#",
+    "highLabel": "hiF#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/472.html"
+  },
+  {
+    "artist": "DECO*27",
+    "title": "キメラ",
+    "lowLabel": "mid2C#",
+    "highLabel": "hihiA",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/472.html"
+  },
+  {
+    "artist": "DECO*27",
+    "title": "サッドガール・セックス",
+    "lowLabel": "mid2B",
+    "highLabel": "hiD#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/472.html"
+  },
+  {
+    "artist": "Ayase",
+    "title": "シニカルナイトプラン",
+    "lowLabel": "mid1E",
+    "highLabel": "hiF#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/472.html"
+  },
+  {
+    "artist": "DECO*27",
+    "title": "ジレンマ",
+    "lowLabel": "mid1G#",
+    "highLabel": "hihiA",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/472.html"
+  },
+  {
+    "artist": "DECO*27",
+    "title": "シンデレラ",
+    "lowLabel": "mid2F",
+    "highLabel": "hihiA#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/472.html"
+  },
+  {
+    "artist": "DECO*27",
+    "title": "セカイ",
+    "lowLabel": "mid2A",
+    "highLabel": "hiF",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/472.html"
+  },
+  {
+    "artist": "DECO*27",
+    "title": "ゾンビ",
+    "lowLabel": "mid1G#",
+    "highLabel": "hiE",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/472.html"
+  },
+  {
+    "artist": "DECO*27",
+    "title": "チェリーポップ",
+    "lowLabel": "mid2C",
+    "highLabel": "hiE",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/472.html"
+  },
+  {
+    "artist": "Kanaria",
+    "title": "デーモンロード",
+    "lowLabel": "lowG#",
+    "highLabel": "hiE",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/472.html"
+  },
+  {
+    "artist": "ピノキオピー",
+    "title": "ねぇねぇねぇ。",
+    "lowLabel": "mid2D",
+    "highLabel": "hiG#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/472.html"
+  },
+  {
+    "artist": "DECO*27",
+    "title": "ハオ",
+    "lowLabel": "mid1G",
+    "highLabel": "hiE",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/472.html"
+  },
+  {
+    "artist": "DECO*27",
+    "title": "パラサイト",
+    "lowLabel": "mid2B",
+    "highLabel": "hihiA#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/472.html"
+  },
+  {
+    "artist": "Kanaria",
+    "title": "百鬼祭",
+    "lowLabel": "mid2A",
+    "highLabel": "hihiA",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/472.html"
+  },
+  {
+    "artist": "DECO*27",
+    "title": "ポジティブ・パレード",
+    "lowLabel": "mid2C",
+    "highLabel": "hiF",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/472.html"
+  },
+  {
+    "artist": "DECO*27",
+    "title": "ボルテッカー",
+    "lowLabel": "mid2C#",
+    "highLabel": "hiF#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/472.html"
+  },
+  {
+    "artist": "DECO*27",
+    "title": "マシュマロ",
+    "lowLabel": "mid2C",
+    "highLabel": "hiD",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/472.html"
+  },
+  {
+    "artist": "DECO*27",
+    "title": "マネキン",
+    "lowLabel": "mid2A",
+    "highLabel": "hiF",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/472.html"
+  },
+  {
+    "artist": "DECO*27",
+    "title": "モザイクロール (Reloaded)",
+    "lowLabel": "mid2B",
+    "highLabel": "hiD#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/472.html"
+  },
+  {
+    "artist": "DECO*27",
+    "title": "モニタリング (Best Friend Remix)",
+    "lowLabel": "mid2A",
+    "highLabel": "hihiA",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/472.html"
+  },
+  {
+    "artist": "Ayase",
+    "title": "よくばり",
+    "lowLabel": "mid1G#",
+    "highLabel": "hihiA",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/472.html"
+  },
+  {
+    "artist": "Ayase",
+    "title": "ラストリゾート",
+    "lowLabel": "mid1F#",
+    "highLabel": "hihiB",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/472.html"
+  },
+  {
+    "artist": "supercell",
+    "title": "ワールドイズマイン",
+    "lowLabel": "mid2A#",
+    "highLabel": "hiD#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/472.html"
+  },
+  {
+    "artist": "tuki.",
+    "title": "ギルティ",
+    "lowLabel": "mid1F",
+    "highLabel": "hiC#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1257.html"
+  },
+  {
+    "artist": "tuki.",
+    "title": "孤独の鯨",
+    "lowLabel": "mid1D",
+    "highLabel": "hiC",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1257.html"
+  },
+  {
+    "artist": "tuki.",
+    "title": "最低界隈",
+    "lowLabel": "mid1C",
+    "highLabel": "hiC#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1257.html"
+  },
+  {
+    "artist": "tuki.",
+    "title": "シーソー",
+    "lowLabel": "mid1F",
+    "highLabel": "hiD",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1257.html"
+  },
+  {
+    "artist": "tuki.",
+    "title": "ひゅるりらぱっぱ",
+    "lowLabel": "mid1G#",
+    "highLabel": "hiC#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1257.html"
+  },
+  {
+    "artist": "菅田将暉",
+    "title": "ばかになっちゃったのかな",
+    "lowLabel": "mid1E",
+    "highLabel": "mid2F",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/988.html"
+  },
+  {
+    "artist": "菅田将暉",
+    "title": "惑う糸",
+    "lowLabel": "mid1C#",
+    "highLabel": "hiC#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/988.html"
+  },
+  {
+    "artist": "aiko",
+    "title": "イジワルな天使よ 世界を笑え!",
+    "lowLabel": "mid2A",
+    "highLabel": "hiE",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/21.html"
+  },
+  {
+    "artist": "DREAMS COME TRUE",
+    "title": "ア・イ・シ・テ・ルのサイン ~わたしたちの未来予想図~",
+    "lowLabel": "mid1G",
+    "highLabel": "hiD",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/94.html"
+  },
+  {
+    "artist": "DREAMS COME TRUE",
+    "title": "す き",
+    "lowLabel": "mid1F#",
+    "highLabel": "hiC#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/94.html"
+  },
+  {
+    "artist": "DREAMS COME TRUE",
+    "title": "LAT.43 ゚N ~forty-three degrees north latitude~",
+    "lowLabel": "mid1G#",
+    "highLabel": "hiC#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/94.html"
+  },
+  {
+    "artist": "ASIAN KUNG-FU GENERATION",
+    "title": "Easter / 復活祭",
+    "lowLabel": "mid1A",
+    "highLabel": "mid2G",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/148.html"
+  },
+  {
+    "artist": "ASIAN KUNG-FU GENERATION",
+    "title": "Planet of the Apes / 猿の惑星",
+    "lowLabel": "mid1G",
+    "highLabel": "mid2G",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/148.html"
+  },
+  {
+    "artist": "ASIAN KUNG-FU GENERATION",
+    "title": "ワールド ワールド",
+    "lowLabel": "lowG",
+    "highLabel": "mid2D",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/148.html"
+  },
+  {
+    "artist": "スピッツ",
+    "title": "ジュテーム?",
+    "lowLabel": "mid1D",
+    "highLabel": "hiC",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/227.html"
+  },
+  {
+    "artist": "スピッツ",
+    "title": "トンガリ '95",
+    "lowLabel": "mid1G",
+    "highLabel": "hiB",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/227.html"
+  },
+  {
+    "artist": "スピッツ",
+    "title": "フェイク ファー",
+    "lowLabel": "mid1G",
+    "highLabel": "hiB",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/227.html"
+  },
+  {
+    "artist": "サザンオールスターズ",
+    "title": "逢いたくなった時に君はここにいない",
+    "lowLabel": "mid1A",
+    "highLabel": "mid2G",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/203.html"
+  },
+  {
+    "artist": "サザンオールスターズ",
+    "title": "愛の言霊~Spiritual Message",
+    "lowLabel": "mid1E",
+    "highLabel": "mid2G",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/203.html"
+  },
+  {
+    "artist": "サザンオールスターズ",
+    "title": "あっという間の夢のTonight",
+    "lowLabel": "mid1F#",
+    "highLabel": "hiC",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/203.html"
+  },
+  {
+    "artist": "サザンオールスターズ",
+    "title": "あなただけを ~Summer Heartbreak~",
+    "lowLabel": "mid1B",
+    "highLabel": "hiA",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/203.html"
+  },
+  {
+    "artist": "サザンオールスターズ",
+    "title": "アブダ・カ・ダブラ(TYPE 1)",
+    "lowLabel": "mid1D",
+    "highLabel": "mid2G",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/203.html"
+  },
+  {
+    "artist": "サザンオールスターズ",
+    "title": "彩~Aja~",
+    "lowLabel": "mid1B",
+    "highLabel": "mid2G",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/203.html"
+  },
+  {
+    "artist": "サザンオールスターズ",
+    "title": "イエローマン ~星の王子様~",
+    "lowLabel": "mid1E",
+    "highLabel": "hiA",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/203.html"
+  },
+  {
+    "artist": "サザンオールスターズ",
+    "title": "OH,GIRL(悲しい胸のスクリーン)",
+    "lowLabel": "mid1D",
+    "highLabel": "hiA",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/203.html"
+  },
+  {
+    "artist": "サザンオールスターズ",
+    "title": "OH!! SUMMER QUEEN ~夏の女王様~",
+    "lowLabel": "mid1F#",
+    "highLabel": "hiA",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/203.html"
+  },
+  {
+    "artist": "サザンオールスターズ",
+    "title": "この青い空、みどり ~BLUE IN GREEN~",
+    "lowLabel": "mid1B",
+    "highLabel": "mid2G",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/203.html"
+  },
+  {
+    "artist": "サザンオールスターズ",
+    "title": "SAUDADE ~真冬の蜃気楼~",
+    "lowLabel": "mid1A",
+    "highLabel": "hiA",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/203.html"
+  },
+  {
+    "artist": "サザンオールスターズ",
+    "title": "JAPANEGGAE(ジャパネゲエ)",
+    "lowLabel": "mid1D",
+    "highLabel": "hiC",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/203.html"
+  },
+  {
+    "artist": "サザンオールスターズ",
+    "title": "セイシェル ~海の聖者~",
+    "lowLabel": "mid1F",
+    "highLabel": "mid2G",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/203.html"
+  },
+  {
+    "artist": "サザンオールスターズ",
+    "title": "DIRTY OLD MAN ~さらば夏よ~",
+    "lowLabel": "mid1G",
+    "highLabel": "hiA",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/203.html"
+  },
+  {
+    "artist": "サザンオールスターズ",
+    "title": "涙の海で抱かれたい ~SEA OF LOVE~",
+    "lowLabel": "mid1B",
+    "highLabel": "hiA",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/203.html"
+  },
+  {
+    "artist": "サザンオールスターズ",
+    "title": "匂艶THE NIGHT CLUB",
+    "lowLabel": "mid1E",
+    "highLabel": "hiB",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/203.html"
+  },
+  {
+    "artist": "サザンオールスターズ",
+    "title": "働けロック・バンド(Workin' for T.V.)",
+    "lowLabel": "mid1D",
+    "highLabel": "hiC",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/203.html"
+  },
+  {
+    "artist": "サザンオールスターズ",
+    "title": "Big Star Blues(ビッグスターの悲劇)",
+    "lowLabel": "mid1E",
+    "highLabel": "hiA",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/203.html"
+  },
+  {
+    "artist": "サザンオールスターズ",
+    "title": "YARLEN SHUFFLE ~子羊達へのレクイエム~",
+    "lowLabel": "mid1B",
+    "highLabel": "hiA",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/203.html"
+  },
+  {
+    "artist": "サザンオールスターズ",
+    "title": "夕方HOLD ON ME",
+    "lowLabel": "mid1F#",
+    "highLabel": "hiB",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/203.html"
+  },
+  {
+    "artist": "サザンオールスターズ",
+    "title": "Love Affair ~秘密のデート~",
+    "lowLabel": "mid1A",
+    "highLabel": "hiA",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/203.html"
+  },
+  {
+    "artist": "サザンオールスターズ",
+    "title": "Relay~杜の詩",
+    "lowLabel": "mid1D",
+    "highLabel": "mid2G",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/203.html"
+  },
+  {
+    "artist": "スキマスイッチ",
+    "title": "パーリー!パーリー!",
+    "lowLabel": "mid1C#",
+    "highLabel": "mid2G#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/221.html"
+  },
+  {
+    "artist": "スキマスイッチ",
+    "title": "吠えろ!",
+    "lowLabel": "mid1D#",
+    "highLabel": "mid2G#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/221.html"
+  },
+  {
+    "artist": "UNISON SQUARE GARDEN",
+    "title": "クロスハート1号線(advantage in a long time)",
+    "lowLabel": "mid1B",
+    "highLabel": "hiB",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/577.html"
+  },
+  {
+    "artist": "UNISON SQUARE GARDEN",
+    "title": "シュプレヒコール ~世界が終わる前に~",
+    "lowLabel": "mid1C",
+    "highLabel": "hiA#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/577.html"
+  },
+  {
+    "artist": "UNISON SQUARE GARDEN",
+    "title": "スロウカーヴは打てない(that made me crazy)",
+    "lowLabel": "mid1E",
+    "highLabel": "hiB",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/577.html"
+  },
+  {
+    "artist": "UNISON SQUARE GARDEN",
+    "title": "like coffee のおまじない",
+    "lowLabel": "mid1E",
+    "highLabel": "hiA#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/577.html"
+  },
+  {
+    "artist": "UNISON SQUARE GARDEN",
+    "title": "ラブソングは突然に~What is the name of that mystery?~",
+    "lowLabel": "mid2B",
+    "highLabel": "hiB",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/577.html"
+  },
+  {
+    "artist": "RADWIMPS",
+    "title": "イーディーピー ~飛んで火に入る夏の君~",
+    "lowLabel": "mid2C",
+    "highLabel": "hiC",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/344.html"
+  },
+  {
+    "artist": "RADWIMPS",
+    "title": "前前前世(Movie ver.)",
+    "lowLabel": "mid1F#",
+    "highLabel": "mid2F#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/344.html"
+  },
+  {
+    "artist": "RADWIMPS",
+    "title": "25コ目の染色体",
+    "lowLabel": "mid2A",
+    "highLabel": "hiB",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/344.html"
+  },
+  {
+    "artist": "RADWIMPS",
+    "title": "ハイパー ベンチレイション",
+    "lowLabel": "mid1F#",
+    "highLabel": "mid2G#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/344.html"
+  },
+  {
+    "artist": "GReeeeN",
+    "title": "声 ~koe2018~",
+    "lowLabel": "lowF#",
+    "highLabel": "hiA",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/936.html"
+  },
+  {
+    "artist": "GReeeeN",
+    "title": "卒業の唄 ~アリガトウは何度も言わせて~",
+    "lowLabel": "lowF#",
+    "highLabel": "hiD#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/936.html"
+  },
+  {
+    "artist": "GReeeeN",
+    "title": "手紙 ~君たちへ~",
+    "lowLabel": "mid1B",
+    "highLabel": "mid2D#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/936.html"
+  },
+  {
+    "artist": "GReeeeN",
+    "title": "HIGH G.K LOW ~ハジケロ~",
+    "lowLabel": "mid1A#",
+    "highLabel": "hiA#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/936.html"
+  },
+  {
+    "artist": "GReeeeN",
+    "title": "ハレルヤ!!!!",
+    "lowLabel": "lowG",
+    "highLabel": "hiA",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/936.html"
+  },
+  {
+    "artist": "GReeeeN",
+    "title": "メシ I GOT IT ↑↑",
+    "lowLabel": "mid1E",
+    "highLabel": "hiD",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/936.html"
+  },
+  {
+    "artist": "ずっと真夜中でいいのに。",
+    "title": "JK Bomber",
+    "lowLabel": "mid1G#",
+    "highLabel": "hiF#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1080.html"
+  },
+  {
+    "artist": "サカナクション",
+    "title": "「聴きたかったダンスミュージック、リキッドルームに」",
+    "lowLabel": "mid1F#",
+    "highLabel": "hiA#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/621.html"
+  },
+  {
+    "artist": "THE ORAL CIGARETTES",
+    "title": "カンタンナコト feat.SKY-HI",
+    "lowLabel": "mid1F#",
+    "highLabel": "hiC#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1063.html"
+  },
+  {
+    "artist": "THE ORAL CIGARETTES",
+    "title": "もういいかい?",
+    "lowLabel": "mid1D#",
+    "highLabel": "mid2G#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1063.html"
+  },
+  {
+    "artist": "キタニタツヤ",
+    "title": "素敵なしゅうまつを!",
+    "lowLabel": "mid1A",
+    "highLabel": "hiA",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1302.html"
+  },
+  {
+    "artist": "モーニング娘。",
+    "title": "ザ☆ピ~ス!",
+    "lowLabel": "mid2A",
+    "highLabel": "hiC",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/282.html"
   }
 ]

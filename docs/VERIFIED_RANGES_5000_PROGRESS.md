@@ -44,3 +44,9 @@
 - 既存登録済みデータを保持。曲名・アーティストの完全一致、音階表記の順序、曲別参照URL、旧バッチとの重複を確認。候補のうち500曲を採用。
 - 参照元は音域データ! @ ウィキの各曲音域表。地声最高音と裏声最高音の高い方を使用。参考値であって独立した音源実測ではない。
 - アーティスト別: RADWIMPS 28曲、LiSA 2曲、KANA-BOON 18曲、DREAMS COME TRUE 30曲、My Hair is Bad 20曲、flumpool 6曲、GReeeeN 16曲、クリープハイプ 44曲、sumika 42曲、ずっと真夜中でいいのに。 34曲、10-FEET 9曲、DISH// 30曲、あいみょん 1曲、wacci 23曲、yama 3曲、B'z 4曲、ポルノグラフィティ 8曲、ゆず 1曲、BUMP OF CHICKEN 9曲、back number 1曲、Vaundy 2曲、SEKAI NO OWARI 25曲、Superfly 3曲、サカナクション 23曲、BLUE ENCOUNT 1曲、THE ORAL CIGARETTES 21曲、キタニタツヤ 23曲、モーニング娘。 2曲、Aimer 1曲、Eve 20曲、Uru 3曲、Novelbright 16曲、SPYAIR 4曲、MY FIRST STORY 1曲、ZARD 7曲、なとり 2曲、Tani Yuuki 13曲、Saucy Dog 2曲、アイナ・ジ・エンド 2曲。
+
+## 2026-12-09 追加音域の拡張
+
+- 4,000曲から133曲追加。累計4,133曲。4,500曲目標の残り367曲は未確認のため追加しない。
+- 公開曲別音域表から最低音と最高音を取得。地声・裏声の高い方（ボーカロイド曲は公開最高音）を使用。曲名とアーティスト名を照合、表記差はNFKC・空白・大小文字等のみ、複数一致は除外。既存音域は変更しない。独立した音源解析ではなく参考値。
+- アーティスト別: アイナ・ジ・エンド 1曲、imase 8曲、結束バンド 3曲、米津玄師 1曲、星野源 1曲、Creepy Nuts 1曲、嵐 3曲、福山雅治 1曲、桑田佳祐 1曲、Official髭男dism 1曲、Kis-My-Ft2 1曲、SMAP 2曲、倖田來未 1曲、TOMOO 4曲、宇多田ヒカル 2曲、あいみょん 1曲、Kiroro 1曲、乃木坂46 1曲、オフコース 1曲、JUDY AND MARY 1曲、ZARD 2曲、今井美樹 1曲、安室奈美恵 2曲、小泉今日子 1曲、Eve 1曲、CUTIE STREET 1曲、Kanaria 4曲、DECO*27 18曲、Ayase 3曲、ピノキオピー 1曲、supercell 1曲、tuki. 5曲、菅田将暉 2曲、aiko 1曲、DREAMS COME TRUE 3曲、ASIAN KUNG-FU GENERATION 3曲、スピッツ 3曲、サザンオールスターズ 22曲、スキマスイッチ 2曲、UNISON SQUARE GARDEN 5曲、RADWIMPS 4曲、GReeeeN 6曲、ずっと真夜中でいいのに。 1曲、サカナクション 1曲、THE ORAL CIGARETTES 2曲、キタニタツヤ 1曲、モーニング娘。 1曲。
