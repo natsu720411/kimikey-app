@@ -1,0 +1,13 @@
+[
+  {
+    "artist": "既存カタログのアーティスト名",
+    "title": "既存カタログの曲名",
+    "file": "licensed-vocal.wav",
+    "sourceId": "許諾音源の識別子・版名",
+    "rightsBasis": "利用許諾の根拠を記入",
+    "rightsConfirmed": false,
+    "isolatedVocal": false,
+    "originalKey": false,
+    "fullSong": false
+  }
+]
