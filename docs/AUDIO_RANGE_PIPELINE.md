@@ -1,6 +1,6 @@
 # 独自音域の作成・確認・登録
 管理者向けのローカル作業。音源・非公開許諾書類・作業マニフェストはGitHubに置かない。5,000曲までの不足曲を対象にする。
-1. npm run audio:priority -- C:/private/priority.json で未登録曲リストを出力。需要CSVが存在する場合は件数順、同数は歌手・曲名順。
+1. npm run audio:priority -- C:/private/priority.json で未登録曲リストを出力。需要CSVの件数順、同数なら保存済み公式チャート（新しい日付・上位順位を優先）、それもなければ歌手・曲名順。出力の priorityReason、chartDate、chartRank で根拠を区別する。チャートは過去の人気の参考で、検索需要や音域の証拠ではない。
 2. 権利者から全曲・原キーの音源と解析・商用サイトでの結果公開の許諾を得る。市販購入やストリーミング契約だけで許諾済みと判断しない。自作曲、権利者提供ステム、許諾明示音源が候補。MUSDB18は教育用途限定なので無許諾の商用登録には使わない (https://zenodo.org/records/1117372)。
 3. 単独ボーカルがない場合は、別途インストールしたDemucsとFFmpegを使用できる。DemucsコードはMITだがモデル重みの利用条件と音源の権利は別途確認。CPU実行可能だが時間・容量が必要。モデルを同梱せず、有料APIなし。
    - python scripts/separate-vocals.py C:/private/authorized.json C:/private/stems --model-rights-confirmed
