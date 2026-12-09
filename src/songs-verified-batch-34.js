@@ -13064,5 +13064,117 @@ export const VERIFIED_RANGE_BATCH_34 = [
     "highLabel": "hiC",
     "rangeVerified": true,
     "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/282.html"
+  },
+  {
+    "artist": "Mrs. GREEN APPLE",
+    "title": "流星",
+    "lowLabel": "mid1B",
+    "highLabel": "mid2F#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1041.html"
+  },
+  {
+    "artist": "Mrs. GREEN APPLE",
+    "title": "Log (feat. 坂口有望)",
+    "lowLabel": "mid1E",
+    "highLabel": "hiG",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1041.html"
+  },
+  {
+    "artist": "Every Little Thing",
+    "title": "きみの て",
+    "lowLabel": "mid1F",
+    "highLabel": "hiD",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/485.html"
+  },
+  {
+    "artist": "SMAP",
+    "title": "友だちへ ~Say What You Will~",
+    "lowLabel": "mid1F#",
+    "highLabel": "mid2E",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/397.html"
+  },
+  {
+    "artist": "UVERworld",
+    "title": "シャカビーチ ~Laka Laka La~",
+    "lowLabel": "mid1C",
+    "highLabel": "hiC#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/857.html"
+  },
+  {
+    "artist": "Mr.Children",
+    "title": "シーソーゲーム~勇敢な恋の歌~",
+    "lowLabel": "mid1B",
+    "highLabel": "hiB",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1085.html"
+  },
+  {
+    "artist": "GReeeeN",
+    "title": "PHANTOM ~約束~",
+    "lowLabel": "mid1C#",
+    "highLabel": "hiD#",
+    "rangeVerified": true,
+    "rangeSource": "https://voice-key.news/greeeen-key/"
+  },
+  {
+    "artist": "あいみょん",
+    "title": "貴方解剖純愛歌 ~死ね~",
+    "lowLabel": "mid1G",
+    "highLabel": "hiD",
+    "rangeVerified": true,
+    "rangeSource": "https://voice-key.news/aimyon-key/"
+  },
+  {
+    "artist": "サザンオールスターズ",
+    "title": "思い出のスター・ダスト",
+    "lowLabel": "mid1D",
+    "highLabel": "hiD",
+    "rangeVerified": true,
+    "rangeSource": "https://www.music-key.com/sas/"
+  },
+  {
+    "artist": "RADWIMPS",
+    "title": "指切りげんまん",
+    "lowLabel": "mid1G",
+    "highLabel": "hiA",
+    "rangeVerified": true,
+    "rangeSource": "https://www.music-key.com/radwimps/"
+  },
+  {
+    "artist": "スキマスイッチ",
+    "title": "飲みに来ないか",
+    "lowLabel": "mid1F",
+    "highLabel": "mid2G#",
+    "rangeVerified": true,
+    "rangeSource": "https://www.music-key.com/sukimaswitch/"
+  },
+  {
+    "artist": "Mr. Children",
+    "title": "祈り~涙の軌道",
+    "lowLabel": "mid1A",
+    "highLabel": "hiC",
+    "rangeVerified": true,
+    "rangeSource": "https://www.music-key.com/mrchildren/"
+  },
+  {
+    "artist": "Mr. Children",
+    "title": "優しい歌",
+    "lowLabel": "mid1A#",
+    "highLabel": "hiA#",
+    "rangeVerified": true,
+    "rangeSource": "https://www.music-key.com/mrchildren/"
+  },
+  {
+    "artist": "BUMP OF CHICKEN",
+    "title": "魔法の料理 ~君から君へ~",
+    "lowLabel": "mid1A#",
+    "highLabel": "mid2F#",
+    "rangeVerified": true,
+    "rangeSource": "https://www.music-key.com/bump/"
   }
 ]

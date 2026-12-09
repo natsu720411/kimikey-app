@@ -1,76 +1,48 @@
 {
   "baselineVerified": 2500,
   "targetVerified": 5000,
-  "added": 1633,
-  "projectedVerified": 4133,
-  "stillMissingForTarget": 867,
+  "added": 1647,
+  "projectedVerified": 4147,
+  "stillMissingForTarget": 853,
   "pagesFetched": {
     "kkti.app": 60
   },
   "metrics": {
     "kkti_added": 59,
-    "atwiki_manual_added": 1135
+    "atwiki_manual_added": 1141,
+    "music_key_manual_added": 6,
+    "voice_key_additional": 2
   },
   "sourceDomains": [
     "kkti.app",
     "voice-key.news",
-    "w.atwiki.jp"
+    "w.atwiki.jp",
+    "www.music-key.com"
   ],
   "sourceCitationRequired": true,
   "notes": "Voice-key high combines chest and falsetto; KKTI uses published lead-range highest. Unverified songs retain no made-up notes. Manual atwiki references: highest of chest and falsetto excluding separate ad-lib/fake; community-reported reference, not independently measured.",
   "lastBatch": {
-    "added": 133,
-    "eligible": 133,
+    "added": 14,
     "byArtist": {
-      "アイナ・ジ・エンド": 1,
-      "imase": 8,
-      "結束バンド": 3,
-      "米津玄師": 1,
-      "星野源": 1,
-      "Creepy Nuts": 1,
-      "嵐": 3,
-      "福山雅治": 1,
-      "桑田佳祐": 1,
-      "Official髭男dism": 1,
-      "Kis-My-Ft2": 1,
-      "SMAP": 2,
-      "倖田來未": 1,
-      "TOMOO": 4,
-      "宇多田ヒカル": 2,
+      "Mrs. GREEN APPLE": 2,
+      "Every Little Thing": 1,
+      "SMAP": 1,
+      "UVERworld": 1,
+      "Mr.Children": 1,
+      "GReeeeN": 1,
       "あいみょん": 1,
-      "Kiroro": 1,
-      "乃木坂46": 1,
-      "オフコース": 1,
-      "JUDY AND MARY": 1,
-      "ZARD": 2,
-      "今井美樹": 1,
-      "安室奈美恵": 2,
-      "小泉今日子": 1,
-      "Eve": 1,
-      "CUTIE STREET": 1,
-      "Kanaria": 4,
-      "DECO*27": 18,
-      "Ayase": 3,
-      "ピノキオピー": 1,
-      "supercell": 1,
-      "tuki.": 5,
-      "菅田将暉": 2,
-      "aiko": 1,
-      "DREAMS COME TRUE": 3,
-      "ASIAN KUNG-FU GENERATION": 3,
-      "スピッツ": 3,
-      "サザンオールスターズ": 22,
-      "スキマスイッチ": 2,
-      "UNISON SQUARE GARDEN": 5,
-      "RADWIMPS": 4,
-      "GReeeeN": 6,
-      "ずっと真夜中でいいのに。": 1,
-      "サカナクション": 1,
-      "THE ORAL CIGARETTES": 2,
-      "キタニタツヤ": 1,
-      "モーニング娘。": 1
+      "サザンオールスターズ": 1,
+      "RADWIMPS": 1,
+      "スキマスイッチ": 1,
+      "Mr. Children": 2,
+      "BUMP OF CHICKEN": 1
     },
-    "goal": 4500,
-    "goalRemaining": 367
+    "bySource": {
+      "w.atwiki.jp": 6,
+      "voice-key.news": 2,
+      "www.music-key.com": 6
+    },
+    "goal": 5000,
+    "goalRemaining": 853
   }
 }
