@@ -10,3 +10,12 @@
 6. npm run register:audio -- C:/private/reviewed.json C:/private/review-report.json で乾式確認。全件OKの場合のみ、別名のレポートを指定して末尾に --apply を付ける。音源を再解析してハッシュ・音域・既存データの重複を確認し、登録ファイルをローカル更新する。音声や非公開の許諾情報は登録ファイルに含めない。公開出典の記述に個人情報を含めないこと。
 7. npm run build で検証。差分レビューしてからGitHubコミット。独自解析の曲ページには独自解析と明記し、確認記録のURLを掲載する。
 現時点では合成音とレビューゲートのテストのみ。対象楽曲の許諾済み音源は未提供で、4,147曲の既存データは変更しない。
+
+## YouTube候補検索と2方式照合
+- npm run audio:priority -- C:/private/priority.json
+- npm run audio:youtube -- C:/private/priority.json C:/private/youtube-lookup.json
+  未確認曲の検索リンクのみ生成。APIキー不要。動画候補の公式・原曲性・権利は未確認。
+- YouTube Data API v3を有効にし、ローカル環境変数 YOUTUBE_API_KEY にキーを設定した場合のみ、別名出力を指定して末尾に --api を付ける。YOUTUBE_SEARCH_LIMIT の既定50、最大100回/実行。日次割当を確認し、再実行の回数に注意する。429/403で停止。APIデータはローカル管理し30日以内に更新または削除する。キーを公開・コミットしない。任意のチャンネル許可リストはアーティスト名→人が確認したチャンネルID配列のJSON。候補はカバー・ライブ・短縮版などを警告するが、自動確定しない。
+- https://developers.google.com/youtube/data/reference/rest/v3/search/list と https://developers.google.com/youtube/terms/developer-policies に従う。音声取得・分離のためにYouTube APIを使用しない。適切に別途入手した音源のみローカル処理する。
+- YIN法と正規化自己相関法を全曲で比較し、最低音/最高音の一致・不一致と第2方式の候補時刻を保存。不一致は警告。どちらも周期性を利用するため誤検出の相関はあり得る。確認登録では reviewedMethodAgreement を明示する。候補を機械的に確定しない。
+- API未設定のため実検索APIの通信検証は未実施。既存の音域数は変更しない。

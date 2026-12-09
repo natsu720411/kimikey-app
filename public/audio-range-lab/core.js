@@ -23,7 +23,7 @@ function estimateFrame(x,start,rate,gate) {
   return {midi,confidence:1-cm[lag],hz};
 }
 
-function analyzeRawVocal(samples,sampleRate,onProgress=()=>{}) {
+function analyzeRawVocal(samples,sampleRate,onProgress=()=>{},detector=estimateFrame) {
   if(!(samples instanceof Float32Array)||!Number.isFinite(sampleRate)||sampleRate<8000||sampleRate>192000)throw Error('対応外の音声形式です');
   const duration=samples.length/sampleRate;
   if(duration<.5||duration>600)throw Error('音源の長さは0.5秒〜10分にしてください');
@@ -35,7 +35,7 @@ function analyzeRawVocal(samples,sampleRate,onProgress=()=>{}) {
   levels.sort((a,b)=>a-b);const gate=Math.max(.003,(levels[Math.floor(levels.length*.90)]||0)*.05);
   let frames=0,voiced=0,stable=0,run=null;const segments=[];
   const flush=()=>{if(run&&run.count>=5){const seconds=run.count*hop/rate;segments.push({midi:run.midi,label:midiLabel(run.midi),startSeconds:+(run.start/rate).toFixed(3),endSeconds:+((run.start+run.count*hop+frame-hop)/rate).toFixed(3),stableSeconds:+seconds.toFixed(3),confidence:+(run.conf/run.count).toFixed(3)});stable+=run.count;}run=null;};
-  for(let p=0;p+frame<=x.length;p+=hop){const f=estimateFrame(x,p,rate,gate);frames++;if(f){voiced++;if(run&&run.midi===f.midi){run.count++;run.conf+=f.confidence}else{flush();run={midi:f.midi,start:p,count:1,conf:f.confidence}}}else flush();if(frames%100===0)onProgress(Math.min(99,Math.round(p/x.length*100)));}
+  for(let p=0;p+frame<=x.length;p+=hop){const f=detector(x,p,rate,gate);frames++;if(f){voiced++;if(run&&run.midi===f.midi){run.count++;run.conf+=f.confidence}else{flush();run={midi:f.midi,start:p,count:1,conf:f.confidence}}}else flush();if(frames%100===0)onProgress(Math.min(99,Math.round(p/x.length*100)));}
   flush();onProgress(100);
   const sorted=[...segments].sort((a,b)=>a.midi-b.midi||b.stableSeconds-a.stableSeconds);
   const low=sorted[0]||null, high=sorted.length?segments.filter(s=>s.midi===sorted[sorted.length-1].midi).sort((a,b)=>b.stableSeconds-a.stableSeconds)[0]:null;
@@ -76,4 +76,32 @@ export function assess(result){
  return {...result,qualityFlags:issues,reviewPriority:issues.length?'high':'normal',warnings,rangeVerified:false};
 }
 
-export function analyzeVocal(samples,sampleRate,onProgress=()=>{}) { return assess(analyzeRawVocal(samples,sampleRate,onProgress)); }
+function estimateCorrelationFrame(x,start,rate,gate) {
+ const maxLag=Math.floor(rate/55),minLag=Math.max(2,Math.floor(rate/1600)),span=Math.round(rate*.032);
+ let sum=0,power=0,clips=0;
+ for(let i=0;i<span+maxLag;i++){let v=x[start+i];sum+=v;power+=v*v;if(Math.abs(v)>=.995)clips++;}
+ const n=span+maxLag,rms=Math.sqrt(Math.max(0,power/n-(sum/n)**2));if(rms<gate||clips/n>.02)return null;
+ let a=0,aa=0;for(let j=0;j<span;j++){const v=x[start+j];a+=v;aa+=v*v;}
+ const corr=new Float64Array(maxLag+1);
+ for(let lag=minLag-1;lag<=maxLag;lag++){let b=0,bb=0,ab=0;for(let j=0;j<span;j++){let u=x[start+j],v=x[start+j+lag];b+=v;bb+=v*v;ab+=u*v;}const den=Math.sqrt(Math.max(0,(aa-a*a/span)*(bb-b*b/span)));corr[lag]=den>1e-10?(ab-a*b/span)/den:0;}
+ let lag=-1;
+ for(let i=minLag;i<maxLag;i++)if(corr[i]>=.85&&corr[i]>=corr[i-1]&&corr[i]>=corr[i+1]){lag=i;break;}
+ if(lag<0)return null;
+ const d=2*(2*corr[lag]-corr[lag-1]-corr[lag+1]),shift=d?Math.max(-.5,Math.min(.5,(corr[lag+1]-corr[lag-1])/d)):0;
+ const hz=rate/(lag+shift),exact=69+12*Math.log2(hz/440),midi=Math.round(exact);
+ if(hz<55||hz>1600||!midiLabel(midi)||Math.abs(exact-midi)>.4)return null;
+ return {midi,hz,confidence:Math.max(0,Math.min(1,corr[lag]))};
+}
+
+export function compareRanges(primary,secondary){
+ const good=primary.status==='needs-review'&&secondary.status==='needs-review';
+ const same=good&&primary.minMidi===secondary.minMidi&&primary.maxMidi===secondary.maxMidi;
+ const flags=[...(primary.qualityFlags||[])];
+ if(!good)flags.push('second-method-insufficient');
+ else if(!same)flags.push('second-method-range-disagreement');
+ const warnings=[...(primary.warnings||[])];if(!same)warnings.push('2方式の一致を確認できません。元音源と候補時刻を再確認してください。');
+ return {...primary,algorithm:'kimikey-yin-nccf-v2',secondary:{algorithm:'normalized-autocorrelation-v1',status:secondary.status,lowLabel:secondary.lowLabel,highLabel:secondary.highLabel,minMidi:secondary.minMidi,maxMidi:secondary.maxMidi,stableFraction:secondary.stableFraction,lowEvidence:secondary.lowEvidence,highEvidence:secondary.highEvidence},methodAgreement:same?'same-endpoints':good?'different-endpoints':'insufficient',qualityFlags:[...new Set(flags)],reviewPriority:flags.length?'high':'normal',warnings,rangeVerified:false};
+}
+
+export function analyzeVocal(samples,sampleRate,onProgress=()=>{}) { const primary=assess(analyzeRawVocal(samples,sampleRate,p=>onProgress(Math.floor(p/2)))); const secondary=analyzeRawVocal(samples,sampleRate,p=>onProgress(50+Math.floor(p/2)),estimateCorrelationFrame); return compareRanges(primary,secondary); }
+

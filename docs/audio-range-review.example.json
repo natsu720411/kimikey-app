@@ -19,6 +19,7 @@
     "reviewedEndpoints": false,
     "reviewedArtifacts": false,
     "reviewedQualityFlags": false,
-    "approved": false
+    "approved": false,
+    "reviewedMethodAgreement": false
   }
 ]
