@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import * as cheerio from 'cheerio'
-import { SONGS } from '../src/songs.js'
+import { SONGS } from '../src/songs-ui.js'
 import { matchChartEntry, findExactSong } from './ranking-matcher.mjs'
 
 

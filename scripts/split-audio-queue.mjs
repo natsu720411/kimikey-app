@@ -1,0 +1,10 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {splitQueue} from './audio-workflow-core.mjs';
+const [input,output,size='25']=process.argv.slice(2);
+if(!input||!output)throw Error('Usage: node scripts/split-audio-queue.mjs priority.json NEW-directory [25]');
+const rows=JSON.parse(await fs.readFile(input,'utf8')), batches=splitQueue(rows,Number(size));
+const converted=batches.map(batch=>batch.map(r=>({...r,file:typeof r.file==='string'&&r.file?path.resolve(path.dirname(input),r.file):r.file})));
+await fs.mkdir(output,{mode:0o700});
+for(let i=0;i<converted.length;i++)await fs.writeFile(path.join(output,'batch-'+String(i+1).padStart(3,'0')+'.json'),JSON.stringify(converted[i],null,2)+'\n',{flag:'wx',mode:0o600});
+console.log(JSON.stringify({songs:rows.length,batches:batches.length}));

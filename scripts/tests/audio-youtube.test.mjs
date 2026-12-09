@@ -13,3 +13,17 @@ test('priority queue excludes verified songs, deduplicates, and uses historical 
  assert.equal(buildPriority([a,b],[a],new Map(),[],1).rows.length,0);
  assert.equal(buildPriority([b],[],new Map(),[chart(b,101,'2026-12-02')],1).rows[0].priorityReason,'no-demand-data');
 });
+
+import {pageSignals,splitQueue} from '../audio-workflow-core.mjs';
+import {reviewAgreementFlags} from '../../public/audio-range-lab/core.js';
+test('aggregate Google signals match exact song pages and never mix query counts',()=>{
+ const a={artist:'A',title:'曲',id:1},b={artist:'B',title:'曲',id:2};
+ const signals=pageSignals([a,b],{dataSource:'Google Search Console official API; NOT manually estimated',opportunities:[{kind:'page',keys:['https://kimikey-app.vercel.app/songs/song-1/'],impressions:22},{kind:'query_page',keys:['q','/songs/song-1/'],impressions:99},{kind:'page',keys:['https://other.example/songs/song-2/'],impressions:100}]},{dataSource:'Google Analytics Data API',rows:[{pagePath:'/songs/song-1/',eventCount:3}]});
+ assert.deepEqual(signals.get('A\0曲'),{gscImpressions:22,ga4Requests:3});assert.equal(signals.has('B\0曲'),false);
+ assert.equal(buildPriority([b,a],[],new Map(),[],2,signals).rows[0].artist,'A');
+ assert.deepEqual(splitQueue([a,b],1),[[a],[b]]);assert.throws(()=>splitQueue([a,a],1));assert.throws(()=>splitQueue([a],0));
+});
+test('agreement warns about different endpoint locations and coverage',()=>{
+ const e={midi:60,startSeconds:1,endSeconds:1.4},f={midi:60,startSeconds:4,endSeconds:4.5};
+ assert.deepEqual(reviewAgreementFlags({lowEvidence:e,stableFraction:.9},{lowEvidence:f,stableFraction:.4}),['low-different-evidence-location','method-coverage-disagreement']);
+});

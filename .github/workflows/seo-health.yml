@@ -70,6 +70,9 @@ jobs:
           GSC_SITE_URL: https://kimikey-app.vercel.app/
           REPORT_PATH: reports/google-seo-weekly.md
         run: python scripts/google_free_seo_audit.py
+      - name: Build prioritized audio review queue
+        if: always()
+        run: npm run audio:priority -- reports/audio-priority-queue.json
       - name: Save SEO reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -86,5 +89,7 @@ jobs:
             reports/range-backlog.md
             reports/range-backlog.csv
             reports/song-requests.md
+            reports/audio-priority-queue.json
+            reports/ga4-range-page-demand.json
           retention-days: 14
           if-no-files-found: warn

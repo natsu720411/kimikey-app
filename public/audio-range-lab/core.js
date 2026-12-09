@@ -93,10 +93,15 @@ function estimateCorrelationFrame(x,start,rate,gate) {
  return {midi,hz,confidence:Math.max(0,Math.min(1,corr[lag]))};
 }
 
+export function reviewAgreementFlags(primary,secondary){
+ const flags=[];for(const name of ['low','high']){const a=primary[name+'Evidence'],b=secondary[name+'Evidence'];if(a&&b&&a.midi===b.midi&&[a.startSeconds,b.startSeconds,a.endSeconds,b.endSeconds].every(Number.isFinite)&&Math.max(a.startSeconds,b.startSeconds)>Math.min(a.endSeconds,b.endSeconds)+.15)flags.push(name+'-different-evidence-location');}
+ if(Number.isFinite(primary.stableFraction)&&Number.isFinite(secondary.stableFraction)&&Math.abs(primary.stableFraction-secondary.stableFraction)>.2)flags.push('method-coverage-disagreement');return flags;
+}
+
 export function compareRanges(primary,secondary){
  const good=primary.status==='needs-review'&&secondary.status==='needs-review';
  const same=good&&primary.minMidi===secondary.minMidi&&primary.maxMidi===secondary.maxMidi;
- const flags=[...(primary.qualityFlags||[])];
+ const flags=[...(primary.qualityFlags||[]),...reviewAgreementFlags(primary,secondary)];
  if(!good)flags.push('second-method-insufficient');
  else if(!same)flags.push('second-method-range-disagreement');
  const warnings=[...(primary.warnings||[])];if(!same)warnings.push('2方式の一致を確認できません。元音源と候補時刻を再確認してください。');

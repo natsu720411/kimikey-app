@@ -265,6 +265,10 @@ def main():
                     analytics_error=str(e)
                     print("Search Consoleの取得は成功。GA4は未取得: "+analytics_error,file=sys.stderr)
         save_opportunity_feed(cur,prev,whole,data)
+        if analytics is not None:
+            folder=Path(os.environ.get("REPORT_PATH","seo-report.md")).parent
+            rows=[{"pagePath":r["pagePath"],"eventCount":r["eventCount"]} for r in ga_rows(analytics["page"]) if r.get("eventName")=="song_range_requested" and re.fullmatch(r"/songs/[a-z0-9-]+/",r.get("pagePath",""))]
+            (folder/"ga4-range-page-demand.json").write_text(json.dumps({"dataSource":"Google Analytics Data API","currentWindow":{"start":str(cur[0]),"end":str(cur[1])},"rows":rows},ensure_ascii=False)+"\n",encoding="utf-8")
         report=render(cur,prev,whole,data,analytics,analytics_error)
         filename=Path(os.environ.get("REPORT_PATH","seo-report.md"))
         filename.write_text(report,encoding="utf-8")
