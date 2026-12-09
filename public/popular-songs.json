@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T14:44:38.694Z",
+  "updatedAt": "2026-12-09T17:08:37.016Z",
   "sources": [
     "DAM",
     "JOYSOUND"
@@ -13,20 +13,28 @@
   "matchedRankingCount": 10,
   "songs": [
     {
-      "title": "好きすぎて滅!",
-      "artist": "M!LK",
-      "damRank": 2,
-      "joysoundRank": 3,
-      "score": 197,
-      "songUrl": "/songs/song-33/"
-    },
-    {
       "title": "クリスマスソング",
       "artist": "back number",
       "damRank": 4,
       "joysoundRank": 2,
       "score": 196,
       "songUrl": "/songs/song-536/"
+    },
+    {
+      "title": "好きすぎて滅!",
+      "artist": "M!LK",
+      "damRank": 2,
+      "joysoundRank": 4,
+      "score": 196,
+      "songUrl": "/songs/song-33/"
+    },
+    {
+      "title": "残酷な天使のテーゼ",
+      "artist": "高橋洋子",
+      "damRank": 3,
+      "joysoundRank": 3,
+      "score": 196,
+      "songUrl": "/songs/song-131/"
     },
     {
       "title": "怪獣の花唄",
@@ -37,14 +45,6 @@
       "songUrl": "/songs/song-128/"
     },
     {
-      "title": "残酷な天使のテーゼ",
-      "artist": "高橋洋子",
-      "damRank": 3,
-      "joysoundRank": 4,
-      "score": 195,
-      "songUrl": "/songs/song-131/"
-    },
-    {
       "title": "マリーゴールド",
       "artist": "あいみょん",
       "damRank": 6,
@@ -53,20 +53,20 @@
       "songUrl": "/songs/song-130/"
     },
     {
-      "title": "水平線",
-      "artist": "back number",
-      "damRank": 7,
-      "joysoundRank": 9,
-      "score": 186,
-      "songUrl": "/songs/song-49/"
-    },
-    {
       "title": "さよならエレジー",
       "artist": "菅田将暉",
       "damRank": 8,
-      "joysoundRank": 10,
-      "score": 184,
+      "joysoundRank": 9,
+      "score": 185,
       "songUrl": "/songs/song-134/"
+    },
+    {
+      "title": "水平線",
+      "artist": "back number",
+      "damRank": 7,
+      "joysoundRank": 10,
+      "score": 185,
+      "songUrl": "/songs/song-49/"
     },
     {
       "title": "サウダージ",
