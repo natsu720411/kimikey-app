@@ -23,7 +23,7 @@ function estimateFrame(x,start,rate,gate) {
   return {midi,confidence:1-cm[lag],hz};
 }
 
-export function analyzeVocal(samples,sampleRate,onProgress=()=>{}) {
+function analyzeRawVocal(samples,sampleRate,onProgress=()=>{}) {
   if(!(samples instanceof Float32Array)||!Number.isFinite(sampleRate)||sampleRate<8000||sampleRate>192000)throw Error('対応外の音声形式です');
   const duration=samples.length/sampleRate;
   if(duration<.5||duration>600)throw Error('音源の長さは0.5秒〜10分にしてください');
@@ -58,3 +58,22 @@ export function parseWav(bytes) {
   const samples=new Float32Array(data.size/stride);for(let i=0;i<samples.length;i++)samples[i]=fmt.format===1?v.getInt16(data.q+i*stride,true)/32768:v.getFloat32(data.q+i*stride,true);
   return {samples,sampleRate:fmt.rate};
 }
+
+export function assess(result){
+ const warnings=[...(result.warnings||[])],segments=result.segments||[];
+ const byMidi=new Map();
+ for(const s of segments){const x=byMidi.get(s.midi)||{count:0,seconds:0};x.count++;x.seconds+=s.stableSeconds;byMidi.set(s.midi,x);}
+ const issues=[];
+ for(const [name,e] of [['low',result.lowEvidence],['high',result.highEvidence]]){
+  if(!e)continue;const support=byMidi.get(e.midi),octave=byMidi.get(e.midi+(name==='low'?12:-12));
+  if(support.seconds<.24)issues.push(name+'-short-support');
+  if(e.confidence<.92)issues.push(name+'-weak-periodicity');
+  if(octave&&octave.seconds>support.seconds*4&&support.count===1&&support.seconds<.35)issues.push(name+'-possible-octave-error');
+ }
+ if(result.stableFraction<.20)issues.push('low-stable-coverage');
+ if(result.status!=='needs-review')issues.push('insufficient-pitch');
+ if(issues.length)warnings.push('要注意: '+issues.join(', ')+'。候補音と周辺音を聴いて確認してください。');
+ return {...result,qualityFlags:issues,reviewPriority:issues.length?'high':'normal',warnings,rangeVerified:false};
+}
+
+export function analyzeVocal(samples,sampleRate,onProgress=()=>{}) { return assess(analyzeRawVocal(samples,sampleRate,onProgress)); }

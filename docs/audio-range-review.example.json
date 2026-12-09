@@ -1,0 +1,24 @@
+[
+  {
+    "artist": "既存カタログの歌手名",
+    "title": "既存カタログの曲名",
+    "file": "reviewed-vocal.wav",
+    "sourceId": "非公開管理用の音源ID",
+    "rightsBasis": "非公開管理用の許諾根拠",
+    "publicSource": "公開してよい音源の版名",
+    "publicRights": "公開してよい利用許諾の説明",
+    "audioSha256": "",
+    "expectedLow": "",
+    "expectedHigh": "",
+    "rightsConfirmed": false,
+    "publicEvidenceApproved": false,
+    "originalKey": false,
+    "fullSong": false,
+    "isolatedVocal": false,
+    "reviewedOriginal": false,
+    "reviewedEndpoints": false,
+    "reviewedArtifacts": false,
+    "reviewedQualityFlags": false,
+    "approved": false
+  }
+]

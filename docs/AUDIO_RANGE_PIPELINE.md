@@ -1,0 +1,12 @@
+# 独自音域の作成・確認・登録
+管理者向けのローカル作業。音源・非公開許諾書類・作業マニフェストはGitHubに置かない。5,000曲までの不足曲を対象にする。
+1. npm run audio:priority -- C:/private/priority.json で未登録曲リストを出力。需要CSVが存在する場合は件数順、同数は歌手・曲名順。
+2. 権利者から全曲・原キーの音源と解析・商用サイトでの結果公開の許諾を得る。市販購入やストリーミング契約だけで許諾済みと判断しない。自作曲、権利者提供ステム、許諾明示音源が候補。MUSDB18は教育用途限定なので無許諾の商用登録には使わない (https://zenodo.org/records/1117372)。
+3. 単独ボーカルがない場合は、別途インストールしたDemucsとFFmpegを使用できる。DemucsコードはMITだがモデル重みの利用条件と音源の権利は別途確認。CPU実行可能だが時間・容量が必要。モデルを同梱せず、有料APIなし。
+   - python scripts/separate-vocals.py C:/private/authorized.json C:/private/stems --model-rights-confirmed
+   - 出力は分離候補。伴奏漏れ・複数声・原音とのタイミングを確認後、isolatedVocalをtrueにする。分離機能そのものはローカル環境での実機テスト未実施。
+4. npm run analyze:audio -- C:/private/stems/separated-review-manifest.json C:/private/drafts.json で候補を生成。単独ボーカルWAVの既存マニフェストにも対応。
+5. draftsの最低音・最高音時刻、短い音・周期性・オクターブ候補・分離残差を元音源と照合。qualityFlagsは誤りの警告であり、完全なオクターブ判定ではない。docs/audio-range-review.example.jsonをコピーし、確認済み音域と音源SHA256、公開可能な出典・権利情報、レビュー項目を記入する。
+6. npm run register:audio -- C:/private/reviewed.json C:/private/review-report.json で乾式確認。全件OKの場合のみ、別名のレポートを指定して末尾に --apply を付ける。音源を再解析してハッシュ・音域・既存データの重複を確認し、登録ファイルをローカル更新する。音声や非公開の許諾情報は登録ファイルに含めない。公開出典の記述に個人情報を含めないこと。
+7. npm run build で検証。差分レビューしてからGitHubコミット。独自解析の曲ページには独自解析と明記し、確認記録のURLを掲載する。
+現時点では合成音とレビューゲートのテストのみ。対象楽曲の許諾済み音源は未提供で、4,147曲の既存データは変更しない。
