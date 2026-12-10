@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T17:08:37.016Z",
+  "updatedAt": "2026-12-10T18:41:46.130Z",
   "sources": [
     "DAM",
     "JOYSOUND"
@@ -13,28 +13,20 @@
   "matchedRankingCount": 10,
   "songs": [
     {
+      "title": "好きすぎて滅!",
+      "artist": "M!LK",
+      "damRank": 2,
+      "joysoundRank": 3,
+      "score": 197,
+      "songUrl": "/songs/song-33/"
+    },
+    {
       "title": "クリスマスソング",
       "artist": "back number",
       "damRank": 4,
       "joysoundRank": 2,
       "score": 196,
       "songUrl": "/songs/song-536/"
-    },
-    {
-      "title": "好きすぎて滅!",
-      "artist": "M!LK",
-      "damRank": 2,
-      "joysoundRank": 4,
-      "score": 196,
-      "songUrl": "/songs/song-33/"
-    },
-    {
-      "title": "残酷な天使のテーゼ",
-      "artist": "高橋洋子",
-      "damRank": 3,
-      "joysoundRank": 3,
-      "score": 196,
-      "songUrl": "/songs/song-131/"
     },
     {
       "title": "怪獣の花唄",
@@ -45,28 +37,36 @@
       "songUrl": "/songs/song-128/"
     },
     {
+      "title": "残酷な天使のテーゼ",
+      "artist": "高橋洋子",
+      "damRank": 3,
+      "joysoundRank": 4,
+      "score": 195,
+      "songUrl": "/songs/song-131/"
+    },
+    {
       "title": "マリーゴールド",
       "artist": "あいみょん",
       "damRank": 6,
-      "joysoundRank": 7,
-      "score": 189,
+      "joysoundRank": 6,
+      "score": 190,
       "songUrl": "/songs/song-130/"
-    },
-    {
-      "title": "さよならエレジー",
-      "artist": "菅田将暉",
-      "damRank": 8,
-      "joysoundRank": 9,
-      "score": 185,
-      "songUrl": "/songs/song-134/"
     },
     {
       "title": "水平線",
       "artist": "back number",
       "damRank": 7,
-      "joysoundRank": 10,
-      "score": 185,
+      "joysoundRank": 9,
+      "score": 186,
       "songUrl": "/songs/song-49/"
+    },
+    {
+      "title": "さよならエレジー",
+      "artist": "菅田将暉",
+      "damRank": 8,
+      "joysoundRank": 10,
+      "score": 184,
+      "songUrl": "/songs/song-134/"
     },
     {
       "title": "サウダージ",
@@ -80,8 +80,8 @@
       "title": "Yes! 東京",
       "artist": "EBiDAN (恵比寿学園男子部)",
       "damRank": 16,
-      "joysoundRank": 6,
-      "score": 180,
+      "joysoundRank": 7,
+      "score": 179,
       "songUrl": "/songs/yes-920/"
     },
     {
