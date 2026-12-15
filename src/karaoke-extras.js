@@ -19,6 +19,7 @@ export function initKaraokeExtras({getSongs,getFavorites,openSong,trackEvent}){
   const picker=document.querySelector('#setlistSongPicker')
   const feedback=document.querySelector('#setlistFeedback')
   const requestBtn=document.querySelector('#requestSongRange')
+  const evidenceBtn=document.querySelector('#submitSongEvidence')
   const manualTitle=document.querySelector('#requestSongTitle')
   const manualArtist=document.querySelector('#requestSongArtist')
   const manualBtn=document.querySelector('#sendSongRequest')
@@ -115,11 +116,16 @@ export function initKaraokeExtras({getSongs,getFavorites,openSong,trackEvent}){
   })
   function updateSelected(song){
     selected=song
+    if(evidenceBtn)evidenceBtn.hidden=!song
     if(!requestBtn)return
     const hasVerifiedRange=Boolean(song?.rangeVerified===true && /^https:\/\//.test(song?.rangeSource||''))
     requestBtn.hidden=!song||hasVerifiedRange
     if(!hasVerifiedRange&&song)requestBtn.textContent='この曲の音域登録をリクエスト'
   }
+  evidenceBtn?.addEventListener('click',()=>{
+    if(!selected)return
+    window.open(githubRequestUrl(selected),'_blank','noopener,noreferrer')
+  })
   requestBtn?.addEventListener('click',()=>{
     if(!selected)return
     trackEvent('song_range_requested',{request_source:'song_analysis'})

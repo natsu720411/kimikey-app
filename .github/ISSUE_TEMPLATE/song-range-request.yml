@@ -1,5 +1,5 @@
 name: 楽曲の音域リクエスト
-description: まだ音域が確認できていない曲の登録をリクエスト
+description: 音域未確認曲の登録リクエスト・既存曲の訂正情報の提供
 title: "[音域リクエスト] "
 body:
   - type: markdown
@@ -22,11 +22,36 @@ body:
       placeholder: 例：○○
     validations:
       required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 提供の種類
+      options:
+        - 音域未確認曲の登録希望
+        - 既存曲の音域の訂正・補足
+        - 自分で確認した音域の提供
+    validations:
+      required: true
+  - type: input
+    id: low
+    attributes:
+      label: 最低音（確認できた場合のみ）
+      placeholder: 例 mid1C
+  - type: input
+    id: chest
+    attributes:
+      label: 地声最高音（確認できた場合のみ）
+      placeholder: 例 hiA
+  - type: input
+    id: falsetto
+    attributes:
+      label: 裏声最高音（確認できた場合のみ）
+      placeholder: 例 hiC
   - type: textarea
     id: source
     attributes:
       label: 音域の参考資料（任意）
-      description: 公開されている曲単位の出典URLがあれば貼ってください。推測値は登録しません。
+      description: 公開出典URL・確認方法・再利用条件を記入してください。歌詞・音源・録音・私的なメール等は掲載しないでください。自動登録は行わず、許諾と正確性を確認します。
   - type: checkboxes
     id: privacy
     attributes:

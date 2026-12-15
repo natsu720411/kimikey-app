@@ -1,3 +1,4 @@
+import {updatePracticePicks} from './practice-picks-panel.js'
 import {renderOriginalKeyPanel} from './original-key-panel.js'
 import {registerDetails} from './range-registers.js'
 import './style.css'
@@ -812,7 +813,8 @@ app.innerHTML = `
     <div id="originalKeyResults" class="fit-song-list"></div>
     <details class="artist-fit-section"><summary>音域が合うアーティストを調べる</summary><p id="artistFitSummary" aria-live="polite"></p><div id="artistFitResults" class="fit-song-list"></div><small>曲の音域の比較であり、歌手本人の声域や歌唱力を推定するものではありません。</small></details>
     <details class="artist-fit-section"><summary>友達との音域比較（端末内のみ）</summary><p>相手の音域を入力すると、共通する音域を確認できます。情報は送信・保存しません。</p><div class="friend-range-fields"><label>最低音<input id="friendLow" placeholder="例：mid1C" maxlength="12"></label><label>最高音<input id="friendHigh" placeholder="例：hiA" maxlength="12"></label></div><button type="button" id="compareFriendRange" class="more-recommendations-button">比較する</button><p id="friendRangeResult" role="status"></p></details>
-    <p><a href="/original-key-fit/">原キーで歌える曲の探し方・判定基準</a></p>
+    <details id="practicePickPanel" class="artist-fit-section"><summary>苦手な音に合わせた練習課題曲（3曲）</summary><p>高音や低音に余裕を作る練習曲を、測定音域と保存した歌唱記録から選びます。歌唱難易度や高音の出現回数は推定しません。</p><label class="practice-pick-label">練習の目的<select id="practicePickGoal"><option value="balanced">上下のバランス</option><option value="high">高音に余裕を持つ</option><option value="low">低音に余裕を持つ</option></select></label><p id="practicePickStatus" aria-live="polite"></p><div id="practicePickResults" class="fit-song-list"></div></details>
+    <p><a href="/original-key-fit/">原キーで歌える曲の探し方・判定基準</a> ・ <a href="/karaoke-key-cross-voice/">男女曲・異なる声域のキー調整</a> ・ <a href="/seasonal-karaoke/">季節・場面別のカラオケ選曲</a> ・ <a href="/tiktok-music-2026/">TikTok年間人気曲2026</a></p>
   </section>
   <section class="song-section personal-song-section" aria-labelledby="personalSongsTitle">
     <div class="section-heading">
@@ -1257,6 +1259,7 @@ app.innerHTML = `
     <div class="analysis-actions">
       <button type="button" id="addSelectedToSetlist" class="favorite-song-button">🎙️ セットリストに追加</button>
       <button type="button" id="requestSongRange" class="song-request-button" hidden>この曲の音域登録をリクエスト</button>
+      <button type="button" id="submitSongEvidence" class="song-request-button" hidden>この曲の音域情報・訂正を提供する</button>
       <button id="favoriteSelectedSong" class="favorite-song-button" type="button">
         ☆ お気に入りに追加
       </button>
@@ -1967,6 +1970,7 @@ function starText(number) {
 
 function renderRecommendations() {
   renderOriginalKeyPanel({songs:SONGS,range:getRangeForSummary(),openSong:showSongAnalysis,preview:Boolean(activeRangePreset),trackEvent:trackUsageEvent})
+  updatePracticePicks({songs:SONGS,range:getRangeForSummary(),openSong:showSongAnalysis,preview:Boolean(activeRangePreset)})
 
   const container =
     document.querySelector(
