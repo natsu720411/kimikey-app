@@ -20,7 +20,7 @@ test('new sourced ranges are exact song matches, without duplicate or invented p
   const id=key(row)
   assert.ok(!baseline.has(id),'preexisting verified range: '+id)
   assert.equal(row.rangeVerified,true)
-  if(row.rangeMethod==='licensed-provider-csv')assert.ok(allowedProvider(row));else if(row.rangeMethod==='individual-public-fact-reviewed'&&row.rangeSource==='https://vocal-range.com/archives/post-11939.html'){assert.equal(row.artist,'[Alexandros]');assert.equal(row.title,'12/26以降の年末ソング')}else assert.match(row.rangeSource,/^https:\/\/(?:voice-key\.news|kkti\.app|w\.atwiki\.jp|www\.music-key\.com|kimikey-app\.vercel\.app)\//)
+  if(row.rangeMethod==='licensed-provider-csv')assert.ok(allowedProvider(row));else if(row.rangeMethod==='individual-public-fact-reviewed'&&row.rangeSource==='https://vocal-range.com/archives/post-11939.html'){assert.equal(row.artist,'[Alexandros]');assert.equal(row.title,'12/26以降の年末ソング')}else if(row.rangeMethod==='individual-public-fact-reviewed'&&row.rangeSource==='https://vocal-range.com/archives/post-15863.html'){assert.equal(row.artist,'Ado');assert.equal(row.title,'わたしに花束')}else assert.match(row.rangeSource,/^https:\/\/(?:voice-key\.news|kkti\.app|w\.atwiki\.jp|www\.music-key\.com|kimikey-app\.vercel\.app)\//)
   assert.ok(midi(row.lowLabel)<=midi(row.highLabel) && Number.isFinite(midi(row.highLabel)),id)
   const song=known.get(id)
   assert.ok(song,id)
@@ -46,4 +46,9 @@ test('individually reviewed December 15 additions keep register facts separate',
   const r=byTitle.get(title);assert.ok(r,title);assert.equal(r.lowLabel,low);assert.equal(r.highLabel,high);assert.equal(r.chestLowLabel,low);assert.equal(r.chestHighLabel,chest);assert.equal(r.falsettoHighLabel,fal);
  }
  assert.ok(!byTitle.has('言え'));
+});
+
+test('five individually corroborated range facts retain known registers only',()=>{
+ const expected=[["SUPER BEAVER","グラデーション","mid1D","hiA","hiA",null],["SUPER BEAVER","決心","mid1C#","hiA","hiA",null],["SUPER BEAVER","ありがとう","mid1F#","mid2G#","mid2G#",null],["SUPER BEAVER","片想い","mid1C","hiA","hiA",null],["Ado","わたしに花束","mid1G","hiD#","hiC","hiD#"]];
+ for(const [artist,title,low,high,chest,fal] of expected){const r=added.find(x=>x.artist===artist&&x.title===title);assert.ok(r,title);assert.equal(r.lowLabel,low);assert.equal(r.highLabel,high);assert.equal(r.chestLowLabel,low);assert.equal(r.chestHighLabel,chest);assert.equal(r.falsettoHighLabel??null,fal);assert.equal(r.rangeMethod,'individual-public-fact-reviewed');assert.match(r.rangeCorroboration,/^https:\/\//);}
 });

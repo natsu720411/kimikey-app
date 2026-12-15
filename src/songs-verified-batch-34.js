@@ -13224,5 +13224,66 @@ export const VERIFIED_RANGE_BATCH_34 = [
     "rangeVerified": true,
     "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/986.html",
     "rangeMethod": "individual-public-fact-reviewed"
+  },
+  {
+    "artist": "SUPER BEAVER",
+    "title": "グラデーション",
+    "lowLabel": "mid1D",
+    "highLabel": "hiA",
+    "chestLowLabel": "mid1D",
+    "chestHighLabel": "hiA",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1057.html",
+    "rangeMethod": "individual-public-fact-reviewed",
+    "rangeCorroboration": "https://vocal-range.com/archives/post-9968.html"
+  },
+  {
+    "artist": "SUPER BEAVER",
+    "title": "決心",
+    "lowLabel": "mid1C#",
+    "highLabel": "hiA",
+    "chestLowLabel": "mid1C#",
+    "chestHighLabel": "hiA",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1057.html",
+    "rangeMethod": "individual-public-fact-reviewed",
+    "rangeCorroboration": "https://keytube.net/song/detail/119768"
+  },
+  {
+    "artist": "SUPER BEAVER",
+    "title": "ありがとう",
+    "lowLabel": "mid1F#",
+    "highLabel": "mid2G#",
+    "chestLowLabel": "mid1F#",
+    "chestHighLabel": "mid2G#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1057.html",
+    "rangeMethod": "individual-public-fact-reviewed",
+    "rangeCorroboration": "https://keytube.net/song/detail/2911"
+  },
+  {
+    "artist": "SUPER BEAVER",
+    "title": "片想い",
+    "lowLabel": "mid1C",
+    "highLabel": "hiA",
+    "chestLowLabel": "mid1C",
+    "chestHighLabel": "hiA",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1057.html",
+    "rangeMethod": "individual-public-fact-reviewed",
+    "rangeCorroboration": "https://keytube.net/song/detail/138985"
+  },
+  {
+    "artist": "Ado",
+    "title": "わたしに花束",
+    "lowLabel": "mid1G",
+    "highLabel": "hiD#",
+    "chestLowLabel": "mid1G",
+    "chestHighLabel": "hiC",
+    "falsettoHighLabel": "hiD#",
+    "rangeVerified": true,
+    "rangeSource": "https://vocal-range.com/archives/post-15863.html",
+    "rangeMethod": "individual-public-fact-reviewed",
+    "rangeCorroboration": "https://blaxeason.com/watasinihanatabaado/"
   }
 ]
