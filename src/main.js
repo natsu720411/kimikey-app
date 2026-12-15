@@ -1,3 +1,4 @@
+import {registerDetails} from './range-registers.js'
 import './style.css'
 import { initKaraokeExtras } from './karaoke-extras.js'
 import { initKaraokeSuperpowers } from './karaoke-superpowers.js'
@@ -1081,6 +1082,7 @@ app.innerHTML = `
         </select>
       </label>
       <label class="filter-select-label"><span>発売年代</span><select id="filterReleaseDecade"><option value="">全年代</option><option value="2020">2020年代</option><option value="2010">2010年代</option><option value="2000">2000年代</option><option value="1990">1990年代</option><option value="1980">1980年代</option></select></label>
+      <label class="filter-select-label"><span>声区データ</span><select id="filterRegisters"><option value="">指定なし</option><option value="chest">地声上下限あり</option><option value="falsetto">裏声最高音あり</option><option value="unknown">地声・裏声の一部未確認</option></select></label>
       <button id="clearSongFilters" class="clear-filter-button" type="button">条件をクリア</button>
     </div>
 
@@ -1153,6 +1155,8 @@ app.innerHTML = `
       ---
     </div>
     <p id="analysisRangeSource" class="analysis-range-source" aria-live="polite"></p>
+    <p id="registerRangeDetails" class="analysis-range-source" aria-live="polite"></p>
+    <p id="registerKeyDetails" class="analysis-range-source" aria-live="polite"></p>
     <p id="savedKeySummary" class="saved-key-summary" aria-live="polite">保存済みのキーはありません</p>
 
     <div id="keyHero" class="key-hero hidden" aria-live="polite">
@@ -2850,6 +2854,18 @@ function renderSongRangeComparison(songLow, songHigh, keyShift) {
 }
 
 function showSongAnalysis(song) {
+  const registers=registerDetails(song)
+  const detail=document.querySelector('#registerRangeDetails')
+  if(detail)detail.textContent='地声最低音：'+(registers?.chestLowLabel??'未確認')+' ／ 地声最高音：'+(registers?.chestHighLabel??'未確認')+' ／ 裏声最高音：'+(registers?.falsettoHighLabel??'未確認')
+  const keyDetail=document.querySelector('#registerKeyDetails')
+  if(keyDetail){
+    keyDetail.textContent=''
+    if(registers?.chestLow!=null&&registers?.chestHigh!=null&&hasAnyRange()){
+      const result=calculateSongKey({minMidi:registers.chestLow,maxMidi:registers.chestHigh},{limitLowestMidi,limitHighestMidi,comfortLowestMidi,comfortHighestMidi})
+      if(result)keyDetail.textContent='地声音域だけを比較したキーの目安：'+formatKeyShift(result.shift)+'（裏声部分を地声で歌える保証ではありません）'
+    }
+  }
+
 
   const sourceElement = document.querySelector('#analysisRangeSource')
   if (sourceElement) {

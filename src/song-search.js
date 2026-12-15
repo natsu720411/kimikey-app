@@ -1,3 +1,4 @@
+import {registerDetails} from './range-registers.js'
 import { formatKaraokeKey } from './ui-vocal-range.js'
 
 // Normalize equivalent kana and punctuation without guessing readings of kanji.
@@ -47,6 +48,7 @@ export function initSongSearch({
   const filterRecentRelease = document.querySelector('#filterRecentRelease')
   const filterSavedOnly = document.querySelector('#filterSavedOnly')
   const filterHighNote = document.querySelector('#filterHighNote')
+  const filterRegisters = document.querySelector('#filterRegisters')
   const filterReleaseDecade = document.querySelector('#filterReleaseDecade')
   const clearSongFilters = document.querySelector('#clearSongFilters')
   const filterSummary = document.querySelector('#songFilterSummary')
@@ -90,6 +92,7 @@ export function initSongSearch({
   function getFilterState() {
     return {
       readyOnly: Boolean(filterRangeReady?.checked),
+      registers: filterRegisters?.value || '',
       fitsRange: Boolean(filterFitsRange?.checked),
       recentRelease: Boolean(filterRecentRelease?.checked),
       savedOnly: Boolean(filterSavedOnly?.checked),
@@ -101,7 +104,7 @@ export function initSongSearch({
   function hasActiveFilters() {
     const state = getFilterState()
     return (
-      state.readyOnly ||
+      state.readyOnly || state.registers !== '' ||
       state.fitsRange ||
       state.recentRelease ||
       state.savedOnly ||
@@ -114,6 +117,10 @@ export function initSongSearch({
     const state = getFilterState()
 
     if (state.readyOnly && !hasRangeData(song)) return false
+    const r=registerDetails(song)
+    if(state.registers==='chest'&&(r?.chestLow==null||r?.chestHigh==null))return false
+    if(state.registers==='falsetto'&&r?.falsettoHigh==null)return false
+    if(state.registers==='unknown'&&r?.chestLow!=null&&r?.chestHigh!=null&&r?.falsettoHigh!=null)return false
     if (state.savedOnly && !cachedNotes[song.artist + '\u0000' + song.title]) return false
     if (state.releaseDecade > 0 && (!Number.isFinite(song.year) || song.year < state.releaseDecade || song.year >= state.releaseDecade + 10)) return false
 
@@ -147,6 +154,7 @@ export function initSongSearch({
     const state = getFilterState()
     const labels = []
     if (state.readyOnly) labels.push('音域あり')
+    if(state.registers)labels.push({chest:'地声上下限あり',falsetto:'裏声最高音あり',unknown:'声区の一部未確認'}[state.registers]||'声区指定')
     if (state.fitsRange) labels.push('自分に合う')
     if (state.recentRelease) labels.push('新曲')
     if (state.savedOnly) labels.push('キー保存済み')
@@ -279,6 +287,8 @@ export function initSongSearch({
         <div class="search-card-tags">
           <span class="search-range-status">${escapeHtml(status)}</span>
           ${rangeAvailable && song.lowLabel && song.highLabel ? '<span class="search-note-range">' + escapeHtml(song.lowLabel+'〜'+song.highLabel) + '</span>' : ''}
+          ${registerDetails(song)?.chestHigh!=null ? '<span class="search-note-range">地声最高 '+escapeHtml(registerDetails(song).chestHighLabel)+'</span>' : ''}
+          ${registerDetails(song)?.falsettoHigh!=null ? '<span class="search-note-range">裏声最高 '+escapeHtml(registerDetails(song).falsettoHighLabel)+'</span>' : ''}
           ${suggestedHtml}
         </div>
         ${noteHtml}
@@ -898,6 +908,7 @@ export function initSongSearch({
     filterSavedOnly,
     filterHighNote,
     filterReleaseDecade,
+    filterRegisters,
   ]) {
     control?.addEventListener('change', () => {
       clearTimeout(searchTimer)
@@ -913,6 +924,7 @@ export function initSongSearch({
     if (filterSavedOnly) filterSavedOnly.checked = false
     if (filterHighNote) filterHighNote.value = ''
     if (filterReleaseDecade) filterReleaseDecade.value = ''
+    if (filterRegisters) filterRegisters.value = ''
     renderSearchResults(input.value)
   })
 

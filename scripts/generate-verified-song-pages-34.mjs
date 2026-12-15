@@ -1,3 +1,4 @@
+import {allowedProvider,registerDetails} from '../src/range-registers.js'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -22,7 +23,7 @@ const verified=batch.map(s=>{
  const original=known.get(key(s))
  if(!original||original.rangeVerified!==true||original.lowLabel!==s.lowLabel||original.highLabel!==s.highLabel||
    !Number.isFinite(original.minMidi)||!Number.isFinite(original.maxMidi)||original.minMidi>original.maxMidi||
-   !/^https:\/\/(?:voice-key\.news|kkti\.app|w\.atwiki\.jp|www\.music-key\.com|kimikey-app\.vercel\.app)\//.test(s.rangeSource))
+   (!/^https:\/\/(?:voice-key\.news|kkti\.app|w\.atwiki\.jp|www\.music-key\.com|kimikey-app\.vercel\.app)\//.test(s.rangeSource)&&!allowedProvider(s)))
    throw Error('Unverified or mismatched imported song: '+key(s))
  return {...original,rangeSource:s.rangeSource,slug:slug(original)}
 })
@@ -41,7 +42,9 @@ function page(song,index){
  const title=song.title+'（'+song.artist+'）の音域｜最低音'+song.lowLabel+'・最高音'+song.highLabel+'｜キミキー'
  const desc=song.artist+'「'+song.title+'」の音域の目安は最低音'+song.lowLabel+'、最高音'+song.highLabel+'。参照元を確認してキー診断に利用できます。'
  const hub=hubNumber(index)
- return '<!doctype html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escape(title)+'</title><meta name="description" content="'+escape(desc)+'"><meta name="robots" content="index,follow"><link rel="canonical" href="'+url+'"><meta property="og:image" content="'+SITE+'/og-image.png"><style>'+css+'</style></head><body><main class="wrap"><a href="/" class="btn">🎤 キミキー</a><article class="card"><h1>'+escape(song.title)+'（'+escape(song.artist)+'）の音域</h1><p>'+(song.rangeMethod==='independent-audio-reviewed'?'利用許諾のある音源を独自解析し、人による確認を経た最低音・最高音の参考値です。':'公開されているアーティスト別の曲単位音域表から確認した最低音・最高音です。地声と裏声のうち高い方を最高音として掲載しています。音域は参照元や歌い方により異なる場合があります。')+'</p><div class="range"><div>最低音<strong>'+song.lowLabel+'</strong>'+midiLabel(song.minMidi)+'</div><div>最高音<strong>'+song.highLabel+'</strong>'+midiLabel(song.maxMidi)+'</div></div><p>音域幅：約'+(song.maxMidi-song.minMidi)+'半音</p><p><a class="btn" href="/?song='+encodeURIComponent(song.id)+'">自分の声域と比較してキーを調べる</a><a class="btn" href="/vocal-range-check/">音域測定を始める</a></p><p class="note">参考：<a target="_blank" rel="nofollow noopener noreferrer" href="'+escape(song.rangeSource)+'">曲の音域データ参照元</a>。音程はあくまで原曲の目安です。</p><p><a href="/popular-song-ranges-'+hub+'/">音域追加・第'+hub+'弾の一覧へ</a>　<a href="/song-range-index/">すべての確認済み曲一覧へ</a></p></article></main></body></html>'
+ const r=registerDetails(song)
+ const registerBlock='<section><h2>地声・裏声の音域</h2><p>地声最低音：'+escape(r?.chestLowLabel??'未確認')+' ／ 地声最高音：'+escape(r?.chestHighLabel??'未確認')+' ／ 裏声最高音：'+escape(r?.falsettoHighLabel??'未確認')+'</p><p class="note">未確認は、音が存在しないという意味ではありません。'+(allowedProvider(song)?' 提供元：'+escape(song.rangeProvider):'')+'</p></section>'
+ return '<!doctype html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escape(title)+'</title><meta name="description" content="'+escape(desc)+'"><meta name="robots" content="index,follow"><link rel="canonical" href="'+url+'"><meta property="og:image" content="'+SITE+'/og-image.png"><style>'+css+'</style></head><body><main class="wrap"><a href="/" class="btn">🎤 キミキー</a><article class="card"><h1>'+escape(song.title)+'（'+escape(song.artist)+'）の音域</h1><p>'+(song.rangeMethod==='independent-audio-reviewed'?'利用許諾のある音源を独自解析し、人による確認を経た最低音・最高音の参考値です。':'公開されているアーティスト別の曲単位音域表から確認した最低音・最高音です。地声と裏声のうち高い方を最高音として掲載しています。音域は参照元や歌い方により異なる場合があります。')+'</p><div class="range"><div>最低音<strong>'+song.lowLabel+'</strong>'+midiLabel(song.minMidi)+'</div><div>最高音<strong>'+song.highLabel+'</strong>'+midiLabel(song.maxMidi)+'</div></div>'+registerBlock+'<p>音域幅：約'+(song.maxMidi-song.minMidi)+'半音</p><p><a class="btn" href="/?song='+encodeURIComponent(song.id)+'">自分の声域と比較してキーを調べる</a><a class="btn" href="/vocal-range-check/">音域測定を始める</a></p><p class="note">参考：<a target="_blank" rel="nofollow noopener noreferrer" href="'+escape(song.rangeSource)+'">曲の音域データ参照元</a>。音程はあくまで原曲の目安です。</p><p><a href="/popular-song-ranges-'+hub+'/">音域追加・第'+hub+'弾の一覧へ</a>　<a href="/song-range-index/">すべての確認済み曲一覧へ</a></p></article></main></body></html>'
 }
 for(let i=0;i<verified.length;i++){
  const song=verified[i]

@@ -1,3 +1,4 @@
+import {allowedProvider} from '../../src/range-registers.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {SONGS} from '../../src/songs-ui.js'
@@ -19,7 +20,7 @@ test('new sourced ranges are exact song matches, without duplicate or invented p
   const id=key(row)
   assert.ok(!baseline.has(id),'preexisting verified range: '+id)
   assert.equal(row.rangeVerified,true)
-  assert.match(row.rangeSource,/^https:\/\/(?:voice-key\.news|kkti\.app|w\.atwiki\.jp|www\.music-key\.com|kimikey-app\.vercel\.app)\//)
+  if(row.rangeMethod==='licensed-provider-csv')assert.ok(allowedProvider(row));else assert.match(row.rangeSource,/^https:\/\/(?:voice-key\.news|kkti\.app|w\.atwiki\.jp|www\.music-key\.com|kimikey-app\.vercel\.app)\//)
   assert.ok(midi(row.lowLabel)<=midi(row.highLabel) && Number.isFinite(midi(row.highLabel)),id)
   const song=known.get(id)
   assert.ok(song,id)
