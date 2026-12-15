@@ -1,3 +1,4 @@
+import {renderOriginalKeyPanel} from './original-key-panel.js'
 import {registerDetails} from './range-registers.js'
 import './style.css'
 import { initKaraokeExtras } from './karaoke-extras.js'
@@ -805,6 +806,14 @@ app.innerHTML = `
 
   </section>
 
+  <section class="song-section original-key-panel" aria-labelledby="originalKeyTitle">
+    <div class="section-heading"><span class="section-icon" aria-hidden="true">🎤</span><div><h2 id="originalKeyTitle">原キーで音域内に収まる曲ランキング</h2><p>確認済みの音域だけで比較します。歌唱難易度そのものの順位ではありません。</p></div></div>
+    <p id="originalKeySummary" aria-live="polite">音域を設定するとランキングが表示されます。</p>
+    <div id="originalKeyResults" class="fit-song-list"></div>
+    <details class="artist-fit-section"><summary>音域が合うアーティストを調べる</summary><p id="artistFitSummary" aria-live="polite"></p><div id="artistFitResults" class="fit-song-list"></div><small>曲の音域の比較であり、歌手本人の声域や歌唱力を推定するものではありません。</small></details>
+    <details class="artist-fit-section"><summary>友達との音域比較（端末内のみ）</summary><p>相手の音域を入力すると、共通する音域を確認できます。情報は送信・保存しません。</p><div class="friend-range-fields"><label>最低音<input id="friendLow" placeholder="例：mid1C" maxlength="12"></label><label>最高音<input id="friendHigh" placeholder="例：hiA" maxlength="12"></label></div><button type="button" id="compareFriendRange" class="more-recommendations-button">比較する</button><p id="friendRangeResult" role="status"></p></details>
+    <p><a href="/original-key-fit/">原キーで歌える曲の探し方・判定基準</a></p>
+  </section>
   <section class="song-section personal-song-section" aria-labelledby="personalSongsTitle">
     <div class="section-heading">
       <span class="section-icon" aria-hidden="true">⭐</span>
@@ -1957,6 +1966,7 @@ function starText(number) {
 // ==========================================
 
 function renderRecommendations() {
+  renderOriginalKeyPanel({songs:SONGS,range:getRangeForSummary(),openSong:showSongAnalysis,preview:Boolean(activeRangePreset),trackEvent:trackUsageEvent})
 
   const container =
     document.querySelector(
@@ -5437,7 +5447,7 @@ async function initializeSongCatalog() {
       renderSearchResults('')
       renderPersonalSongs()
       karaokeExtras.refresh()
-      if (hasAnyRange()) renderRecommendations()
+      renderRecommendations()
       const linkedSongId = new URLSearchParams(window.location.search).get('song')
       if(linkedSongId) {
         const linkedSong=SONGS.find(song=>String(song.id)===linkedSongId)
