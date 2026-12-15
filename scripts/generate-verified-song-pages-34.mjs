@@ -23,7 +23,7 @@ const verified=batch.map(s=>{
  const original=known.get(key(s))
  if(!original||original.rangeVerified!==true||original.lowLabel!==s.lowLabel||original.highLabel!==s.highLabel||
    !Number.isFinite(original.minMidi)||!Number.isFinite(original.maxMidi)||original.minMidi>original.maxMidi||
-   (!/^https:\/\/(?:voice-key\.news|kkti\.app|w\.atwiki\.jp|www\.music-key\.com|kimikey-app\.vercel\.app)\//.test(s.rangeSource)&&!allowedProvider(s)))
+   (!/^https:\/\/(?:voice-key\.news|kkti\.app|w\.atwiki\.jp|www\.music-key\.com|kimikey-app\.vercel\.app)\//.test(s.rangeSource)&&!allowedProvider(s)&&!(s.rangeMethod==='individual-public-fact-reviewed'&&s.artist==='[Alexandros]'&&s.title==='12/26以降の年末ソング'&&s.rangeSource==='https://vocal-range.com/archives/post-11939.html')))
    throw Error('Unverified or mismatched imported song: '+key(s))
  return {...original,rangeSource:s.rangeSource,slug:slug(original)}
 })

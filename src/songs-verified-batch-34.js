@@ -13176,5 +13176,53 @@ export const VERIFIED_RANGE_BATCH_34 = [
     "highLabel": "mid2F#",
     "rangeVerified": true,
     "rangeSource": "https://www.music-key.com/bump/"
+  },
+  {
+    "artist": "[Alexandros]",
+    "title": "超える",
+    "lowLabel": "mid1C",
+    "highLabel": "hiD#",
+    "chestLowLabel": "mid1C",
+    "chestHighLabel": "hiC#",
+    "falsettoHighLabel": "hiD#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/986.html",
+    "rangeMethod": "individual-public-fact-reviewed",
+    "rangeCorroboration": "https://vocal-range.com/archives/post-15847.html"
+  },
+  {
+    "artist": "[Alexandros]",
+    "title": "12/26以降の年末ソング",
+    "lowLabel": "mid1D",
+    "highLabel": "hiD",
+    "chestLowLabel": "mid1D",
+    "chestHighLabel": "hiC",
+    "falsettoHighLabel": "hiD",
+    "rangeVerified": true,
+    "rangeSource": "https://vocal-range.com/archives/post-11939.html",
+    "rangeMethod": "individual-public-fact-reviewed"
+  },
+  {
+    "artist": "[Alexandros]",
+    "title": "金字塔",
+    "lowLabel": "mid1F",
+    "highLabel": "hiA#",
+    "chestLowLabel": "mid1F",
+    "chestHighLabel": "hiA#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/986.html",
+    "rangeMethod": "individual-public-fact-reviewed"
+  },
+  {
+    "artist": "[Alexandros]",
+    "title": "クラッシュ",
+    "lowLabel": "mid1C",
+    "highLabel": "hiA#",
+    "chestLowLabel": "mid1C",
+    "chestHighLabel": "hiA#",
+    "falsettoHighLabel": "hiA#",
+    "rangeVerified": true,
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/986.html",
+    "rangeMethod": "individual-public-fact-reviewed"
   }
 ]
