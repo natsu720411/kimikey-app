@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T14:42:03.379Z",
+  "updatedAt": "2026-12-17T10:15:30.966Z",
   "sources": [
     "DAM",
     "JOYSOUND"
@@ -21,20 +21,20 @@
       "songUrl": "/songs/song-536/"
     },
     {
-      "title": "残酷な天使のテーゼ",
-      "artist": "高橋洋子",
-      "damRank": 3,
-      "joysoundRank": 3,
-      "score": 196,
-      "songUrl": "/songs/song-131/"
-    },
-    {
       "title": "好きすぎて滅!",
       "artist": "M!LK",
       "damRank": 2,
-      "joysoundRank": 5,
-      "score": 195,
+      "joysoundRank": 3,
+      "score": 197,
       "songUrl": "/songs/song-33/"
+    },
+    {
+      "title": "残酷な天使のテーゼ",
+      "artist": "高橋洋子",
+      "damRank": 3,
+      "joysoundRank": 5,
+      "score": 194,
+      "songUrl": "/songs/song-131/"
     },
     {
       "title": "怪獣の花唄",
