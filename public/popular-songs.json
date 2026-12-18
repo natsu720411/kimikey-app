@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T10:15:30.966Z",
+  "updatedAt": "2026-12-18T09:55:34.273Z",
   "sources": [
     "DAM",
     "JOYSOUND"
@@ -24,8 +24,8 @@
       "title": "好きすぎて滅!",
       "artist": "M!LK",
       "damRank": 2,
-      "joysoundRank": 3,
-      "score": 197,
+      "joysoundRank": 4,
+      "score": 196,
       "songUrl": "/songs/song-33/"
     },
     {
@@ -61,20 +61,20 @@
       "songUrl": "/songs/song-134/"
     },
     {
+      "title": "Yes! 東京",
+      "artist": "EBiDAN (恵比寿学園男子部)",
+      "damRank": 16,
+      "joysoundRank": 3,
+      "score": 183,
+      "songUrl": "/songs/yes-920/"
+    },
+    {
       "title": "サウダージ",
       "artist": "ポルノグラフィティ",
       "damRank": 11,
       "joysoundRank": 8,
       "score": 183,
       "songUrl": "/songs/song-132/"
-    },
-    {
-      "title": "Yes! 東京",
-      "artist": "EBiDAN (恵比寿学園男子部)",
-      "damRank": 16,
-      "joysoundRank": 4,
-      "score": 182,
-      "songUrl": "/songs/yes-920/"
     },
     {
       "title": "白い恋人達",
