@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T09:55:34.273Z",
+  "updatedAt": "2026-12-19T09:30:33.302Z",
   "sources": [
     "DAM",
     "JOYSOUND"
@@ -24,9 +24,17 @@
       "title": "好きすぎて滅!",
       "artist": "M!LK",
       "damRank": 2,
-      "joysoundRank": 4,
-      "score": 196,
+      "joysoundRank": 3,
+      "score": 197,
       "songUrl": "/songs/song-33/"
+    },
+    {
+      "title": "怪獣の花唄",
+      "artist": "Vaundy",
+      "damRank": 2,
+      "joysoundRank": 6,
+      "score": 194,
+      "songUrl": "/songs/song-128/"
     },
     {
       "title": "残酷な天使のテーゼ",
@@ -37,36 +45,12 @@
       "songUrl": "/songs/song-131/"
     },
     {
-      "title": "怪獣の花唄",
-      "artist": "Vaundy",
-      "damRank": 2,
-      "joysoundRank": 7,
-      "score": 193,
-      "songUrl": "/songs/song-128/"
-    },
-    {
       "title": "マリーゴールド",
       "artist": "あいみょん",
       "damRank": 6,
       "joysoundRank": 9,
       "score": 187,
       "songUrl": "/songs/song-130/"
-    },
-    {
-      "title": "さよならエレジー",
-      "artist": "菅田将暉",
-      "damRank": 8,
-      "joysoundRank": 10,
-      "score": 184,
-      "songUrl": "/songs/song-134/"
-    },
-    {
-      "title": "Yes! 東京",
-      "artist": "EBiDAN (恵比寿学園男子部)",
-      "damRank": 16,
-      "joysoundRank": 3,
-      "score": 183,
-      "songUrl": "/songs/yes-920/"
     },
     {
       "title": "サウダージ",
@@ -77,11 +61,19 @@
       "songUrl": "/songs/song-132/"
     },
     {
+      "title": "Yes! 東京",
+      "artist": "EBiDAN (恵比寿学園男子部)",
+      "damRank": 16,
+      "joysoundRank": 7,
+      "score": 179,
+      "songUrl": "/songs/yes-920/"
+    },
+    {
       "title": "白い恋人達",
       "artist": "桑田佳祐",
       "damRank": 30,
-      "joysoundRank": 6,
-      "score": 166,
+      "joysoundRank": 4,
+      "score": 168,
       "songUrl": "/songs/song-11492/"
     },
     {
@@ -91,6 +83,14 @@
       "joysoundRank": null,
       "score": 100,
       "songUrl": "/songs/song-32/"
+    },
+    {
+      "title": "しわあわせ",
+      "artist": "Vaundy",
+      "damRank": 3,
+      "joysoundRank": null,
+      "score": 98,
+      "songUrl": "/songs/song-447/"
     }
   ]
 }
