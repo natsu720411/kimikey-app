@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T10:59:38.357Z",
+  "updatedAt": "2026-12-22T10:36:34.940Z",
   "sources": [
     "DAM",
     "JOYSOUND"
@@ -13,59 +13,51 @@
   "matchedRankingCount": 10,
   "songs": [
     {
-      "title": "好きすぎて滅!",
-      "artist": "M!LK",
-      "damRank": 2,
-      "joysoundRank": 3,
-      "score": 197,
-      "songUrl": "/songs/song-33/"
-    },
-    {
       "title": "クリスマスソング",
       "artist": "back number",
       "damRank": 4,
-      "joysoundRank": 2,
-      "score": 196,
+      "joysoundRank": 1,
+      "score": 197,
       "songUrl": "/songs/song-536/"
-    },
-    {
-      "title": "怪獣の花唄",
-      "artist": "Vaundy",
-      "damRank": 2,
-      "joysoundRank": 5,
-      "score": 195,
-      "songUrl": "/songs/song-128/"
     },
     {
       "title": "残酷な天使のテーゼ",
       "artist": "高橋洋子",
       "damRank": 3,
-      "joysoundRank": 6,
-      "score": 193,
+      "joysoundRank": 4,
+      "score": 195,
       "songUrl": "/songs/song-131/"
+    },
+    {
+      "title": "好きすぎて滅!",
+      "artist": "M!LK",
+      "damRank": 2,
+      "joysoundRank": 6,
+      "score": 194,
+      "songUrl": "/songs/song-33/"
+    },
+    {
+      "title": "怪獣の花唄",
+      "artist": "Vaundy",
+      "damRank": 2,
+      "joysoundRank": 7,
+      "score": 193,
+      "songUrl": "/songs/song-128/"
     },
     {
       "title": "マリーゴールド",
       "artist": "あいみょん",
       "damRank": 6,
-      "joysoundRank": 7,
-      "score": 189,
-      "songUrl": "/songs/song-130/"
-    },
-    {
-      "title": "水平線",
-      "artist": "back number",
-      "damRank": 7,
       "joysoundRank": 8,
-      "score": 187,
-      "songUrl": "/songs/song-49/"
+      "score": 188,
+      "songUrl": "/songs/song-130/"
     },
     {
       "title": "Yes! 東京",
       "artist": "EBiDAN (恵比寿学園男子部)",
       "damRank": 16,
-      "joysoundRank": 4,
-      "score": 182,
+      "joysoundRank": 3,
+      "score": 183,
       "songUrl": "/songs/yes-920/"
     },
     {
@@ -80,8 +72,8 @@
       "title": "白い恋人達",
       "artist": "桑田佳祐",
       "damRank": 30,
-      "joysoundRank": 10,
-      "score": 162,
+      "joysoundRank": 5,
+      "score": 167,
       "songUrl": "/songs/song-11492/"
     },
     {
@@ -91,6 +83,14 @@
       "joysoundRank": null,
       "score": 100,
       "songUrl": "/songs/song-32/"
+    },
+    {
+      "title": "しわあわせ",
+      "artist": "Vaundy",
+      "damRank": 3,
+      "joysoundRank": null,
+      "score": 98,
+      "songUrl": "/songs/song-447/"
     }
   ]
 }
