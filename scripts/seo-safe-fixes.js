@@ -54,5 +54,19 @@ export function repairSeoHtml(html, pagePath, site = 'https://kimikey-app.vercel
     fixes.push('Added self-canonical to indexable page')
     canonicals = tags(canonicalPattern)
   }
+  // Missing share metadata was observed on generated song pages in the technical audit.
+  // Reuse the verified page's own title and description; never invent range values.
+  if (!noindex && pagePath.startsWith('/songs/') && title &&
+      descriptions.length === 1 && canonicals.length === 1 &&
+      attr(canonicals[0], 'href') === site.replace(/\/$/, '') + pagePath) {
+    const attributeSafe = value => value.replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    const description = descriptions[0].match(/\bcontent\s*=\s*(["'])([\s\S]*?)\1/i)?.[2]?.trim()
+    for (const [property, value] of [['og:title', title], ['og:description', description]]) {
+      if (value && !tags(new RegExp('<meta\\b[^>]*\\bproperty\\s*=\\s*["\\x27]' + property + '["\\x27][^>]*>', 'gi')).length) {
+        head += '\n<meta property="' + property + '" content="' + attributeSafe(value) + '">'
+        fixes.push('Added missing ' + property + ' from page metadata')
+      }
+    }
+  }
   return { html: head + tail, fixes, warnings }
 }

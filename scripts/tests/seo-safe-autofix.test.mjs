@@ -9,7 +9,9 @@ const base = '<!doctype html><html><head><title>試験ページ</title>' +
 test('insert canonical only on valid indexable page with title and description', () => {
   const r = repairSeoHtml(base, '/songs/sample-1/')
   assert.match(r.html, /rel="canonical" href="https:\/\/kimikey-app\.vercel\.app\/songs\/sample-1\/"/)
-  assert.equal(r.fixes.length, 1)
+  assert.equal(r.fixes.length, 3)
+  assert.match(r.html, /property="og:title" content="試験ページ"/)
+  assert.match(r.html, /property="og:description" content="役立つ音域情報"/)
   assert.equal(repairSeoHtml(r.html, '/songs/sample-1/').fixes.length, 0)
 })
 test('deduplicate identical description and canonical but keep unique originals', () => {
@@ -58,4 +60,14 @@ test('known title aliases are scoped to their actual artist and song', () => {
   assert.equal(matchesSearch(songSearchValue({title:'絆ノ奇跡',artist:'MAN WITH A MISSION × milet'}),'絆の奇跡'),true)
   assert.equal(matchesSearch(songSearchValue({title:'HAPPY BIRTHDAY',artist:'back number'}),'はっぴーばーすでー'),true)
   assert.equal(matchesSearch(songSearchValue({title:'HAPPY BIRTHDAY',artist:'Other'}),'はっぴーばーすでー'),false)
+})
+
+test('song share metadata preserves existing values and skips alternate canonical', () => {
+  const source = base.replace('</head>', '<link rel="canonical" href="' + site + '/songs/test/"><meta property="og:title" content="既存タイトル"></head>')
+  const result = repairSeoHtml(source, '/songs/test/')
+  assert.match(result.html, /og:title" content="既存タイトル"/)
+  assert.match(result.html, /og:description" content="役立つ音域情報"/)
+  assert.equal(result.fixes.length, 1)
+  assert.equal(repairSeoHtml(result.html, '/songs/test/').fixes.length, 0)
+  assert.equal(repairSeoHtml(source, '/songs/other/').html, source)
 })
