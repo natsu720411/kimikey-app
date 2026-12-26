@@ -1,6 +1,7 @@
+import {applyRecheck} from './rechecked-ranges.js'
 // 出典確認済み音域 第21弾
 // 曲単位の公開情報または音域一覧で最低音・最高音を確認できた33曲を追加します。
-// 地声・裏声・解析手法の扱いは参照元ごとに異なるため、音域の目安として扱います。
+// 再照合した曲は地声と裏声の高い方を採用し、両方の値を保持します。
 
 function rows(artist, entries) {
   return entries.map(([title, lowLabel, highLabel, rangeSource]) => ({
@@ -107,4 +108,4 @@ export const VERIFIED_RANGE_BATCH_21 = [
     ["Suki Lie", "mid2A", "hiB", "https://keytube.net/song/detail/111818"],
   ]),
 
-]
+].map(applyRecheck)

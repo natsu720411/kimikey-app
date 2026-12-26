@@ -1,6 +1,7 @@
+import {applyRecheck} from './rechecked-ranges.js'
 // 出典確認済み音域 第10弾
 // 追加検索カタログから、曲単位の最低音・最高音を確認できた曲だけを追加します。
-// atwiki の地声最低音・地声最高音を音域の目安として採用しています。
+// 再照合した曲は地声と裏声の高い方を採用し、両方の値を保持します。
 
 function rows(artist, source, entries) {
   return entries.map(([title, lowLabel, highLabel]) => ({
@@ -149,4 +150,4 @@ export const VERIFIED_RANGE_BATCH_10 = [
     ["かわいいひと", "mid1D", "mid2E"],
   ]),
 
-]
+].map(applyRecheck)

@@ -1,6 +1,7 @@
+import {applyRecheck} from './rechecked-ranges.js'
 // 出典確認済み音域 第11弾
 // 検索カタログ第2弾から、曲単位の最低音・最高音を確認できた100曲を追加します。
-// 原則として参照元の地声最低音・地声最高音を音域の目安として採用します。
+// 再照合した曲は地声と裏声の高い方を採用し、両方の値を保持します。
 
 function rows(artist, source, entries) {
   return entries.map(([title, lowLabel, highLabel, customSource]) => ({
@@ -144,4 +145,4 @@ export const VERIFIED_RANGE_BATCH_11 = [
     ["愛にできることはまだあるかい", "mid1C#", "mid2F#"],
   ]),
 
-]
+].map(applyRecheck)

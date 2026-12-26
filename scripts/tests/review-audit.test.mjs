@@ -51,3 +51,20 @@ test('December additions preserve song identity and separate chest and falsetto 
   assert.match(r.rangeSource,/^https:\/\/w\.atwiki\.jp\/saikouon_dokoda\/pages\/\d+\.html$/)
  }
 })
+
+import {trackAnalyses} from '../../src/reviewed-dec.js'
+test('track-level analysis never implies register assignments',()=>{
+ assert.ok(trackAnalyses.length>=108)
+ for(const r of trackAnalyses){
+  assert.match(r.rangeSource,/^https:\/\/keytube\.net\/song\/detail\/\d+$/)
+  assert.equal(r.chestHighLabel,undefined)
+  assert.equal(r.falsettoHighLabel,undefined)
+ }
+})
+test('rechecked peaks preserve chest and falsetto separately',()=>{
+ const find=(artist,title)=>SONGS.find(s=>s.artist===artist&&s.title===title)
+ const r=find('RADWIMPS','ふたりごと')
+ assert.deepEqual([r.chestHighLabel,r.falsettoHighLabel,r.highLabel],['mid2G','hiD','hiD'])
+ assert.equal(find('槇原敬之','遠く遠く').lowLabel,'mid1D#')
+ assert.equal(find('GLAY','春を愛する人').highLabel,'hiA#')
+})

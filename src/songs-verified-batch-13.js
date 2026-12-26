@@ -1,6 +1,7 @@
+import {applyRecheck} from './rechecked-ranges.js'
 // 出典確認済み音域 第13弾
 // 検索カタログ第2弾から、曲単位で最低音・最高音を確認できた100曲を追加します。
-// 地声・裏声・フェイク等の扱いは参照元ごとに異なるため、音域の目安として扱います。
+// 再照合した曲は地声と裏声の高い方を採用し、両方の値を保持します。
 
 function rows(artist, source, entries) {
   return entries.map(([title, lowLabel, highLabel, customSource]) => ({
@@ -162,4 +163,4 @@ export const VERIFIED_RANGE_BATCH_13 = [
     ["CORAZON", "mid1G", "hiA", "https://keytube.net/artist/detail/87"],
   ]),
 
-]
+].map(applyRecheck)

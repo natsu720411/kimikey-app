@@ -1,6 +1,7 @@
+import {applyRecheck} from './rechecked-ranges.js'
 // 出典確認済み音域 第12弾
 // 検索カタログ第2弾から、最低音・最高音を確認できた100曲を追加します。
-// 参照元の地声最低音・地声最高音を音域の目安として採用します。
+// 再照合した曲は地声と裏声の高い方を採用し、両方の値を保持します。
 
 function rows(artist, source, entries) {
   return entries.map(([title, lowLabel, highLabel]) => ({
@@ -150,4 +151,4 @@ export const VERIFIED_RANGE_BATCH_12 = [
     ["if...", "mid1E", "hiA"],
   ]),
 
-]
+].map(applyRecheck)
