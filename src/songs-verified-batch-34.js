@@ -1,3 +1,4 @@
+import {reviewed} from './reviewed-dec.js'
 // Independent public artist/song vocal-range tables; do not edit pitches without verifying source.
 // Each record is an exact registered artist/title match, not an inferred or placeholder range.
 export const VERIFIED_RANGE_BATCH_34 = [
@@ -13286,4 +13287,5 @@ export const VERIFIED_RANGE_BATCH_34 = [
     "rangeMethod": "individual-public-fact-reviewed",
     "rangeCorroboration": "https://blaxeason.com/watasinihanatabaado/"
   }
+, ...reviewed
 ]

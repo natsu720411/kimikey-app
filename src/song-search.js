@@ -33,6 +33,17 @@ export function initSongSearch({
   getSongAnalysis = null,
   getSongNotes = null,
 }) {
+  const normalizedSongs=new WeakMap()
+  let previousText=null, tokens=[]
+  function indexedMatch(song,text){
+    if(previousText!==text){
+      previousText=text
+      tokens=String(text).normalize('NFKC').toLowerCase().split(/\s+/).map(normalizeSearchText).filter(Boolean)
+    }
+    if(!normalizedSongs.has(song))normalizedSongs.set(song,normalizeSearchText(songSearchValue(song)))
+    const value=normalizedSongs.get(song)
+    return tokens.every(token=>value.includes(token))
+  }
   const container =
     document.querySelector(
       '#songSearchResults'
@@ -811,10 +822,7 @@ export function initSongSearch({
       sortSongsForDisplay(
         songs.filter(
           song =>
-            matchesSearch(
-              songSearchValue(song),
-              searchText
-            ) &&
+            indexedMatch(song,searchText) &&
             passesFilters(song)
         ),
         searchText
@@ -930,5 +938,22 @@ export function initSongSearch({
 
 
   document.addEventListener('kimikey:karaoke-note-changed', () => renderSearchResults(input.value))
+  const filters=[filterRangeReady,filterFitsRange,filterRecentRelease,filterSavedOnly,filterHighNote,filterReleaseDecade,filterRegisters].filter(Boolean)
+  const restoreKey='kimikey:search:v1'
+  window.addEventListener('pagehide',()=>{
+    try{
+      sessionStorage.setItem(restoreKey,JSON.stringify({url:location.href,query:input.value,top:scrollY,filters:filters.map(c=>c.type==='checkbox'?c.checked:c.value)}))
+    }catch{}
+  })
+  try{
+    if(performance.getEntriesByType('navigation')[0]?.type==='back_forward'){
+      const prev=JSON.parse(sessionStorage.getItem(restoreKey))
+      if(prev?.url===location.href&&typeof prev.query==='string'&&Array.isArray(prev.filters)){
+        filters.forEach((c,i)=>{if(c.type==='checkbox')c.checked=!!prev.filters[i];else c.value=prev.filters[i]??''})
+        input.value=prev.query
+        requestAnimationFrame(()=>{renderSearchResults(input.value);requestAnimationFrame(()=>window.scrollTo(0,prev.top))})
+      }
+    }
+  }catch{}
   return renderSearchResults
 }
