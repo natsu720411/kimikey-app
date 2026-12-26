@@ -1,0 +1,40 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {SONGS} from '../../src/songs-ui.js'
+import {winterChecks} from '../../src/reviewed-dec.js'
+import {noteMidi} from '../../src/range-registers.js'
+
+test('all verified catalog rows retain ordered bounds and a secure reference',()=>{
+ const verified=SONGS.filter(s=>s.rangeVerified===true)
+ const sources=new Map()
+ for(const s of verified){
+  const key=s.artist+' / '+s.title
+  assert.equal(new URL(s.rangeSource).protocol,'https:',key)
+  assert.ok(Number.isFinite(s.minMidi)&&Number.isFinite(s.maxMidi)&&s.minMidi<=s.maxMidi,key)
+  for(const label of [s.chestLowLabel,s.chestHighLabel,s.falsettoHighLabel].filter(Boolean)){
+   const n=noteMidi(label)
+   assert.ok(n!==null&&n>=s.minMidi&&n<=s.maxMidi,key)
+  }
+  if(!sources.has(s.rangeSource))sources.set(s.rangeSource,new Set())
+  sources.get(s.rangeSource).add(s.artist.normalize('NFKC').replace(/\s/g,''))
+ }
+ console.log('Verified rows',verified.length,'multi-artist source URLs for manual review',[...sources.values()].filter(a=>a.size>1).length)
+})
+test('reviewed songs use the exact catalog version and only documented registers',()=>{
+ assert.equal(winterChecks.length,25)
+ for(const r of winterChecks){
+  const matches=SONGS.filter(s=>s.artist===r.artist&&s.title===r.title)
+  assert.equal(matches.length,1)
+  const [s]=matches
+  assert.equal(s.rangeVerified,true)
+  assert.equal(s.minMidi,noteMidi(r.lowLabel))
+  assert.equal(s.maxMidi,noteMidi(r.highLabel))
+  assert.equal(s.rangeSource,r.rangeSource)
+  assert.equal(s.reviewDate,'2026-12-27')
+ }
+ const find=t=>winterChecks.find(s=>s.title===t)
+ assert.equal(find('舞台に立って').chestLowLabel,undefined)
+ assert.equal(find('元彼女のみなさまへ').chestHighLabel,undefined)
+ assert.equal(find('あかときリロード').falsettoHighLabel,'hiD')
+ assert.equal(find('切望').lowLabel,'lowG#')
+})

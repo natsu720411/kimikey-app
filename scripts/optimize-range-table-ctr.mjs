@@ -54,15 +54,5 @@ if (!html.includes(marker)) {
   html = html.replace(target, replacement)
 }
 
-const flower=path.join(rootDir,'public','songs','song-446','index.html')
-if(fs.existsSync(flower)){
- let page=fs.readFileSync(flower,'utf8')
- if(page.includes('花占い')&&page.includes('Vaundy')&&page.includes('mid1F')&&page.includes('hiD')){
-  const name='花占い（Vaundy）の音域はmid1F〜hiD｜原キーとキー変更の目安｜キミキー'
-  page=page.replace(/<title>[\s\S]*?<\/title>/i,'<title>'+name+'</title>').replace(/<meta property="og:title" content="[^"]*"/,'<meta property="og:title" content="'+name+'"')
-  if(!page.includes('id="flower-fit"'))page=page.replace('</main>','<section id="flower-fit"><h2>花占いの高音がきついとき</h2><p>キーを2つ下げると最高音はhiC、最低音はmid1D#です。低音が出しづらければ−1も試しましょう。</p><a href="/#familiar">普段歌える曲から相性を確認する</a></section></main>')
-  fs.writeFileSync(flower,page)
- }
-}
 fs.writeFileSync(filePath, html, 'utf8')
 console.log('✅ vocal-range-table CTR intent optimized for hiA / G4 / lowA')

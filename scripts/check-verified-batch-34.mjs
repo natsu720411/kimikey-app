@@ -39,3 +39,13 @@ const files=fs.readdirSync(path.join(dist,'assets')).filter(n=>n.endsWith('.js')
 const compiled=files.map(n=>read('assets/'+n)).join('\n')
 for(const s of [batch[0],batch[Math.floor(batch.length/2)],batch.at(-1)]) if(!compiled.includes(s.title))throw Error('Missing new range in client bundle: '+s.title)
 console.log('New vocal range batch 34 validated: '+batch.length+' sourced ranges, '+Math.ceil(batch.length/100)+' SEO hubs and sitemap/canonicals')
+
+const flower=read('songs/song-446/index.html')
+const expected='花占い（Vaundy）の音域はmid1F〜hiD｜原キーとキー変更の目安｜キミキー'
+for(const fragment of ['<title>'+expected+'</title>','property="og:title" content="'+expected+'"','id="flower-fit"','mid1D#〜hiC','mid1E〜hiC#','href="/#familiar"']){
+ if(!flower.includes(fragment))throw Error('Final flower page missing '+fragment)
+}
+if(flower.split('id="flower-fit"').length!==2)throw Error('Duplicate flower guide')
+const popular=read('popular/index.html')
+if(!popular.includes('id="recent-range-picks"')||!popular.includes('最近音域を確認した曲'))throw Error('Missing popular song discovery')
+console.log('Final SEO checks passed for flower-fit and recent-range-picks')

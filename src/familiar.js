@@ -39,7 +39,7 @@ export function mount(root,songs,refresh,openSong,track){
   return s
  }
  const app=el(root,'div',undefined,'ff')
- el(app,'style','#familiar .ff{display:grid;gap:12px;min-width:0;overflow-wrap:anywhere;text-align:left}#familiar .ff>*{min-width:0;margin:0}#familiar .ff article{padding:14px;background:#f3f6ff;color:#1a294d;border-radius:16px;margin:8px 0}#familiar .ff :is(input:not([type=checkbox]),select,button){min-height:44px;max-width:100%;box-sizing:border-box;border:1px solid #bdc8ea;border-radius:12px;padding:8px;font:inherit;background:white;color:#244698;white-space:normal;margin:3px}#familiar .ff button{cursor:pointer}#familiar .ff .primary{background:#3449bb;color:white}#familiar .ff meter{width:100%;display:block}#familiar .ff label{display:inline-block}#familiar .ff p{line-height:1.6;margin:6px 0}')
+ el(app,'style','#familiar .ff{display:grid;gap:12px;min-width:0;overflow-wrap:anywhere;text-align:left}#familiar .ff>*{min-width:0;margin:0}#familiar .ff article{padding:14px;background:#f3f6ff;color:#1a294d;border-radius:16px;margin:8px 0}#familiar .ff :is(input:not([type=checkbox]),select,button){min-height:44px;max-width:100%;box-sizing:border-box;border:1px solid #bdc8ea;border-radius:12px;padding:8px;font:inherit;background:white;color:#244698;white-space:normal;margin:3px}#familiar .ff button{cursor:pointer}#familiar .ff .primary{background:#3449bb;color:white}#familiar .ff meter{width:100%;display:block}#familiar .ff label{display:inline-block}#familiar .ff p{line-height:1.6;margin:6px 0}@media(max-width:600px){#familiar .ff input[type=search],#familiar .ff button{width:100%;margin:4px 0;font-size:16px}#familiar .ff label{display:flex;gap:8px;align-items:center;min-height:44px}#familiar .ff select{flex:1;min-width:0;font-size:16px}#familiar .ff input[type=checkbox]{width:20px;height:20px}}')
  el(app,'p','いつものキーで最後まで歌えた曲を選びます。音域確認済みの曲が対象です。')
  const input=el(app,'input');input.type='search';input.placeholder='曲名・歌手名を入力';input.setAttribute('aria-label','普段歌う曲を検索')
  const matches=el(app,'div'),chosen=el(app,'strong','曲を選んでください')
@@ -82,8 +82,9 @@ export function mount(root,songs,refresh,openSong,track){
  }
  const original=check('原キーのみ'),both=check('友達と同じキーで歌う'),hide=check('評価済みを除く',true)
  const out=el(app,'div')
+ const announcement=el(app,'span');announcement.role='status';announcement.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden'
  function render(){
-  entries.replaceChildren();out.replaceChildren();msg.textContent=''
+  entries.replaceChildren();out.replaceChildren();msg.textContent='';announcement.textContent=''
   for(const [person,map] of Object.entries(people)){
    for(const [k,e] of map){
     const line=el(entries,'article',(person==='me'?'自分':'友達')+'・'+label(e.song)+' ／ '+sign(e.keyShift)+'・'+e.status)
@@ -108,6 +109,7 @@ export function mount(root,songs,refresh,openSong,track){
   }).filter(f=>!f.miss||!original.checked&&!both.checked).sort((x,y)=>y.score-x.score||x.miss-y.miss)
   const artists=new Map()
   for(const f of list)if(!f.high&&!f.low&&!f.risk)artists.set(f.song.artist,(artists.get(f.song.artist)||0)+1)
+  announcement.textContent='診断結果 '+note(lo)+'から'+note(hi)+'、候補'+list.length+'曲'
   el(out,'strong','原キーで範囲内 '+list.filter(f=>!f.high&&!f.low).length+'曲')
   if(artists.size)el(out,'p','原キー候補が多い歌手（要注意曲を除く） '+[...artists].sort((a,b)=>b[1]-a[1]).slice(0,5).map(([name,n])=>name+' '+n+'曲').join(' ／ '))
   el(out,'p','相性は100点からキー変更1半音で3点、変更後の範囲外1半音で10点、苦手な高さ・低さで15点を引いた目安です。')
