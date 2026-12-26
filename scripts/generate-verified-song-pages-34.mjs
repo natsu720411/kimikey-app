@@ -18,7 +18,7 @@ const slug=s=>{
  return ascii?ascii+'-'+s.id:'song-'+s.id
 }
 const hubNumber=i=>40+Math.floor(i/100)
-if(!batch.length||batch.length>2500)throw Error('Unexpected batch-33 length: '+batch.length)
+if(!batch.length||batch.length>2500)throw Error('Unexpected batch-34 length: '+batch.length)
 if(new Set(batch.map(key)).size!==batch.length)throw Error('Duplicate new song sources')
 const verified=batch.map(s=>{
  const original=known.get(key(s))
@@ -28,7 +28,7 @@ const verified=batch.map(s=>{
    throw Error('Unverified or mismatched imported song: '+key(s))
  return {...original,rangeSource:s.rangeSource,slug:slug(original)}
 })
-const css='*{box-sizing:border-box}body{margin:0;background:#f6f8fc;color:#253247;font:16px/1.8 system-ui,-apple-system,sans-serif}.wrap{max-width:980px;margin:24px auto;padding:0 14px 65px}.card{background:white;border-radius:18px;padding:clamp(18px,4vw,30px)}a{color:#245da4}h1{font-size:clamp(24px,4.5vw,33px);line-height:1.45}.range{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0}.range div{flex:1;min-width:185px;border:1px solid #dce7f5;background:#f5f9ff;border-radius:13px;padding:15px}.range strong{display:block;font-size:28px;color:#1d548d}.note{font-size:13px;color:#53647b}.btn{display:inline-block;margin:6px 8px 6px 0;padding:10px 13px;background:#eaf2fc;border-radius:10px;min-height:44px;text-decoration:none;font-weight:700}.songs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.song{display:block;padding:11px;border:1px solid #dfe8f5;border-radius:12px;text-decoration:none;color:inherit}.song strong{display:block;overflow-wrap:anywhere}.song small{color:#526988}@media(max-width:650px){.songs{grid-template-columns:1fr}}'
+const css='main{overflow-wrap:anywhere}summary{cursor:pointer;padding:12px 0;font-weight:bold;color:#245da4}table{width:100%;border-collapse:collapse;text-align:center}td,th{padding:6px 2px;border-bottom:1px solid #dce7f5}thead,tr.original{background:#eaf2fc}*{box-sizing:border-box}body{margin:0;background:#f6f8fc;color:#253247;font:16px/1.8 system-ui,-apple-system,sans-serif}.wrap{max-width:980px;margin:24px auto;padding:0 14px 65px}.card{background:white;border-radius:18px;padding:clamp(18px,4vw,30px)}a{color:#245da4}h1{font-size:clamp(24px,4.5vw,33px);line-height:1.45}.range{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0}.range div{flex:1;min-width:185px;border:1px solid #dce7f5;background:#f5f9ff;border-radius:13px;padding:15px}.range strong{display:block;font-size:28px;color:#1d548d}.note{font-size:13px;color:#53647b}.btn{display:inline-block;margin:6px 8px 6px 0;padding:10px 13px;background:#eaf2fc;border-radius:10px;min-height:44px;text-decoration:none;font-weight:700}.songs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.song{display:block;padding:11px;border:1px solid #dfe8f5;border-radius:12px;text-decoration:none;color:inherit}.song strong{display:block;overflow-wrap:anywhere}.song small{color:#526988}@media(max-width:650px){.songs{grid-template-columns:1fr}}'
 let sitemap=fs.readFileSync(path.join(pub,'sitemap.xml'),'utf8')
 const urls=[]
 function savePage(rel,html){
@@ -39,11 +39,19 @@ function savePage(rel,html){
  if(!sitemap.includes('<loc>'+url+'</loc>'))urls.push(url)
 }
 const link=s=>'<a class="song" href="/songs/'+s.slug+'/">'+escape(s.artist)+' ｜ '+escape(s.title)+' <small>'+s.lowLabel+'〜'+s.highLabel+'</small></a>'
+function keyTable(song){
+ const rows=Array.from({length:13},(_,i)=>{
+  const shift=i-6
+  const label=shift===0?'原曲':shift>0?'+'+shift:String(shift)
+  return '<tr'+(shift===0?' class="original"':'')+'><th scope="row">'+label+'</th><td>'+midiLabel(song.minMidi+shift)+'</td><td>'+midiLabel(song.maxMidi+shift)+'</td></tr>'
+ })
+ return '<details><summary>キー別の最低音・最高音を見る（−6〜＋6）</summary><table><caption>原曲から半音ずつ移調した音域</caption><thead><tr><th>キー</th><th>最低音</th><th>最高音</th></tr></thead><tbody>'+rows.join('')+'</tbody></table></details>'
+}
 function nearby(song){
  const peers=verified.filter(s=>s!==song&&Math.abs(s.minMidi-song.minMidi)<=2&&Math.abs(s.maxMidi-song.maxMidi)<=2)
  const distance=s=>Math.abs(s.minMidi-song.minMidi)+Math.abs(s.maxMidi-song.maxMidi)
  const list=peers.sort((a,b)=>distance(a)-distance(b)).slice(0,4)
- return '<section><h2>キーを変えると？</h2><p>−2なら '+midiLabel(song.minMidi-2)+'〜'+midiLabel(song.maxMidi-2)+'、＋2なら '+midiLabel(song.minMidi+2)+'〜'+midiLabel(song.maxMidi+2)+'。低い音も一緒に動きます。</p>'+
+ return '<section><h2>キーを変えると？</h2><p>−2なら '+midiLabel(song.minMidi-2)+'〜'+midiLabel(song.maxMidi-2)+'、＋2なら '+midiLabel(song.minMidi+2)+'〜'+midiLabel(song.maxMidi+2)+'。低い音も一緒に動きます。</p>'+keyTable(song)+
  (list.length?'<h2>最低音・最高音がともに2半音以内の曲</h2><div class="songs">'+list.map(link).join('')+'</div>':'')+
  '<p><a href="/range-shortlist/">最高音別・歌手別に探す</a> ／ <a href="/#familiar">歌えた曲から診断</a></p>'+
  (song.reviewDate?'<p>出典照合日 '+song.reviewDate+'</p>':'')+
@@ -52,7 +60,9 @@ function nearby(song){
 function page(song,index){
  const url=SITE+'/songs/'+song.slug+'/'
  const title=song.title+'（'+song.artist+'）の音域｜最低音'+song.lowLabel+'・最高音'+song.highLabel+'・カラオケキー｜キミキー'
- const desc=song.artist+'「'+song.title+'」の音域の目安は最低音'+song.lowLabel+'、最高音'+song.highLabel+'。参照元を確認してキー診断に利用できます。'
+ const desc=song.artist+'「'+song.title+'」の音域の目安は最低音'+song.lowLabel+'、最高音'+song.highLabel+'。'+
+  (song.chestHighLabel&&song.falsettoHighLabel?'地声最高音は'+song.chestHighLabel+'、裏声最高音は'+song.falsettoHighLabel+'。':'')+
+  'キーを2つ下げると'+midiLabel(song.minMidi-2)+'〜'+midiLabel(song.maxMidi-2)+'。−6〜＋6の早見表で歌いやすいキーを探せます。'
  const hub=hubNumber(index)
  const r=registerDetails(song)
  const registerBlock='<section><h2>地声・裏声の音域</h2><p>地声最低音：'+escape(r?.chestLowLabel??'未確認')+' ／ 地声最高音：'+escape(r?.chestHighLabel??'未確認')+' ／ 裏声最高音：'+escape(r?.falsettoHighLabel??'未確認')+'</p><p class="note">未確認は、音が存在しないという意味ではありません。'+(allowedProvider(song)?' 提供元：'+escape(song.rangeProvider):'')+'</p></section>'

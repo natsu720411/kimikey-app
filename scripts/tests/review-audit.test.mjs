@@ -38,3 +38,16 @@ test('reviewed songs use the exact catalog version and only documented registers
  assert.equal(find('あかときリロード').falsettoHighLabel,'hiD')
  assert.equal(find('切望').lowLabel,'lowG#')
 })
+
+import {decemberRanges} from '../../src/reviewed-dec.js'
+test('December additions preserve song identity and separate chest and falsetto peaks',()=>{
+ const bySong=new Map(SONGS.map(s=>[JSON.stringify([s.artist,s.title]),s]))
+ assert.equal(decemberRanges.length,147)
+ for(const r of decemberRanges){
+  const s=bySong.get(JSON.stringify([r.artist,r.title]))
+  assert.equal(s.rangeSource,r.rangeSource)
+  assert.equal(s.minMidi,noteMidi(r.chestLowLabel))
+  assert.equal(s.maxMidi,Math.max(noteMidi(r.chestHighLabel),noteMidi(r.falsettoHighLabel)??0))
+  assert.match(r.rangeSource,/^https:\/\/w\.atwiki\.jp\/saikouon_dokoda\/pages\/\d+\.html$/)
+ }
+})

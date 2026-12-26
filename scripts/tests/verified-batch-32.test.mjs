@@ -19,7 +19,10 @@ test('48 individual source-attributed entries and no fabricated ranges',()=>{
  assert.equal(VERIFIED_RANGE_ALL.length,2500+VERIFIED_RANGE_BATCH_34.length)
  assert.equal(new Set(VERIFIED_RANGE_ALL.map(key)).size,2500+VERIFIED_RANGE_BATCH_34.length)
  for(const r of newest){
-  assert.ok(sources.has(r.rangeSource),'source missing: '+key(r))
+  if(r.artist==='MISIA'&&r.title==='眠れぬ夜は君のせい'){
+   assert.equal(r.rangeSource,'https://w.atwiki.jp/saikouon_dokoda/pages/280.html')
+   assert.deepEqual([r.lowLabel,r.chestHighLabel,r.falsettoHighLabel,r.highLabel],['mid1G#','hiB','hiE','hiE'])
+  }else assert.ok(sources.has(r.rangeSource),'source missing: '+key(r))
   assert.match(r.lowLabel,/^(low|mid1|mid2|hi|hihi)[A-G]#?$/)
   assert.match(r.highLabel,/^(low|mid1|mid2|hi|hihi)[A-G]#?$/)
   assert.equal(r.rangeVerified,true)

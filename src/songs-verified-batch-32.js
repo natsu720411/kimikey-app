@@ -326,9 +326,13 @@ export const VERIFIED_RANGE_BATCH_32 = [
     "artist": "MISIA",
     "title": "眠れぬ夜は君のせい",
     "lowLabel": "mid1G#",
-    "highLabel": "hiB",
+    "highLabel": "hiE",
+    "chestLowLabel": "mid1G#",
+    "chestHighLabel": "hiB",
+    "falsettoHighLabel": "hiE",
+    "reviewDate": "2026-12-27",
     "rangeVerified": true,
-    "rangeSource": "https://kkti.app/key/articles/woman-low-voice-songs"
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/280.html"
   },
   {
     "artist": "あいみょん",
