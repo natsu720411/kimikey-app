@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T10:55:22.852Z",
+  "updatedAt": "2026-12-26T10:27:42.437Z",
   "sources": [
     "DAM",
     "JOYSOUND"
@@ -56,16 +56,16 @@
       "title": "Yes! 東京",
       "artist": "EBiDAN (恵比寿学園男子部)",
       "damRank": 16,
-      "joysoundRank": 4,
-      "score": 182,
+      "joysoundRank": 5,
+      "score": 181,
       "songUrl": "/songs/yes-920/"
     },
     {
       "title": "白い恋人達",
       "artist": "桑田佳祐",
       "damRank": 30,
-      "joysoundRank": 5,
-      "score": 167,
+      "joysoundRank": 4,
+      "score": 168,
       "songUrl": "/songs/song-11492/"
     },
     {
