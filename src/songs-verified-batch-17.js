@@ -75,7 +75,7 @@ export const VERIFIED_RANGE_BATCH_17 = [
 
   ...rows("Da-iCE", [
     ["DREAMIN’ ON", "mid1F", "hiD", "https://keytube.net/song/detail/33386"],
-    ["BACK TO BACK", "mid1F#", "hiC", "https://keytube.net/song/detail/9888"],
+    ["BACK TO BACK", "mid1G", "hiC", "https://keytube.net/song/detail/9888"],
     ["Kartell", "mid1G", "hiD#", "https://keytube.net/song/detail/57665"],
     ["FAKE ME FAKE ME OUT", "mid1D", "hiD", "https://w.atwiki.jp/saikouon_dokoda/pages/1250.html"],
     ["ダンデライオン", "mid1E", "hiD#", "https://keytube.net/song/detail/116391"],

@@ -115,7 +115,7 @@ export const VERIFIED_RANGE_BATCH_16 = [
     ["斜陽", "mid1E", "hiC", "https://utastep.com/songs/shayo-yorushika"],
     ["パレード", "mid2A", "hiD", "https://keytube.net/song/detail/138"],
     ["ノーチラス", "mid1G#", "hiC#", "https://keytube.net/song/detail/142"],
-    ["夜行", "mid2C", "mid2G#", "https://keytube.net/song/detail/19049"],
+    ["夜行", "mid2B", "hiA#", "https://keytube.net/song/detail/19049"],
     ["雨とカプチーノ", "mid1D#", "hiC#", "https://keytube.net/song/detail/141"],
   ]),
 

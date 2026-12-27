@@ -29,7 +29,7 @@ export const VERIFIED_RANGE_BATCH_18 = [
 
   ...rows("YOASOBI", [
     ["祝福", "mid1G", "hiF", "https://keytube.net/song/detail/87453"],
-    ["アンコール", "mid1F#", "hiG", "https://keytube.net/song/detail/45069"],
+    ["アンコール", "mid1F#", "hiF#", "https://keytube.net/song/detail/45069"],
     ["好きだ", "mid1G", "hiF", "https://keytube.net/song/detail/80257"],
     ["ミスター", "mid1F#", "hiE", "https://keytube.net/song/detail/97045"],
     ["アドベンチャー", "mid1G#", "hiF", "https://keytube.net/song/detail/95414"],
@@ -128,7 +128,7 @@ export const VERIFIED_RANGE_BATCH_18 = [
     ["シスター", "mid1D", "hiA", "https://keytube.net/song/detail/637"],
     ["ネオメロドラマティック", "mid1E", "mid2G", "https://keytube.net/song/detail/31152"],
     ["今宵、月が見えずとも", "mid1D", "hiA#", "https://keytube.net/song/detail/640"],
-    ["瞬く星の下で", "mid1F#", "hiA", "https://keytube.net/song/detail/963"],
+    ["瞬く星の下で", "mid1C", "hiA#", "https://keytube.net/song/detail/963"],
   ]),
 
   ...rows("Mr.Children", [

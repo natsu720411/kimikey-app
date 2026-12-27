@@ -68,3 +68,18 @@ test('rechecked peaks preserve chest and falsetto separately',()=>{
  assert.equal(find('槇原敬之','遠く遠く').lowLabel,'mid1D#')
  assert.equal(find('GLAY','春を愛する人').highLabel,'hiA#')
 })
+
+import {fitsRange,filterScript} from '../shortlist-filter.mjs'
+test('shortlist transposes both endpoints, including the exact boundaries',()=>{
+ assert.equal(fitsRange(55,70,53,68,-2),true)
+ assert.equal(fitsRange(55,70,54,68,-2),false)
+ assert.equal(fitsRange(55,70,55,71,2),false)
+ assert.equal(fitsRange(55,70,70,55,0),false)
+ assert.doesNotThrow(()=>new Function(filterScript.replace(/^<script[^>]*>|<\/script>$/g,'')))
+})
+test('confirmed corrections reach the interactive catalog',()=>{
+ for(const [id,low,high] of [[573,'mid1F#','hiF#'],[606,'mid2B','hiA#'],[749,'mid1G','hiC'],[782,'mid1C','hiA#']]){
+  const song=SONGS.find(s=>s.id===id)
+  assert.deepEqual([song.lowLabel,song.highLabel],[low,high])
+ }
+})
