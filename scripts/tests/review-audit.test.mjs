@@ -83,3 +83,15 @@ test('confirmed corrections reach the interactive catalog',()=>{
   assert.deepEqual([song.lowLabel,song.highLabel],[low,high])
  }
 })
+
+import {normalizeQuery} from '../shortlist-filter.mjs'
+test('search ignores width, spaces and case',()=>{
+ assert.equal(normalizeQuery(' ＬｉＳＡ　 Queen '),'lisaqueen')
+ assert.ok(filterScript.includes('normalizeQuery'))
+})
+test('track analysis bounds reach the catalog',()=>{
+ for(const r of trackAnalyses){
+  const s=SONGS.find(s=>s.artist===r.artist&&s.title===r.title)
+  assert.deepEqual([s.minMidi,s.maxMidi,s.rangeSource],[noteMidi(r.lowLabel),noteMidi(r.highLabel),r.rangeSource],r.title)
+ }
+})
