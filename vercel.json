@@ -1,0 +1,74 @@
+{
+  "redirects": [
+    {
+      "source": "/songs/song-197/",
+      "destination": "/songs/song-20197/",
+      "permanent": true
+    },
+    {
+      "source": "/songs/fish-201/",
+      "destination": "/songs/fish-20201/",
+      "permanent": true
+    },
+    {
+      "source": "/songs/song-203/",
+      "destination": "/songs/song-20203/",
+      "permanent": true
+    },
+    {
+      "source": "/songs/song-205/",
+      "destination": "/songs/song-20205/",
+      "permanent": true
+    },
+    {
+      "source": "/songs/song-206/",
+      "destination": "/songs/song-20206/",
+      "permanent": true
+    },
+    {
+      "source": "/songs/song-207/",
+      "destination": "/songs/song-20207/",
+      "permanent": true
+    },
+    {
+      "source": "/songs/song-208/",
+      "destination": "/songs/song-20208/",
+      "permanent": true
+    },
+    {
+      "source": "/songs/song-210/",
+      "destination": "/songs/song-20210/",
+      "permanent": true
+    },
+    {
+      "source": "/songs/song-213/",
+      "destination": "/songs/song-20213/",
+      "permanent": true
+    },
+    {
+      "source": "/songs/3-9-214/",
+      "destination": "/songs/3-9-20214/",
+      "permanent": true
+    },
+    {
+      "source": "/songs/song-217/",
+      "destination": "/songs/song-20217/",
+      "permanent": true
+    },
+    {
+      "source": "/songs/song-218/",
+      "destination": "/songs/song-20218/",
+      "permanent": true
+    },
+    {
+      "source": "/songs/song-221/",
+      "destination": "/songs/song-20221/",
+      "permanent": true
+    },
+    {
+      "source": "/songs/song-222/",
+      "destination": "/songs/song-20222/",
+      "permanent": true
+    }
+  ]
+}

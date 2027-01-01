@@ -99,7 +99,7 @@ export const VERIFIED_RANGE_100_3 = [
     ['view', 'mid1F', 'hiA', 'https://keytube.net/song/detail/156'],
   ]),
   ...rows('秦 基博', [
-    ['ひまわりの約束', 'mid1D#', 'hiA#', 'https://keytube.net/song/detail/14529'],
+    ['ひまわりの約束', 'mid1F', 'hiA#', 'https://keytube.net/song/detail/14529'],
     ['鱗', 'mid1D', 'hiB', 'https://keytube.net/song/detail/14322'],
     ['アイ', 'mid1D', 'hiA', 'https://keytube.net/song/detail/14796'],
     ['朝が来る前に', 'mid1C', 'hiC', 'https://keytube.net/song/detail/2624'],

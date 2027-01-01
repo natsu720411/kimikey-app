@@ -134,3 +134,34 @@ test('search handles reversed words, Enter and transposition at both ends',()=>{
  assert.equal(group.open,false)
  assert.ok(links.every(x=>!x.hidden))
 })
+
+import {nearestKey} from '../shortlist-filter.mjs'
+import {confirmedTracks} from '../../src/track-ranges-20270101.js'
+import audit from '../range-audit-20270101.json' with {type:'json'}
+test('automatic key is the smallest playable shift, or null when impossible',()=>{
+ for(let floor=40;floor<=64;floor++)for(let ceiling=56;ceiling<=80;ceiling++){
+  const keys=Array.from({length:13},(_,i)=>i-6).filter(k=>fitsRange(50,68,floor,ceiling,k))
+  assert.equal(nearestKey(50,68,floor,ceiling),keys.sort((a,b)=>Math.abs(a)-Math.abs(b))[0]??null)
+ }
+})
+test('track additions and all corrected pitches reach the catalog',()=>{
+ assert.equal(confirmedTracks.length,audit.added)
+ assert.equal(new Set(confirmedTracks.map(r=>r.rangeSource)).size,confirmedTracks.length)
+ const bySource=new Map(SONGS.filter(s=>s.rangeVerified).map(s=>[s.rangeSource,s]))
+ for(const {artist,title,rangeSource,lowLabel,highLabel} of confirmedTracks){
+  const s=bySource.get(rangeSource)
+  assert.deepEqual([s.artist,s.title,s.minMidi,s.maxMidi],[artist,title,noteMidi(lowLabel),noteMidi(highLabel)])
+  assert.ok(!s.chestHighLabel&&!s.falsettoHighLabel)
+ }
+ for(const [artist,title,,,url,low,high] of audit.corrections){
+  const s=bySource.get(url)
+  assert.deepEqual([s.artist,s.title,s.lowLabel,s.highLabel],[artist,title,low,high])
+ }
+})
+
+test('song links resolve to a unique release across the entire catalog',()=>{
+ assert.equal(new Set(SONGS.map(s=>s.id)).size,SONGS.length)
+ for(const [id,title] of [[193,'ライアーダンサー'],[20193,'青い春'],[199,'はなびら'],[20199,'タペストリー'],[211,'元気を出して']]){
+  assert.equal(SONGS.find(s=>s.id===id)?.title,title)
+ }
+})

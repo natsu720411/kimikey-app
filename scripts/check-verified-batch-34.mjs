@@ -12,7 +12,7 @@ const slug=s=>{
  const ascii=String(s.title).normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')
  return ascii?ascii+'-'+s.id:'song-'+s.id
 }
-if(batch.length<1||batch.length>2500)throw Error('Invalid batch 34 length')
+if(batch.length<1||batch.length>SONGS.length-2500)throw Error('Invalid batch 34 length')
 for(let i=0;i<batch.length;i++){
  const b=batch[i],s=lookup.get(b.artist+'\u0000'+b.title)
  if(!s)throw Error('New vocal range absent from catalog: '+b.title)

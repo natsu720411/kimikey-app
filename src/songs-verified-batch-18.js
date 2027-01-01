@@ -95,7 +95,7 @@ export const VERIFIED_RANGE_BATCH_18 = [
     ["新世界", "mid1C", "hiC", "https://keytube.net/song/detail/76388"],
     ["記念撮影", "mid1C#", "mid2F#", "https://vocal-range.com/archives/16475486.html"],
     ["才悩人応援歌", "mid1C", "hiA", "https://keytube.net/song/detail/16501"],
-    ["sailing day", "lowG#", "mid2G#", "https://keytube.net/song/detail/610"],
+    ["sailing day", "mid1D", "mid2G#", "https://keytube.net/song/detail/610"],
   ]),
 
   ...rows("ONE OK ROCK", [

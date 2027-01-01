@@ -20,7 +20,7 @@ export const VERIFIED_RANGE_BATCH_19 = [
     ["みなと", "mid1G#", "hiA", "https://keytube.net/song/detail/329"],
     ["運命の人", "mid1F#", "hiB", "https://keytube.net/song/detail/309"],
     ["正夢", "mid1E", "hiA", "https://keytube.net/song/detail/296"],
-    ["愛のことば", "mid1D", "hiA#", "https://keytube.net/song/detail/289"],
+    ["愛のことば", "mid1D", "hiC", "https://keytube.net/song/detail/289"],
   ]),
 
   ...rows("B'z", [

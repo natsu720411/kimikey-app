@@ -3415,6 +3415,38 @@ const RECENT_VERIFIED_RANGE_MAP =
     ])
   )
 
+// Keep the existing owner of each shared detail URL. Split only the other recording.
+const splitSongIds = new Map([
+  ["back number\u0000青い春", 20193],
+  ["back number\u0000思い出せなくなるその日まで", 20194],
+  ["back number\u0000恋", 20195],
+  ["back number\u0000繋いだ手から", 20196],
+  ["back number\u0000日曜日", 20197],
+  ["back number\u0000花束", 20198],
+  ["Snow Man\u0000タペストリー", 20199],
+  ["back number\u0000fish", 20201],
+  ["back number\u0000わたがし", 20202],
+  ["Kiroro\u0000長い間", 20203],
+  ["Kiroro\u0000未来へ", 20204],
+  ["レミオロメン\u0000アイランド", 20205],
+  ["レミオロメン\u0000蒼の世界", 20206],
+  ["レミオロメン\u0000アカシア", 20207],
+  ["レミオロメン\u0000茜空", 20208],
+  ["ゆず\u0000ヒカレ", 20209],
+  ["ゆず\u0000表裏一体", 20210],
+  ["小田和正\u0000ラブ・ストーリーは突然に", 20211],
+  ["GReeeeN\u0000愛唄", 20212],
+  ["GReeeeN\u0000歩み", 20213],
+  ["レミオロメン\u00003月9日", 20214],
+  ["レミオロメン\u0000粉雪", 20215],
+  ["MONGOL800\u0000あなたに", 20217],
+  ["GReeeeN\u0000キセキ", 20218],
+  ["GReeeeN\u0000遥か", 20219],
+  ["ゆず\u0000夏色", 20220],
+  ["ゆず\u0000栄光の架橋", 20221],
+  ["コブクロ\u0000蕾", 20222],
+])
+
 export const SONGS =
   ALL_RAW_SONGS.map(
     (song, index) => {
@@ -3444,11 +3476,8 @@ export const SONGS =
           : null
 
       return {
-        id:
-          song.id ??
-          index + 1,
-
         ...resolvedSong,
+        id: splitSongIds.get(song.artist + "\u0000" + song.title) ?? song.id ?? index + 1,
 
         minMidi,
         maxMidi,

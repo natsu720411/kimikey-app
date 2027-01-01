@@ -54,7 +54,7 @@ export const VERIFIED_RANGE_BATCH_29 = [
     "artist": "コレサワ",
     "title": "にゃんにゃんにゃん",
     "lowLabel": "mid1G",
-    "highLabel": "hiD#",
+    "highLabel": "hiC",
     "rangeSource": "https://keytube.net/song/detail/107287",
     "rangeVerified": true
   },

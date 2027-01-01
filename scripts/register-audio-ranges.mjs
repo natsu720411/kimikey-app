@@ -24,7 +24,7 @@ for(const row of manifest){try{
  accepted.push(approved);existing.add(key(approved));
  }catch(e){rejected.push({artist:row?.artist||'',title:row?.title||'',reason:String(e.message||e)});}
 }
-if(VERIFIED_RANGE_BATCH_34.length+accepted.length>2500)throw Error('batch capacity exceeded');
+if(VERIFIED_RANGE_ALL.length+accepted.length>SONGS.length)throw Error('batch capacity exceeded');
 await fs.writeFile(outPath,JSON.stringify({mode:mode?'apply-requested':'dry-run',accepted,rejected},null,2)+'\n',{flag:'wx'});
 if(mode==='--apply'){
  if(rejected.length||!accepted.length)throw Error('Apply refused: all rows must pass and at least one accepted');

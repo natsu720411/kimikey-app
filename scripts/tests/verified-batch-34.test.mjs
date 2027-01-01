@@ -12,7 +12,7 @@ const midi=s=>{const m=String(s).match(/^(low|mid1|mid2|hi|hihi)([A-G]#?)$/);ret
 test('new sourced ranges are exact song matches, without duplicate or invented pitches',()=>{
  assert.equal(SONGS.length,7000)
  assert.equal(new Set(SONGS.map(key)).size,7000)
- assert.ok(added.length>0 && added.length<=2500)
+ assert.ok(added.length>0 && added.length<=SONGS.length-2500)
  assert.equal(VERIFIED_RANGE_ALL.length,2500+added.length)
  assert.equal(new Set(VERIFIED_RANGE_ALL.map(key)).size,VERIFIED_RANGE_ALL.length)
  const baseline=new Set(VERIFIED_RANGE_ALL.slice(0,2500).map(key))

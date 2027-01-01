@@ -115,27 +115,30 @@ const verifiedSongs = VERIFIED_RANGE_ALL.map(verified => {
 const verifiedByKey = new Map(verifiedSongs.map(song => [key(song), song]))
 const verifiedUrlSet = new Set(verifiedSongs.map(song => `${SITE}${song.href}`))
 
-// 1) Every verified song gets six nearby-range recommendations.
+// A pitch pair shares the same ordering. Keep a seventh result to exclude the song itself.
+const nearestByRange = new Map()
+const compareTitle = new Intl.Collator('ja').compare
+function nearestSongs(song) {
+  const pair = song.lowMidi + ':' + song.highMidi
+  if (!nearestByRange.has(pair)) {
+    const scored = verifiedSongs.map(candidate => {
+      const high = Math.abs(candidate.highMidi - song.highMidi)
+      return {candidate, high, distance: high * 2 + Math.abs(candidate.lowMidi - song.lowMidi)}
+    })
+    scored.sort((a, b) => a.distance - b.distance || a.high - b.high ||
+      compareTitle(a.candidate.title, b.candidate.title))
+    nearestByRange.set(pair, scored.slice(0, 7).map(item => item.candidate))
+  }
+  return nearestByRange.get(pair).filter(candidate => candidate !== song).slice(0, 6)
+}
+
 for (const song of verifiedSongs) {
   const filePath = path.join(songsDir, song.slug, 'index.html')
   if (!fs.existsSync(filePath)) {
     throw new Error(`Verified SEO page missing: ${song.artist} / ${song.title} -> ${song.slug}`)
   }
 
-  const recommendations = verifiedSongs
-    .filter(candidate => key(candidate) !== key(song))
-    .map(candidate => ({
-      ...candidate,
-      distance:
-        Math.abs(candidate.highMidi - song.highMidi) * 2 +
-        Math.abs(candidate.lowMidi - song.lowMidi),
-    }))
-    .sort((a, b) =>
-      a.distance - b.distance ||
-      Math.abs(a.highMidi - song.highMidi) - Math.abs(b.highMidi - song.highMidi) ||
-      a.title.localeCompare(b.title, 'ja')
-    )
-    .slice(0, 6)
+  const recommendations = nearestSongs(song)
 
   const links = recommendations.map(candidate =>
     `<a href="${candidate.href}" style="display:block;padding:12px 14px;border:1px solid #ececf2;border-radius:12px;text-decoration:none;color:inherit"><strong>${escapeHtml(candidate.title)}</strong><br><small>${escapeHtml(candidate.artist)} ・ ${candidate.lowLabel}〜${candidate.highLabel}</small></a>`

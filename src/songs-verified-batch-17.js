@@ -20,7 +20,7 @@ export const VERIFIED_RANGE_BATCH_17 = [
     ["馬と鹿", "mid1C", "hiA#", "https://keytube.net/song/detail/23"],
     ["アイネクライネ", "mid1C#", "mid2G#", "https://keytube.net/song/detail/2605"],
     ["ピースサイン", "mid1D#", "mid2G#", "https://keytube.net/song/detail/15"],
-    ["LOSER", "mid1C#", "hiA#", "https://keytube.net/song/detail/13"],
+    ["LOSER", "mid1D", "hiA#", "https://keytube.net/song/detail/13"],
     ["Flamingo", "mid1A", "hiA", "https://keytube.net/song/detail/20"],
     ["M八七", "mid1C#", "hiB", "https://keytube.net/song/detail/105405"],
     ["地球儀", "mid1C", "hiA#", "https://keytube.net/song/detail/107094"],
@@ -91,7 +91,7 @@ export const VERIFIED_RANGE_BATCH_17 = [
     ["君はロックを聴かない", "mid1E", "hiC#", "https://keytube.net/song/detail/50"],
     ["愛を伝えたいだとか", "mid1F#", "hiC#", "https://keytube.net/song/detail/49"],
     ["ハルノヒ", "mid1G#", "hiC#", "https://keytube.net/song/detail/58"],
-    ["貴方解剖純愛歌〜死ね〜", "mid1G", "hiD", "https://keytube.net/song/detail/2607"],
+    ["貴方解剖純愛歌〜死ね〜", "mid1F#", "hiC", "https://keytube.net/song/detail/2607"],
     ["空の青さを知る人よ", "mid1E", "hiD", "https://keytube.net/song/detail/59"],
     ["さよならの今日に", "mid1G#", "hiC", "https://utastep.com/songs/sayonara-no-kyo-ni"],
     ["会いに行くのに", "mid1F", "hiC#", "https://keytube.net/song/detail/113571"],
@@ -113,7 +113,7 @@ export const VERIFIED_RANGE_BATCH_17 = [
   ]),
 
   ...rows("King Gnu", [
-    ["白日", "mid1A#", "hiF#", "https://keytube.net/song/detail/67"],
+    ["白日", "mid1A#", "hiF", "https://keytube.net/song/detail/67"],
     ["飛行艇", "mid1D", "hiE", "https://keytube.net/song/detail/9780"],
     ["Teenager Forever", "mid1C#", "hiB", "https://keytube.net/song/detail/9778"],
     ["傘", "mid1A#", "hiD", "https://keytube.net/song/detail/9779"],
