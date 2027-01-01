@@ -1,7 +1,14 @@
 import {noteMidi} from './range-registers.js'
 
 // Original reference, artist and title must all match. A dash means no documented falsetto peak.
+const januaryCorrections = [
+  ["RADWIMPS","おしゃかしゃま",344,"mid1F","mid2G#","hiA#"],
+  ["サザンオールスターズ","真夏の果実",203,"mid1A","hiA","hiB"],
+  ["サザンオールスターズ","みんなのうた",203,"mid1G","hiA","hiC"],
+  ["松任谷由実","守ってあげたい",929,"mid1G","hiA","hiC"]
+]
 const changes = [
+  ...januaryCorrections,
   ["RADWIMPS","なんでもないや",344,"mid1C#","hiA#","hiB"],
   ["RADWIMPS","ふたりごと",344,"mid1F","mid2G","hiD"],
   ["サカナクション","怪獣",621,"mid1F#","hiA#","hiB"],
@@ -94,11 +101,11 @@ const changes = [
   ["大黒摩季","ら・ら・ら",169,"mid2C","hiD","hiF"],
   ["松任谷由実","恋人がサンタクロース",929,"mid1E","hiA","hiB"]
 ]
-const bySong=new Map(changes.map(([artist,title,page,lowLabel,chestHighLabel,fal])=>{
+const bySong=new Map(changes.map(([artist,title,page,lowLabel,chestHighLabel,fal],index)=>{
  const falsettoHighLabel=fal==='-'?undefined:fal
  const highLabel=noteMidi(falsettoHighLabel)>noteMidi(chestHighLabel)?falsettoHighLabel:chestHighLabel
  return [JSON.stringify([artist,title,'https://w.atwiki.jp/saikouon_dokoda/pages/'+page+'.html']),{
-  lowLabel,highLabel,chestLowLabel:lowLabel,chestHighLabel,falsettoHighLabel,reviewDate:'2026-12-27'
+  lowLabel,highLabel,chestLowLabel:lowLabel,chestHighLabel,falsettoHighLabel,reviewDate:index<januaryCorrections.length?'2027-01-01':'2026-12-27'
  }]
 }))
 export function applyRecheck(song){

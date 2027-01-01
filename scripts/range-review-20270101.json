@@ -1,0 +1,37 @@
+{
+  "date": "2027-01-01",
+  "priorVerified": 4650,
+  "added": {
+    "trackAnalyses": 110,
+    "rangeTables": 73
+  },
+  "correctedFalsettoPeaks": [
+    "おしゃかしゃま",
+    "真夏の果実",
+    "みんなのうた",
+    "守ってあげたい"
+  ],
+  "reviewScope": {
+    "voiceKeyExactBounds": 1029,
+    "atwikiTitleAndPitchCellsMatched": 1699,
+    "atwikiCaveat": "最低音と登録済み高音の記載を機械照合。裏声・フェイクの区別は全件精査未完了。",
+    "kktiSharedPageMatches": 8
+  },
+  "deferred": [
+    [
+      "SUPER BEAVER",
+      "あなた",
+      "最低音に相違"
+    ],
+    [
+      "SUPER BEAVER",
+      "ひとつ",
+      "最低音に相違"
+    ],
+    [
+      "米津玄師",
+      "地球儀 - Spinning Globe",
+      "既存曲と出典URL重複"
+    ]
+  ]
+}

@@ -95,3 +95,42 @@ test('track analysis bounds reach the catalog',()=>{
   assert.deepEqual([s.minMidi,s.maxMidi,s.rangeSource],[noteMidi(r.lowLabel),noteMidi(r.highLabel),r.rangeSource],r.title)
  }
 })
+
+import {januaryRanges,januaryAnalyses} from '../../src/reviewed-dec.js'
+import {filterHtml} from '../shortlist-filter.mjs'
+test('January additions resolve to the correct song, source and pitch bounds',()=>{
+ const index=new Map(SONGS.map(s=>[JSON.stringify([s.artist,s.title]),s]))
+ for(const r of [...januaryRanges,...januaryAnalyses]){
+  const s=index.get(JSON.stringify([r.artist,r.title]))
+  assert.deepEqual([s.minMidi,s.maxMidi,s.rangeSource],[noteMidi(r.lowLabel),noteMidi(r.highLabel),r.rangeSource],r.title)
+  if(r.chestHighLabel)assert.equal(s.maxMidi,Math.max(noteMidi(r.chestHighLabel),noteMidi(r.falsettoHighLabel)??0))
+  else assert.match(r.rangeSource,/^https:\/\/keytube\.net\/song\/detail\/\d+$/)
+ }
+})
+test('documented falsetto peaks are retained separately from chest peaks',()=>{
+ for(const [artist,title,chest,peak] of [['RADWIMPS','おしゃかしゃま','mid2G#','hiA#'],['サザンオールスターズ','真夏の果実','hiA','hiB'],['サザンオールスターズ','みんなのうた','hiA','hiC'],['松任谷由実','守ってあげたい','hiA','hiC']]){
+  const s=SONGS.find(s=>s.artist===artist&&s.title===title)
+  assert.deepEqual([s.chestHighLabel,s.falsettoHighLabel,s.highLabel],[chest,peak,peak])
+ }
+})
+test('search handles reversed words, Enter and transposition at both ends',()=>{
+ const html=filterHtml([{minMidi:50,maxMidi:70}],String)
+ for(const n of [44,76])assert.ok(html.includes('value="'+n+'" selected'))
+ const events={}, keyword={value:'',addEventListener:(k,f)=>events[k]=f}
+ const form={elements:{keyword,floor:{value:44},ceiling:{value:76},shift:{value:0}},addEventListener:(k,f)=>events[k]=f}
+ const links=['LiSA ｜ QUEEN ','別の歌手 ｜ QUEEN '].map(textContent=>({firstChild:{textContent},dataset:{min:50,max:70}}))
+ const group={dataset:{label:'A'},querySelectorAll:()=>links.filter(x=>!x.hidden),querySelector:()=>({})}
+ const doc={querySelector:k=>k==='#voice-filter'?form:{},querySelectorAll:k=>k.includes('details')?[group]:links}
+ new Function('document',filterScript.replace(/^<script[^>]*>|<\/script>$/g,''))(doc)
+ keyword.value='queen　ＬｉＳＡ'
+ events.input()
+ assert.deepEqual(links.map(x=>x.hidden),[false,true])
+ assert.equal(group.open,true)
+ let stopped=false
+ events.submit({preventDefault(){stopped=true}})
+ assert.ok(stopped)
+ keyword.value=''
+ events.input()
+ assert.equal(group.open,false)
+ assert.ok(links.every(x=>!x.hidden))
+})
