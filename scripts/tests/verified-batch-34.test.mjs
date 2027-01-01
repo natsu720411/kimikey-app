@@ -1,3 +1,4 @@
+import {expandedCatalog} from '../../src/expanded-tracks.js'
 import {reviewedMatch} from '../../src/reviewed-dec.js'
 import {allowedProvider} from '../../src/range-registers.js'
 import test from 'node:test'
@@ -10,8 +11,8 @@ const noteBases={low:33,mid1:45,mid2:57,hi:69,hihi:81}
 const offsets={A:0,'A#':1,B:2,C:3,'C#':4,D:5,'D#':6,E:7,F:8,'F#':9,G:10,'G#':11}
 const midi=s=>{const m=String(s).match(/^(low|mid1|mid2|hi|hihi)([A-G]#?)$/);return m?noteBases[m[1]]+offsets[m[2]]:NaN}
 test('new sourced ranges are exact song matches, without duplicate or invented pitches',()=>{
- assert.equal(SONGS.length,7000)
- assert.equal(new Set(SONGS.map(key)).size,7000)
+ assert.equal(SONGS.length,7000+expandedCatalog.length)
+ assert.equal(new Set(SONGS.map(key)).size,7000+expandedCatalog.length)
  assert.ok(added.length>0 && added.length<=SONGS.length-2500)
  assert.equal(VERIFIED_RANGE_ALL.length,2500+added.length)
  assert.equal(new Set(VERIFIED_RANGE_ALL.map(key)).size,VERIFIED_RANGE_ALL.length)
@@ -36,7 +37,7 @@ test('new sourced ranges are exact song matches, without duplicate or invented p
 test('unconfirmed songs are never counted as verified',()=>{
  const verified=SONGS.filter(s=>s.rangeVerified===true&&Number.isFinite(s.minMidi)&&Number.isFinite(s.maxMidi))
  assert.equal(verified.length,2500+added.length)
- assert.equal(SONGS.filter(s=>s.rangeVerified!==true).length,4500-added.length)
+ assert.equal(SONGS.filter(s=>s.rangeVerified!==true).length,SONGS.length-2500-added.length)
 })
 
 test('individually reviewed December 15 additions keep register facts separate',()=>{

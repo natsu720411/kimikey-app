@@ -2,6 +2,7 @@ import { SONGS as BASE_SONGS } from './songs.js'
 import { CATALOG_ALL_SONGS } from './songs-catalog-all.js'
 import { VERIFIED_RANGE_ALL } from './songs-verified-all.js'
 
+import {voiceEvidence} from './register-evidence.js'
 // Single source of truth for the interactive catalog. Keeps generated SEO IDs stable.
 const idKey = song => song.artist + '\u0000' + song.title
 const verified = new Map(VERIFIED_RANGE_ALL.map(song => [idKey(song), song]))
@@ -39,7 +40,7 @@ export const SONGS = [...all.values()].map(song => {
   const maxMidi = pitchToMidi(fromSource.highLabel)
   if (minMidi > maxMidi) throw new Error('Invalid verified range order for ' + idKey(song))
   return {
-    ...song,...fromSource,minMidi,maxMidi,
+    ...song,...fromSource,...voiceEvidence(fromSource),minMidi,maxMidi,
     lowMidi:minMidi,highMidi:maxMidi,low:minMidi,high:maxMidi,
     sourceType:'出典確認済み音域',catalogOnly:false,
   }

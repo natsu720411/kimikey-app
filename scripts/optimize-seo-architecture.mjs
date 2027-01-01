@@ -5,6 +5,10 @@ import { SONGS as BASE_SONGS } from '../src/songs.js'
 import { CATALOG_ALL_SONGS } from '../src/songs-catalog-all.js'
 import { VERIFIED_RANGE_ALL } from '../src/songs-verified-all.js'
 
+import {SONGS as catalog} from '../src/songs-ui.js'
+const review=JSON.parse(fs.readFileSync(new URL('./register-audit-20270101.json',import.meta.url),'utf8'))
+const pendingReview=new Set(review.pendingIds)
+const detailsById=new Map(catalog.map(song=>[song.id,song]))
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const publicDir = path.join(root, 'public')
 const songsDir = path.join(publicDir, 'songs')
@@ -145,8 +149,13 @@ for (const song of verifiedSongs) {
   ).join('')
 
   const marker = '<!-- similar-range-songs -->'
+  const extraSource=review.alternativeConfirmations[song.id]
+  const reviewNote=pendingReview.has(song.id)
+    ? '<p>この曲は出典を再確認中です。音域は従来の登録値です。録音や歌い方によって異なる場合があります。</p>'
+    : extraSource ? '<p><a rel="nofollow noopener" href="'+escapeHtml(extraSource)+'">最低音・最高音の追加確認先</a></p>' : ''
   const block = `
 ${marker}
+${reviewNote}
 <section>
   <h2>この曲と音域が近い曲</h2>
   <p>${escapeHtml(song.title)}（${escapeHtml(song.artist)}）と最低音・最高音が近い確認済み曲です。歌いやすい曲探しの目安にしてください。</p>
@@ -155,6 +164,16 @@ ${marker}
 </section>`
 
   let html = fs.readFileSync(filePath, 'utf8')
+  const detail=detailsById.get(song.id)
+  if(detail?.chestHighLabel&&!html.includes('id="register-evidence"')){
+    const fields=[['地声最低音',detail.chestLowLabel],['地声最高音',detail.chestHighLabel],
+      ['裏声最高音',detail.falsettoHighLabel],['フェイク最高音',detail.adLibHighLabel]]
+    const labels=fields.map(([name,value])=>name+'：'+escapeHtml(value||'未確認')).join(' ／ ')
+    html=insertBeforeArticleEnd(html,'<!-- register-facts -->',
+     '<!-- register-facts --><section id="register-evidence"><h2>地声・裏声とフェイクの最高音</h2><p>'+labels+
+     '</p><p>未確認は出典で区別できなかった項目です。フェイクは通常の音域とは分けて表示します。</p>'+
+     '<a href="/range-shortlist/#by-high">声域に合う曲を探す</a></section>')
+  }
   html = insertBeforeArticleEnd(html, marker, block)
   fs.writeFileSync(filePath, html, 'utf8')
 }

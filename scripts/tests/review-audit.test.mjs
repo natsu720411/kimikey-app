@@ -165,3 +165,34 @@ test('song links resolve to a unique release across the entire catalog',()=>{
   assert.equal(SONGS.find(s=>s.id===id)?.title,title)
  }
 })
+
+import {expandedCatalog,addedRanges} from '../../src/expanded-tracks.js'
+import review from '../register-audit-20270101.json' with {type:'json'}
+test('new releases append to the old catalog and analyses never imply registers',()=>{
+ assert.equal(expandedCatalog.length,review.newSongs)
+ assert.equal(addedRanges.length,review.newSongs+review.newRangesForCatalog)
+ const byTitle=new Map(SONGS.map(s=>[s.artist+'\0'+s.title,s]))
+ const seen=new Set()
+ for(const r of addedRanges){
+  const s=byTitle.get(r.artist+'\0'+r.title)
+  assert.ok(!seen.has(r.rangeSource))
+  seen.add(r.rangeSource)
+  assert.deepEqual([s.lowLabel,s.highLabel,s.rangeSource],[r.lowLabel,r.highLabel,r.rangeSource])
+  assert.match(s.rangeSource,/^https:\/\/keytube\.net\/song\/detail\/\d+$/)
+  assert.ok(!s.chestHighLabel&&!s.falsettoHighLabel&&!s.adLibHighLabel)
+ }
+})
+test('main peaks exclude ad-libs and synthetic voices have no assigned chest register',()=>{
+ for(const s of SONGS.filter(s=>s.chestHighLabel)){
+  assert.equal(s.maxMidi,Math.max(noteMidi(s.chestHighLabel),noteMidi(s.falsettoHighLabel)??0),s.title)
+  if(s.adLibHighLabel)assert.ok(Number.isFinite(noteMidi(s.adLibHighLabel)))
+ }
+ const find=id=>SONGS.find(s=>s.id===id)
+ assert.equal(find(817).highLabel,'hiD')
+ assert.equal(find(681).highLabel,'hiD#')
+ assert.equal(find(10544).rangeSource,'https://keytube.net/song/detail/178702')
+ assert.equal(find(13119).chestHighLabel,undefined)
+ assert.equal(find(13120).chestHighLabel,undefined)
+ assert.ok(SONGS.some(s=>noteMidi(s.adLibHighLabel)>s.maxMidi))
+ assert.ok(review.pendingIds.every(id=>audit.pendingSongIds.includes(id)))
+})

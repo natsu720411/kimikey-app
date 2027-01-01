@@ -32,11 +32,13 @@ function mount(){
   const min=Number(form.elements.floor.value),max=Number(form.elements.ceiling.value)
   const auto=form.elements.shift.value==='auto'
   const shift=Number(form.elements.shift.value)
+  const register=form.elements.register?.value
   let count=0
   for(const [i,a] of links.entries()){
    const low=+a.dataset.min,high=+a.dataset.max
    const key=auto?nearestKey(low,high,min,max):shift
-   a.hidden=key===null||!query.every(word=>names[i].includes(word))||!fitsRange(low,high,min,max,key)
+   const hidden=key===null||!!(register&&!(register in a.dataset))||!query.every(word=>names[i].includes(word))||!fitsRange(low,high,min,max,key)
+   if(a.hidden!==hidden)a.hidden=hidden
    if(!a.hidden&&notes[i]){
     const text=key?(key>0?'+':'')+key+' → '+label(low+key)+'〜'+label(high+key):'原曲 '+original[i]
     if(notes[i].textContent!==text)notes[i].textContent=text
@@ -64,7 +66,7 @@ export function filterHtml(songs,label){
  const low=Math.min(...songs.map(s=>s.minMidi))-6,high=Math.max(...songs.map(s=>s.maxMidi))+6
  const options=(selected)=>Array.from({length:high-low+1},(_,i)=>'<option value="'+(low+i)+'"'+(low+i===selected?' selected':'')+'>'+label(low+i)+'</option>').join('')
  const shifts=Array.from({length:13},(_,i)=>'<option value="'+(i-6)+'"'+(i===6?' selected':'')+'>'+(i===6?'原曲':i>6?'+'+(i-6):i-6)+'</option>').join('')
- return '<form hidden id="voice-filter"><h3>自分の音域に収まる曲を探す</h3><p>無理なく出せる最低音と最高音を選び、「自動」で曲ごとに原曲に最も近いキー（−6〜＋6）を表示します。曲名と歌手名はスペースで区切れます。検索結果が20曲以内なら最高音別の一覧が開きます。</p>'+
- '<label>曲名・歌手名 <input name="keyword" type="search" enterkeyhint="search" style="width:100%;max-width:100%;font-size:16px;min-height:44px;box-sizing:border-box"></label> <label>最低音 <select name="floor">'+options(low)+'</select></label> <label>最高音 <select name="ceiling">'+options(high)+'</select></label> <label>キー <select name="shift"><option value="auto">自動</option>'+shifts+'</select></label> <button type="reset">条件を戻す</button><p role="status" id="fit-summary"></p></form>'
+ return '<form hidden id="voice-filter"><h3>自分の音域に収まる曲を探す</h3><p>無理なく出せる最低音と最高音を選び、「自動」で曲ごとに原曲に最も近いキー（−6〜＋6）を表示します。曲名と歌手名はスペースで区切れます。「最高音の記載」は出典にその情報がある曲を探す条件です。キー計算には通常の音域を使います。検索結果が20曲以内なら最高音別の一覧が開きます。</p>'+
+ '<label>曲名・歌手名 <input name="keyword" type="search" enterkeyhint="search" style="width:100%;max-width:100%;font-size:16px;min-height:44px;box-sizing:border-box"></label> <label>最低音 <select name="floor">'+options(low)+'</select></label> <label>最高音 <select name="ceiling">'+options(high)+'</select></label> <label>キー <select name="shift"><option value="auto">自動</option>'+shifts+'</select></label> <label>最高音の記載 <select name="register"><option value="">すべて</option><option value="chest">地声あり</option><option value="falsetto">裏声あり</option><option value="adlib">フェイクあり</option></select></label> <button type="reset">条件を戻す</button><p role="status" id="fit-summary"></p></form>'
 }
 export const filterScript='<script type="module">'+normalizeQuery.toString()+'\n'+nearestKey.toString()+'\n'+fitsRange.toString()+'\n('+mount.toString()+')()</script>'

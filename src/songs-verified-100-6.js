@@ -131,7 +131,7 @@ export const VERIFIED_RANGE_100_6 = [
   ...rows("BLACKPINK", "https://keytube.net/", [
     ["DDU-DU DDU-DU", "mid1E", "hiE", "https://keytube.net/song/detail/1026"],
     ["How You Like That", "mid1G", "hiB", "https://keytube.net/song/detail/107325"],
-    ["Pink Venom", "mid1E", "hiB", "https://keytube.net/song/detail/82948"],
+    ["Pink Venom","mid1E","hiB","https://keytube.net/song/detail/178702"],
     ["Shut Down", "mid1F#", "hiA#", "https://keytube.net/song/detail/156469"],
     ["BOOMBAYAH", "mid1F", "hiD#", "https://keytube.net/song/detail/1021"],
     ["WHISTLE", "mid1F#", "hiE", "https://keytube.net/song/detail/1022"],

@@ -9,10 +9,11 @@ import { VERIFIED_RANGE_ALL } from '../src/songs-verified-all.js'
 import { VERIFIED_RANGE_BATCH_34 } from '../src/songs-verified-batch-34.js'
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..')
 const key=s=>s.artist+'\u0000'+s.title
-const target=7000
+import {expandedCatalog} from '../src/expanded-tracks.js'
+const target=7000+expandedCatalog.length
 const exact=new Set(SONGS.map(key))
 const expected=new Set([...BASE,...CATALOG_ALL_SONGS].map(key))
-if(SONGS.length!==target||exact.size!==target||expected.size!==target)throw Error('7,000-song catalog missing: '+SONGS.length+' UI / '+exact.size+' unique / '+expected.size+' source')
+if(SONGS.length!==target||exact.size!==target||expected.size!==target)throw Error('Expanded catalog missing: '+SONGS.length+' UI / '+exact.size+' unique / '+expected.size+' source')
 if(KARAOKE_EXPANSION_SONGS.length<4900)throw Error('Insufficient sourced additions: '+KARAOKE_EXPANSION_SONGS.length)
 if(VERIFIED_RANGE_ALL.length!==2500+VERIFIED_RANGE_BATCH_34.length)throw Error('Existing verified vocal ranges were altered')
 for(const song of KARAOKE_EXPANSION_SONGS){
@@ -27,4 +28,4 @@ const bundle=assets.map(x=>fs.readFileSync(path.join(jsdir,x),'utf8')).join('\n'
 for(const s of [KARAOKE_EXPANSION_SONGS[0],KARAOKE_EXPANSION_SONGS[Math.floor(KARAOKE_EXPANSION_SONGS.length/2)],KARAOKE_EXPANSION_SONGS.at(-1)]){
  if(!bundle.includes(s.title))throw Error('Sourced song absent from production JS: '+s.artist+' / '+s.title)
 }
-console.log('7,000-song search catalog verified: '+SONGS.length+' unique, '+VERIFIED_RANGE_ALL.length+' sourced vocal ranges, '+KARAOKE_EXPANSION_SONGS.length+' new metadata-only entries')
+console.log('Expanded search catalog verified: '+SONGS.length+' unique, '+VERIFIED_RANGE_ALL.length+' sourced vocal ranges, '+KARAOKE_EXPANSION_SONGS.length+' new metadata-only entries')

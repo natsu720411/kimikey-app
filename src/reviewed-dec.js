@@ -582,8 +582,6 @@ export const januaryRanges = [
  ["宇多田ヒカル", "Final Distance", "mid1G", "hiD#", "hiD#", "https://w.atwiki.jp/saikouon_dokoda/pages/159.html"],
  ["宇多田ヒカル", "For you", "mid1F#", "hiE", "hiE", "https://w.atwiki.jp/saikouon_dokoda/pages/159.html"],
  ["福山雅治", "Heaven", "mid1E", "mid2E", null, "https://w.atwiki.jp/saikouon_dokoda/pages/271.html"],
- ["DECO*27", "愛言葉II", "mid1G", "hiD", null, "https://w.atwiki.jp/saikouon_dokoda/pages/472.html"],
- ["DECO*27", "愛言葉IV", "mid1G#", "hiF", null, "https://w.atwiki.jp/saikouon_dokoda/pages/472.html"],
  ["Kis-My-Ft2", "Wanna Beeee!!!", "mid1E", "mid2G#", null, "https://w.atwiki.jp/saikouon_dokoda/pages/1282.html"],
  ["Aぇ! group", "Mrs.Vampire", "mid1A#", "mid2G", null, "https://w.atwiki.jp/saikouon_dokoda/pages/1231.html"],
  ["AKB48", "明日は明日の 君が生まれる", "mid1F#", "hiD", null, "https://w.atwiki.jp/saikouon_dokoda/pages/768.html"],
@@ -774,4 +772,15 @@ export const januaryAnalyses = [
 }))
 reviewed.push(...januaryRanges,...januaryAnalyses)
 import {confirmedTracks} from './track-ranges-20270101.js'
-reviewed.push(...confirmedTracks)
+import {addedRanges} from './expanded-tracks.js'
+reviewed.push(...confirmedTracks,...addedRanges)
+
+// The Vocaloid table reports whole-song bounds, without a human register classification.
+const vocaloidBounds = [
+ ["DECO*27", "愛言葉II", "mid1G", "hiD", null, "https://w.atwiki.jp/saikouon_dokoda/pages/472.html"],
+ ["DECO*27", "愛言葉IV", "mid1G#", "hiF", null, "https://w.atwiki.jp/saikouon_dokoda/pages/472.html"],
+].map(([artist,title,lowLabel,highLabel,,rangeSource])=>({
+ artist,title,lowLabel,highLabel,rangeSource,rangeVerified:true,
+ rangeMethod:'published-vocaloid-range',reviewDate:'2027-01-01'
+}))
+reviewed.splice(reviewed.indexOf(januaryRanges[4]),0,...vocaloidBounds)

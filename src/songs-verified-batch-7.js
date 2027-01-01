@@ -42,10 +42,10 @@ export const VERIFIED_RANGE_BATCH_7 = [
     ['Dynamite', 'mid1F#', 'hiD#'],
     ['Butter', 'mid1E', 'hiC'],
     ['Permission to Dance', 'mid1E', 'hiC#'],
-    ['DNA', 'mid1C#', 'hiC'],
+    ["DNA","lowG#","hiB","https://keytube.net/song/detail/24871"],
     ['Boy With Luv feat. Halsey', 'mid1E', 'hiB'],
-    ['FAKE LOVE', 'mid1D#', 'hiC'],
-    ['MIC Drop', 'mid1A#', 'hiB'],
+    ["FAKE LOVE","mid1D","hiC","https://keytube.net/song/detail/27719"],
+    ["MIC Drop","mid1C","hiA#","https://keytube.net/song/detail/29067"],
   ]),
 
   ...rows('EXILE', 'https://w.atwiki.jp/saikouon_dokoda/pages/163.html', [

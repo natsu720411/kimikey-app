@@ -1,3 +1,4 @@
+import {expandedCatalog} from '../../src/expanded-tracks.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { VERIFIED_RANGE_BATCH_32 as newest } from '../../src/songs-verified-batch-32.js'
@@ -36,7 +37,7 @@ test('48 individual source-attributed entries and no fabricated ranges',()=>{
   assert.ok(Number.isFinite(found.minMidi)&&Number.isFinite(found.maxMidi))
   assert.ok(found.minMidi<=found.maxMidi)
  }
- assert.equal(SONGS.length,7000)
+ assert.equal(SONGS.length,7000+expandedCatalog.length)
 })
 test('known same-title covers never receive another artist’s range',()=>{
  const originals=newest.filter(r=>r.title==='恋')

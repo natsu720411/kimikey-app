@@ -18,7 +18,7 @@ export const VERIFIED_RANGE_100_3 = [
     ['三日月', 'mid2B', 'hiD', 'https://keytube.net/artist/detail/48'],
     ['にじいろ', 'mid1F#', 'hiD', 'https://keytube.net/artist/detail/48'],
     ['I believe', 'mid1G', 'hiD', 'https://keytube.net/artist/detail/48'],
-    ['みんな空の下', 'mid1F#', 'hiF', 'https://keytube.net/artist/detail/48'],
+    ["みんな空の下","mid1E","hiE","https://keytube.net/song/detail/23577"],
     ['おかえり', 'mid1G#', 'hiD', 'https://keytube.net/artist/detail/48'],
     ['夢を味方に', 'mid2A', 'hiD', 'https://keytube.net/artist/detail/48'],
     ['Real voice', 'mid2A', 'hiD', 'https://keytube.net/artist/detail/48'],

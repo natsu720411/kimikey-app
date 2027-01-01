@@ -1,3 +1,4 @@
+import {expandedCatalog} from '../../src/expanded-tracks.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { SONGS } from '../../src/songs-ui.js'
@@ -12,8 +13,8 @@ const midi=label=>{const m=label.match(/^(low|mid1|mid2|hi|hihi)([A-G]#?)$/);ret
 test('2500 sourced ranges are unique and all 603 additions match existing catalog identities',()=>{
  assert.equal(VERIFIED_RANGE_BATCH_33.length,603)
  assert.equal(VERIFIED_RANGE_ALL.length,2500+VERIFIED_RANGE_BATCH_34.length)
- assert.equal(SONGS.length,7000)
- assert.equal(new Set(SONGS.map(key)).size,7000)
+ assert.equal(SONGS.length,7000+expandedCatalog.length)
+ assert.equal(new Set(SONGS.map(key)).size,7000+expandedCatalog.length)
  assert.equal(new Set(VERIFIED_RANGE_ALL.map(key)).size,2500+VERIFIED_RANGE_BATCH_34.length)
  const existing=new Set(VERIFIED_RANGE_ALL.slice(0,1897).map(key))
  const added=new Set()
@@ -41,7 +42,7 @@ test('2500 sourced ranges are unique and all 603 additions match existing catalo
 })
 test('unverified songs remain unverified and do not receive synthetic notes',()=>{
  const unverified=SONGS.filter(s=>s.rangeVerified!==true)
- assert.equal(unverified.length,4500-VERIFIED_RANGE_BATCH_34.length)
+ assert.equal(unverified.length,SONGS.length-2500-VERIFIED_RANGE_BATCH_34.length)
  const newKeys=new Set(VERIFIED_RANGE_BATCH_33.map(key))
  assert.ok(unverified.every(s=>!newKeys.has(key(s))))
 })

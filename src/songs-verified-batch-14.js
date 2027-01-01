@@ -153,9 +153,9 @@ export const VERIFIED_RANGE_BATCH_14 = [
   ]),
 
   ...rows("PUFFY", "https://keytube.net/artist/detail/988", [
-    ["日曜日の娘", "mid1G", "hiC"],
-    ["誰かが", "mid1G#", "hiB"],
-    ["オリエンタル・ダイヤモンド", "mid1F", "hiC"],
+    ["日曜日の娘","mid2A#","hiA#","https://keytube.net/song/detail/7660"],
+    ["誰かが","mid2A","hiA#","https://keytube.net/song/detail/7676"],
+    ["オリエンタル・ダイヤモンド","mid1F","hiB","https://keytube.net/song/detail/7670"],
   ]),
 
   ...rows("竹内まりや", "https://keytube.net/artist/detail/746", [

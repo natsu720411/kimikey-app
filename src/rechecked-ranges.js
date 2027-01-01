@@ -2,6 +2,15 @@ import {noteMidi} from './range-registers.js'
 
 // Original reference, artist and title must all match. A dash means no documented falsetto peak.
 const januaryCorrections = [
+  ["椎名林檎","丸ノ内サディスティック",212,"mid2A#","hiC","hiD#"],
+  ["L'Arc-en-Ciel","HONEY",291,"mid1F","hiA","hiD"],
+  ["L'Arc-en-Ciel","STAY AWAY",291,"lowF#","mid2G#","hiC"],
+  ["L'Arc-en-Ciel","NEO UNIVERSE",291,"mid1D#","hiB","hiF#"],
+  ["L'Arc-en-Ciel","DAYBREAK'S BELL",291,"lowF#","mid2G","hiC"],
+  ["平井堅","哀歌（エレジー）",267,"mid1C","hiA","hiB"],
+  ["槇原敬之","北風〜君にとどきますように〜",277,"mid1E","mid2F#","hiA"],
+  ["森山直太朗","さくら（独唱）",128,"mid1F","mid2F","hiC"],
+
   ["RADWIMPS","おしゃかしゃま",344,"mid1F","mid2G#","hiA#"],
   ["サザンオールスターズ","真夏の果実",203,"mid1A","hiA","hiB"],
   ["サザンオールスターズ","みんなのうた",203,"mid1G","hiA","hiC"],
