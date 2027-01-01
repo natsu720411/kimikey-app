@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T11:23:39.693Z",
+  "updatedAt": "2027-01-01T11:36:46.557Z",
   "sources": [
     "DAM",
     "JOYSOUND"
@@ -23,10 +23,18 @@
     {
       "title": "怪獣の花唄",
       "artist": "Vaundy",
-      "damRank": 2,
+      "damRank": 1,
       "joysoundRank": 4,
-      "score": 196,
+      "score": 197,
       "songUrl": "/songs/song-128/"
+    },
+    {
+      "title": "クリスマスソング",
+      "artist": "back number",
+      "damRank": 1,
+      "joysoundRank": 6,
+      "score": 195,
+      "songUrl": "/songs/song-536/"
     },
     {
       "title": "残酷な天使のテーゼ",
@@ -37,60 +45,52 @@
       "songUrl": "/songs/song-131/"
     },
     {
-      "title": "クリスマスソング",
-      "artist": "back number",
-      "damRank": 4,
-      "joysoundRank": 6,
+      "title": "Yes! 東京",
+      "artist": "EBiDAN (恵比寿学園男子部)",
+      "damRank": 7,
+      "joysoundRank": 3,
       "score": 192,
-      "songUrl": "/songs/song-536/"
+      "songUrl": "/songs/yes-920/"
     },
     {
       "title": "マリーゴールド",
       "artist": "あいみょん",
-      "damRank": 6,
-      "joysoundRank": 7,
-      "score": 189,
+      "damRank": 3,
+      "joysoundRank": 8,
+      "score": 191,
       "songUrl": "/songs/song-130/"
-    },
-    {
-      "title": "水平線",
-      "artist": "back number",
-      "damRank": 7,
-      "joysoundRank": 9,
-      "score": 186,
-      "songUrl": "/songs/song-49/"
-    },
-    {
-      "title": "さよならエレジー",
-      "artist": "菅田将暉",
-      "damRank": 8,
-      "joysoundRank": 10,
-      "score": 184,
-      "songUrl": "/songs/song-134/"
-    },
-    {
-      "title": "Yes! 東京",
-      "artist": "EBiDAN (恵比寿学園男子部)",
-      "damRank": 16,
-      "joysoundRank": 3,
-      "score": 183,
-      "songUrl": "/songs/yes-920/"
     },
     {
       "title": "サウダージ",
       "artist": "ポルノグラフィティ",
-      "damRank": 11,
-      "joysoundRank": 8,
+      "damRank": 12,
+      "joysoundRank": 7,
       "score": 183,
       "songUrl": "/songs/song-132/"
     },
     {
-      "title": "ライラック",
+      "title": "さよならエレジー",
+      "artist": "菅田将暉",
+      "damRank": 11,
+      "joysoundRank": 10,
+      "score": 181,
+      "songUrl": "/songs/song-134/"
+    },
+    {
+      "title": "水平線",
+      "artist": "back number",
+      "damRank": 13,
+      "joysoundRank": 9,
+      "score": 180,
+      "songUrl": "/songs/song-49/"
+    },
+    {
+      "title": "ダーリン",
       "artist": "Mrs. GREEN APPLE",
-      "damRank": 1,
+      "damRank": 3,
       "joysoundRank": null,
-      "score": 100,
-      "songUrl": "/songs/song-32/"
+      "score": 98,
+      "songUrl": "/songs/song-44/"
     }
   ]
 }
