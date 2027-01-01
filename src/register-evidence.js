@@ -1,6 +1,13 @@
 // Per source: artist, URL, then title, chest low, chest high, falsetto high, ad-lib high.
 // An empty cell means unknown. Ad-libs never alter the main vocal range.
 const references = [
+ ["LiSA","https://w.atwiki.jp/saikouon_dokoda/pages/726.html",[["一番の宝物","mid1F","hiD","hiD",""]]],
+ ["ILLIT","https://w.atwiki.jp/saikouon_dokoda/pages/1379.html",[["Magnetic","mid1G#","hiA#","hiF",""]]],
+ ["LE SSERAFIM","https://w.atwiki.jp/kk0201kk0714/pages/4769.html",[["CRAZY","mid1E","hiB","",""]]],
+ ["コブクロ","https://stepupkaraoke.com/song-introduction/kobukuro/akaiito",[["赤い糸","mid1C#","mid2F#","",""]]],
+ ["flumpool","https://w.atwiki.jp/saikouon_dokoda/pages/518.html",[["MW 〜Dear Mr. & Ms. ピカレスク〜","mid1B","hiA","",""]]],
+ ["ILLIT","https://w.atwiki.jp/saikouon_dokoda/pages/1379.html",[["It's Me","mid1G#","hiC#","",""]]],
+
  ["サザンオールスターズ","https://w.atwiki.jp/saikouon_dokoda/pages/203.html",[["LOVE AFFAIR〜秘密のデート〜","mid1A","hiA","hiA",""]]],
  ["サザンオールスターズ","https://w.atwiki.jp/saikouon_dokoda/pages/203.html",[["Love Affair ~秘密のデート~","mid1A","hiA","hiA",""]]],
  ["サザンオールスターズ","https://w.atwiki.jp/saikouon_dokoda/pages/203.html",[["涙の海で抱かれたい ~SEA OF LOVE~","mid1B","hiA","",""]]],
@@ -324,10 +331,87 @@ for(const [artist,url,rows] of references){
   bySong.set(artist+'\0'+title,{url,low,high,falsetto,adLib})
  }
 }
+// Notes documented in comments are examples, not verified maxima.
+const examples = [
+ ["シャイトープ","桃源郷","https://w.atwiki.jp/saikouon_dokoda/pages/1424.html","hiB"],
+ ["wacci","OKワード","https://w.atwiki.jp/saikouon_dokoda/pages/1281.html","mid2G"],
+ ["Superfly","マニフェスト","https://w.atwiki.jp/saikouon_dokoda/pages/658.html","hihiA"],
+ ["THE ORAL CIGARETTES","カンタンナコト feat.SKY-HI","https://w.atwiki.jp/saikouon_dokoda/pages/1063.html","lowF"],
+ ["SUPER BEAVER","約束。","https://w.atwiki.jp/saikouon_dokoda/pages/1057.html","hiA"],
+ ["sumika","オレンジ","https://w.atwiki.jp/saikouon_dokoda/pages/1011.html","hiA"],
+ ["KANA-BOON","革命","https://w.atwiki.jp/saikouon_dokoda/pages/905.html","hiA"],
+ ["DISH//","死んじゃいないよ","https://w.atwiki.jp/saikouon_dokoda/pages/1246.html","hiB"],
+ ["スキマスイッチ","きみがいいなら","https://w.atwiki.jp/saikouon_dokoda/pages/221.html","hiD#"],
+ ["スキマスイッチ","デザイナーズマンション","https://w.atwiki.jp/saikouon_dokoda/pages/221.html","hiC#"],
+ ["スキマスイッチ","メロドラマ","https://w.atwiki.jp/saikouon_dokoda/pages/221.html","hiB"],
+ ["Omoinotake","オーダーメイド","https://w.atwiki.jp/saikouon_dokoda/pages/1258.html","hiC"],
+ ["Omoinotake","ホワイトアウト","https://w.atwiki.jp/saikouon_dokoda/pages/1258.html","hiB"],
+ ["Novelbright","どうして","https://w.atwiki.jp/saikouon_dokoda/pages/1082.html","hiF"],
+ ["ASIAN KUNG-FU GENERATION","アネモネの咲く春に","https://w.atwiki.jp/saikouon_dokoda/pages/148.html","hiB"],
+ ["ASIAN KUNG-FU GENERATION","今を生きて","https://w.atwiki.jp/saikouon_dokoda/pages/148.html","mid2D"],
+ ["ASIAN KUNG-FU GENERATION","絵画教室","https://w.atwiki.jp/saikouon_dokoda/pages/148.html","hiA"],
+ ["ASIAN KUNG-FU GENERATION","海岸通り","https://w.atwiki.jp/saikouon_dokoda/pages/148.html","hiA"],
+ ["ASIAN KUNG-FU GENERATION","鎌倉グッドバイ","https://w.atwiki.jp/saikouon_dokoda/pages/148.html","mid2F#"],
+ ["ASIAN KUNG-FU GENERATION","鵠沼サーフ","https://w.atwiki.jp/saikouon_dokoda/pages/148.html","hiA#"],
+ ["ASIAN KUNG-FU GENERATION","クロックワーク","https://w.atwiki.jp/saikouon_dokoda/pages/148.html","mid2F#"],
+ ["ASIAN KUNG-FU GENERATION","スリープ","https://w.atwiki.jp/saikouon_dokoda/pages/148.html","hiD"],
+ ["ASIAN KUNG-FU GENERATION","出町柳パラレルユニバース","https://w.atwiki.jp/saikouon_dokoda/pages/148.html","mid2G#"],
+ ["ASIAN KUNG-FU GENERATION","バイシクルレース","https://w.atwiki.jp/saikouon_dokoda/pages/148.html","hiD"],
+ ["ASIAN KUNG-FU GENERATION","はじまりの季節","https://w.atwiki.jp/saikouon_dokoda/pages/148.html","hiA"],
+ ["ASIAN KUNG-FU GENERATION","ひかり","https://w.atwiki.jp/saikouon_dokoda/pages/148.html","mid2G"],
+ ["ASIAN KUNG-FU GENERATION","マイワールド","https://w.atwiki.jp/saikouon_dokoda/pages/148.html","mid1F#"],
+ ["ASIAN KUNG-FU GENERATION","ライカ","https://w.atwiki.jp/saikouon_dokoda/pages/148.html","hiC"],
+ ["ASIAN KUNG-FU GENERATION","冷蔵庫のろくでもないジョーク","https://w.atwiki.jp/saikouon_dokoda/pages/148.html","lowE"],
+ ["DREAMS COME TRUE","あなたに会いたくて","https://w.atwiki.jp/saikouon_dokoda/pages/94.html","hiD#"],
+ ["DREAMS COME TRUE","薬指の決心","https://w.atwiki.jp/saikouon_dokoda/pages/94.html","hiD#"],
+ ["DREAMS COME TRUE","さよならを待ってる","https://w.atwiki.jp/saikouon_dokoda/pages/94.html","mid1D"],
+ ["DREAMS COME TRUE","そうだよ","https://w.atwiki.jp/saikouon_dokoda/pages/94.html","hiD"],
+ ["10-FEET","ハローフィクサー","https://w.atwiki.jp/saikouon_dokoda/pages/1357.html","hiA#"],
+ ["東京事変","修羅場","https://w.atwiki.jp/saikouon_dokoda/pages/250.html","hiF"],
+ ["UNISON SQUARE GARDEN","2月、白昼の流れ星と飛行機雲","https://w.atwiki.jp/saikouon_dokoda/pages/577.html","hiC"],
+ ["UNISON SQUARE GARDEN","三日月の夜の真ん中","https://w.atwiki.jp/saikouon_dokoda/pages/577.html","hiD"],
+ ["UNISON SQUARE GARDEN","ライドオンタイム","https://w.atwiki.jp/saikouon_dokoda/pages/577.html","hiB"],
+ ["MISIA","陽のあたる場所","https://w.atwiki.jp/saikouon_dokoda/pages/280.html","hiF"],
+ ["木村カエラ","Butterfly","https://w.atwiki.jp/saikouon_dokoda/pages/181.html","hiC#"],
+ ["ONE OK ROCK","Renegades","https://w.atwiki.jp/saikouon_dokoda/pages/546.html","hiD"],
+ ["スピッツ","ウィリー","https://w.atwiki.jp/saikouon_dokoda/pages/227.html","hiC"],
+ ["サザンオールスターズ","愛する女性とのすれ違い","https://w.atwiki.jp/saikouon_dokoda/pages/203.html","hiB"],
+ ["サザンオールスターズ","愛はスローにちょっとずつ","https://w.atwiki.jp/saikouon_dokoda/pages/203.html","hiA"],
+ ["サザンオールスターズ","朝方ムーンライト","https://w.atwiki.jp/saikouon_dokoda/pages/203.html","hiB"],
+ ["サザンオールスターズ","いとしのエリー","https://w.atwiki.jp/saikouon_dokoda/pages/203.html","hiD"],
+ ["サザンオールスターズ","イヤな事だらけの世の中で","https://w.atwiki.jp/saikouon_dokoda/pages/203.html","hiA"],
+ ["サザンオールスターズ","今宵あなたに","https://w.atwiki.jp/saikouon_dokoda/pages/203.html","mid2G#"],
+ ["サザンオールスターズ","ごめんよ僕が馬鹿だった","https://w.atwiki.jp/saikouon_dokoda/pages/203.html","hiC"],
+ ["サザンオールスターズ","ステレオ太陽族","https://w.atwiki.jp/saikouon_dokoda/pages/203.html","hiA"],
+ ["サザンオールスターズ","青春番外地","https://w.atwiki.jp/saikouon_dokoda/pages/203.html","hiA"],
+ ["サザンオールスターズ","壮年JUMP","https://w.atwiki.jp/saikouon_dokoda/pages/203.html","hiA"],
+ ["サザンオールスターズ","旅姿六人衆","https://w.atwiki.jp/saikouon_dokoda/pages/203.html","hiE"],
+ ["サザンオールスターズ","チャコの海岸物語","https://w.atwiki.jp/saikouon_dokoda/pages/203.html","hiA"],
+ ["サザンオールスターズ","東京VICTORY","https://w.atwiki.jp/saikouon_dokoda/pages/203.html","hiA"],
+ ["サザンオールスターズ","夏をあきらめて","https://w.atwiki.jp/saikouon_dokoda/pages/203.html","hiA"],
+ ["サザンオールスターズ","涙のアベニュー","https://w.atwiki.jp/saikouon_dokoda/pages/203.html","hiB"],
+ ["サザンオールスターズ","フリフリ'65","https://w.atwiki.jp/saikouon_dokoda/pages/203.html","hiE"],
+ ["サザンオールスターズ","慕情","https://w.atwiki.jp/saikouon_dokoda/pages/203.html","hiB"],
+ ["サザンオールスターズ","わすれじのレイド・バック","https://w.atwiki.jp/saikouon_dokoda/pages/203.html","hiD"],
+ ["サザンオールスターズ","我らパープー仲間","https://w.atwiki.jp/saikouon_dokoda/pages/203.html","hiE"],
+ ["宇多田ヒカル","DISTANCE","https://w.atwiki.jp/saikouon_dokoda/pages/159.html","hihiA"],
+ ["サカナクション","サンプル","https://w.atwiki.jp/saikouon_dokoda/pages/621.html","mid2G#"],
+ ["RADWIMPS","俺色スカイ","https://w.atwiki.jp/saikouon_dokoda/pages/344.html","hiG"],
+ ["RADWIMPS","告白","https://w.atwiki.jp/saikouon_dokoda/pages/344.html","hiA"],
+]
+for(const [artist,title,url,note] of examples){
+ const row=bySong.get(artist+'\0'+title)
+ if(row?.url===url&&!row.adLib)row.example=note
+}
 export function voiceEvidence(song){
  const row=bySong.get(song.artist+'\0'+song.title)
+ if(song.rangeSource==='https://voice-key.news/number-i-key/'){
+  if(song.artist==='Number_i'&&song.title==='GOAT'&&song.highLabel==='hiE')return {falsettoHighLabel:'hiE'}
+  if(song.artist==='Number_i'&&song.title==='INZM'&&song.highLabel==='hiG')return {falsettoHighLabel:'hiG'}
+ }
  if(!row||row.url!==song.rangeSource||row.low!==song.lowLabel)return {}
  return {chestLowLabel:row.low,chestHighLabel:row.high,
   ...(row.falsetto?{falsettoHighLabel:row.falsetto}:{}),
+  ...(row.example?{adLibExampleLabel:row.example}:{}),
   ...(row.adLib?{adLibHighLabel:row.adLib}:{})}
 }

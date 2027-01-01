@@ -467,5 +467,6 @@ const track=([artist,title,lowLabel,highLabel,id])=>({
  artist,title,lowLabel,highLabel,rangeVerified:true,reviewDate:'2027-01-01',
  rangeMethod:'published-song-analysis',rangeSource:'https://keytube.net/song/detail/'+id
 })
-export const expandedCatalog=newTitles.map(([artist,title])=>({artist,title,catalogOnly:true,rangeVerified:false}))
+import {newCatalog} from './verified-expansion.js'
+export const expandedCatalog=newTitles.map(([artist,title])=>({artist,title,catalogOnly:true,rangeVerified:false})).concat(newCatalog)
 export const addedRanges=[...existing,...newTitles].map(track)

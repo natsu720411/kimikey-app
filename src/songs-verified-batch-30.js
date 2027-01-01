@@ -28,9 +28,9 @@ export const VERIFIED_RANGE_BATCH_30 = [
   {
     "artist": "ILLIT",
     "title": "It's Me",
-    "lowLabel": "mid2A",
-    "highLabel": "hiE",
-    "rangeSource": "https://utakey.jp/artists/887/",
+    "lowLabel": "mid1G#",
+    "highLabel": "hiC#",
+    "rangeSource": "https://w.atwiki.jp/saikouon_dokoda/pages/1379.html",
     "rangeVerified": true
   },
   {

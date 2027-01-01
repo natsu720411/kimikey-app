@@ -32,7 +32,12 @@
     "590": "https://w.atwiki.jp/saikouon_dokoda/pages/1150.html",
     "594": "https://w.atwiki.jp/saikouon_dokoda/pages/1150.html",
     "10014": "https://vocal-range.com/archives/post-8294.html",
-    "10543": "https://onkey.fm/songs/blackpink-lovesick-girls/"
+    "10543": "https://onkey.fm/songs/blackpink-lovesick-girls/",
+    "98": "https://utakey.jp/artists/322/",
+    "10162": "https://keytube.net/song/detail/14576",
+    "10524": "https://keytube.net/song/detail/24693",
+    "10553": "https://w.atwiki.jp/saikouon_dokoda/pages/129.html",
+    "99": "https://keytube.net/search/?t=word&word=%E6%99%AF%E8%89%B2"
   },
   "correctedBounds": [
     817,
@@ -60,7 +65,9 @@
     13119,
     13120
   ],
-  "pendingIds": [
+  "pendingIds": [],
+  "notes": "Bounds and registers reviewed separately. Unknown register data remain blank. Ad-libs do not change the normal key calculation. Pending IDs retain their prior published bounds until the release and evidence can be reconciled.",
+  "previousPendingIds": [
     98,
     99,
     383,
@@ -91,5 +98,29 @@
     13107,
     14689
   ],
-  "notes": "Bounds and registers reviewed separately. Unknown register data remain blank. Ad-libs do not change the normal key calculation. Pending IDs retain their prior published bounds until the release and evidence can be reconciled."
+  "followUp": {
+    "newSongs": 913,
+    "existingSongsWithNewRanges": 25,
+    "correctedBounds": [
+      383,
+      10526,
+      10528,
+      10529,
+      10533,
+      10539,
+      10541,
+      10530,
+      10535,
+      11220,
+      14689
+    ],
+    "registerExamples": 65,
+    "remaining": {},
+    "versionReferences": {
+      "885": "https://www.joysound.com/web/search/song/160360"
+    },
+    "keyTubeSongIds": {
+      "99": 184525
+    }
+  }
 }

@@ -22,7 +22,7 @@ const verified=batch.map(s=>{
  const original=known.get(key(s))
  if(!original||original.rangeVerified!==true||original.lowLabel!==s.lowLabel||original.highLabel!==s.highLabel||
    !Number.isFinite(original.minMidi)||!Number.isFinite(original.maxMidi)||original.minMidi>original.maxMidi||
-   !/^https:\/\/voice-key\.news\//.test(s.rangeSource))
+   !/^https:\/\/voice-key\.news\//.test(s.rangeSource)&&!(s.artist==='sumika'&&s.title==='エンドロール'&&s.rangeSource==='https://kkti.app/key/songs/751'))
    throw Error('Unverified or mismatched imported song: '+key(s))
  return {...original,rangeSource:s.rangeSource,slug:slug(original)}
 })

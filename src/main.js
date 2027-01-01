@@ -2874,7 +2874,7 @@ function renderSongRangeComparison(songLow, songHigh, keyShift) {
 function showSongAnalysis(song) {
   const registers=registerDetails(song)
   const detail=document.querySelector('#registerRangeDetails')
-  if(detail)detail.textContent='地声最低音：'+(registers?.chestLowLabel??'未確認')+' ／ 地声最高音：'+(registers?.chestHighLabel??'未確認')+' ／ 裏声最高音：'+(registers?.falsettoHighLabel??'未確認')+' ／ フェイク最高音：'+(song.adLibHighLabel??'未確認')+(song.adLibHighLabel?'（通常の音域とは別に表示）':'')
+  if(detail)detail.textContent=(song.rangeVersion?'対象音源：'+song.rangeVersion+' ／ ':'')+'地声最低音：'+(registers?.chestLowLabel??'未確認')+' ／ 地声最高音：'+(registers?.chestHighLabel??'未確認')+' ／ 裏声最高音：'+(registers?.falsettoHighLabel??'未確認')+' ／ フェイク最高音：'+(song.adLibHighLabel??'未確認')+(song.adLibHighLabel?'（通常の音域とは別に表示）':song.adLibExampleLabel?' ／ フェイクの使用例：'+song.adLibExampleLabel+'（最高音は未確認）':'')
   const keyDetail=document.querySelector('#registerKeyDetails')
   if(keyDetail){
     keyDetail.textContent=''

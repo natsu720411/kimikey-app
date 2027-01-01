@@ -169,7 +169,7 @@ test('song links resolve to a unique release across the entire catalog',()=>{
 import {expandedCatalog,addedRanges} from '../../src/expanded-tracks.js'
 import review from '../register-audit-20270101.json' with {type:'json'}
 test('new releases append to the old catalog and analyses never imply registers',()=>{
- assert.equal(expandedCatalog.length,review.newSongs)
+ assert.equal(expandedCatalog.length,review.newSongs+newCatalog.length)
  assert.equal(addedRanges.length,review.newSongs+review.newRangesForCatalog)
  const byTitle=new Map(SONGS.map(s=>[s.artist+'\0'+s.title,s]))
  const seen=new Set()
@@ -195,4 +195,38 @@ test('main peaks exclude ad-libs and synthetic voices have no assigned chest reg
  assert.equal(find(13120).chestHighLabel,undefined)
  assert.ok(SONGS.some(s=>noteMidi(s.adLibHighLabel)>s.maxMidi))
  assert.ok(review.pendingIds.every(id=>audit.pendingSongIds.includes(id)))
+})
+
+import {newCatalog,newAnalyses,newRegisters} from '../../src/verified-expansion.js'
+import {suggestedShift,normalizeQuery as normalizeSongQuery} from '../shortlist-filter.mjs'
+test('catalog extension preserves ranges and distinct track links',()=>{
+ assert.equal(newCatalog.length,review.followUp.newSongs)
+ assert.equal(newRegisters.length,review.followUp.existingSongsWithNewRanges)
+ const known=new Map(SONGS.map(s=>[s.artist+'\0'+s.title,s]))
+ assert.equal(new Set(newAnalyses.map(s=>s.rangeSource)).size,newCatalog.length)
+ for(const r of [...newAnalyses,...newRegisters]){
+  const s=known.get(r.artist+'\0'+r.title)
+  assert.deepEqual([s.lowLabel,s.highLabel,s.rangeSource],[r.lowLabel,r.highLabel,r.rangeSource])
+  if(r.rangeMethod==='published-song-analysis')assert.ok(!s.chestHighLabel&&!s.falsettoHighLabel)
+ }
+ assert.equal(SONGS.filter(s=>s.adLibExampleLabel).length,review.followUp.registerExamples)
+ assert.ok(SONGS.every(s=>!s.adLibExampleLabel||(!s.adLibHighLabel&&noteMidi(s.adLibExampleLabel)!=null)))
+})
+test('chest ceiling applies after transposition without excluding a documented falsetto',()=>{
+ assert.equal(suggestedShift(50,74,48,74,69,67,null),-2)
+ assert.equal(suggestedShift(50,74,49,74,69,67,null),null)
+ assert.equal(suggestedShift(50,74,48,74,69,67,0),null)
+ assert.equal(suggestedShift(50,74,48,74,NaN,67,null),null)
+ assert.equal(suggestedShift(50,74,48,74,NaN,null,null),0)
+ assert.equal(normalizeSongQuery('ｶﾗｵｹ 〜'),normalizeSongQuery('からおけ~'))
+})
+test('unknown chest notes stay blank and falsetto is retained',()=>{
+ const item=id=>SONGS.find(s=>s.id===id)
+ assert.deepEqual([item(383).chestHighLabel,item(383).falsettoHighLabel,item(383).highLabel],['hiA#','hiF','hiF'])
+ for(const id of [394,396])assert.ok(!item(id).chestHighLabel&&item(id).falsettoHighLabel===item(id).highLabel)
+ assert.equal(review.previousPendingIds.length,29)
+ assert.deepEqual(review.pendingIds,[])
+ assert.match(item(885).rangeVersion,/Yui final ver/)
+ assert.deepEqual([item(885).chestHighLabel,item(885).falsettoHighLabel],['hiD','hiD'])
+ assert.deepEqual([item(99).lowLabel,item(99).highLabel],['mid1B','hiB'])
 })

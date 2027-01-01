@@ -784,3 +784,6 @@ const vocaloidBounds = [
  rangeMethod:'published-vocaloid-range',reviewDate:'2027-01-01'
 }))
 reviewed.splice(reviewed.indexOf(januaryRanges[4]),0,...vocaloidBounds)
+
+import {newAnalyses,newRegisters} from './verified-expansion.js'
+reviewed.push(...newRegisters,...newAnalyses)

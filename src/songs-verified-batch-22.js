@@ -15,7 +15,7 @@ function rows(artist, entries) {
 
 export const VERIFIED_RANGE_BATCH_22 = [
   ...rows("ILLIT", [
-    ["Magnetic", "mid1G#", "hiA#", "https://w.atwiki.jp/kk0201kk0714/pages/3035.html"],
+    ["Magnetic","mid1G#","hiF","https://w.atwiki.jp/saikouon_dokoda/pages/1379.html"],
   ]),
 
   ...rows("LE SSERAFIM", [
@@ -58,7 +58,7 @@ export const VERIFIED_RANGE_BATCH_22 = [
   ]),
 
   ...rows("JI BLUE, JO1 & INI", [
-    ["景色", "mid1B", "hiB", "https://keytube.net/ranking/detail/50"],
+    ["景色", "mid1B", "hiB", "https://keytube.net/search/?t=word&word=JI+BLUE"],
   ]),
 
   ...rows("BMSG STRIKERS", [

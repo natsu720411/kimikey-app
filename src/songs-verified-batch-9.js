@@ -6,17 +6,17 @@ export const VERIFIED_RANGE_BATCH_9 = [
   {
     artist: 'TWICE',
     title: 'TT',
-    lowLabel: 'mid2B',
-    highLabel: 'hiD',
+    lowLabel: 'mid1F#',
+    highLabel: 'hiA#',
     rangeVerified: true,
-    rangeSource: 'https://www.hooktheory.com/theorytab/view/twice/tt',
+    rangeSource: 'https://utakey.jp/artists/1358/',
   },
   {
     artist: 'TWICE',
     title: "I CAN'T STOP ME",
-    lowLabel: 'mid1G#',
-    highLabel: 'hihiA#',
+    lowLabel: 'mid2A',
+    highLabel: 'hiE',
     rangeVerified: true,
-    rangeSource: 'https://www.youtube.com/watch?v=G-Rv_qbjgPM',
+    rangeSource: 'https://utakey.jp/songs/13317/',
   },
 ]

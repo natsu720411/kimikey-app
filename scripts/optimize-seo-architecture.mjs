@@ -165,14 +165,18 @@ ${reviewNote}
 
   let html = fs.readFileSync(filePath, 'utf8')
   const detail=detailsById.get(song.id)
-  if(detail?.chestHighLabel&&!html.includes('id="register-evidence"')){
+  if(detail?.rangeVersion && !html.includes('id="range-version"')){
+    html=html.replace('</h1>',()=>'</h1><p id="range-version">対象音源：'+escapeHtml(detail.rangeVersion)+' <a rel="nofollow noopener" href="'+escapeHtml(review.followUp.versionReferences[song.id])+'">歌唱名とバージョンを確認（JOYSOUND）</a></p>')
+  }
+  if((detail?.chestHighLabel||detail?.falsettoHighLabel)&&!html.includes('id="register-evidence"')){
     const fields=[['地声最低音',detail.chestLowLabel],['地声最高音',detail.chestHighLabel],
       ['裏声最高音',detail.falsettoHighLabel],['フェイク最高音',detail.adLibHighLabel]]
+    if(detail.adLibExampleLabel)fields.push(['フェイクの使用例（最高音は未確認）',detail.adLibExampleLabel])
     const labels=fields.map(([name,value])=>name+'：'+escapeHtml(value||'未確認')).join(' ／ ')
     html=insertBeforeArticleEnd(html,'<!-- register-facts -->',
      '<!-- register-facts --><section id="register-evidence"><h2>地声・裏声とフェイクの最高音</h2><p>'+labels+
      '</p><p>未確認は出典で区別できなかった項目です。フェイクは通常の音域とは分けて表示します。</p>'+
-     '<a href="/range-shortlist/#by-high">声域に合う曲を探す</a></section>')
+     '<a href="/range-shortlist/?artist='+encodeURIComponent(song.artist)+'#by-high">'+escapeHtml(song.artist)+'の曲を地声の上限で絞り込む</a></section>')
   }
   html = insertBeforeArticleEnd(html, marker, block)
   fs.writeFileSync(filePath, html, 'utf8')

@@ -4349,9 +4349,9 @@ export const VERIFIED_RANGE_BATCH_33 = [
     "artist": "sumika",
     "title": "エンドロール",
     "lowLabel": "mid1C",
-    "highLabel": "hiA#",
+    "highLabel": "hiB",
     "rangeVerified": true,
-    "rangeSource": "https://voice-key.news/sumika-key/"
+    "rangeSource": "https://kkti.app/key/songs/751"
   },
   {
     "artist": "sumika",

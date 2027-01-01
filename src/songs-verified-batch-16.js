@@ -3,7 +3,8 @@
 // 地声・裏声・フェイク等の扱いは参照元ごとに異なるため、音域の目安として扱います。
 
 function rows(artist, entries) {
-  return entries.map(([title, lowLabel, highLabel, rangeSource]) => ({
+  return entries.map(([title, lowLabel, highLabel, rangeSource, rangeVersion]) => ({
+    ...(rangeVersion ? {rangeVersion} : {}),
     artist,
     title,
     lowLabel,
@@ -60,7 +61,7 @@ export const VERIFIED_RANGE_BATCH_16 = [
     ["unlasting", "mid1G", "hiF", "https://keytube.net/song/detail/9786"],
     ["シルシ", "mid1D#", "hiF", "https://keytube.net/song/detail/34292"],
     ["oath sign", "mid2A#", "hiD", "https://keytube.net/song/detail/34298"],
-    ["一番の宝物", "mid1F", "hiD", "https://w.atwiki.jp/saikouon_dokoda/pages/726.html"],
+    ["一番の宝物", "mid1F", "hiD", "https://w.atwiki.jp/saikouon_dokoda/pages/726.html", "Girls Dead Monster STARRING LiSA ～Yui final ver.～"],
     ["往け", "mid1G#", "hiF", "https://keytube.net/song/detail/59826"],
     ["明け星", "mid2A#", "hiC#", "https://keytube.net/song/detail/61268"],
     ["HADASHi NO STEP", "mid1G", "hiD", "https://keytube.net/song/detail/82396"],
