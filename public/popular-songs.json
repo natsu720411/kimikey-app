@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T11:36:46.557Z",
+  "updatedAt": "2027-01-02T10:40:46.589Z",
   "sources": [
     "DAM",
     "JOYSOUND"
@@ -29,14 +29,6 @@
       "songUrl": "/songs/song-128/"
     },
     {
-      "title": "クリスマスソング",
-      "artist": "back number",
-      "damRank": 1,
-      "joysoundRank": 6,
-      "score": 195,
-      "songUrl": "/songs/song-536/"
-    },
-    {
       "title": "残酷な天使のテーゼ",
       "artist": "高橋洋子",
       "damRank": 3,
@@ -45,20 +37,20 @@
       "songUrl": "/songs/song-131/"
     },
     {
+      "title": "マリーゴールド",
+      "artist": "あいみょん",
+      "damRank": 3,
+      "joysoundRank": 6,
+      "score": 193,
+      "songUrl": "/songs/song-130/"
+    },
+    {
       "title": "Yes! 東京",
       "artist": "EBiDAN (恵比寿学園男子部)",
       "damRank": 7,
       "joysoundRank": 3,
       "score": 192,
       "songUrl": "/songs/yes-920/"
-    },
-    {
-      "title": "マリーゴールド",
-      "artist": "あいみょん",
-      "damRank": 3,
-      "joysoundRank": 8,
-      "score": 191,
-      "songUrl": "/songs/song-130/"
     },
     {
       "title": "サウダージ",
@@ -72,25 +64,33 @@
       "title": "さよならエレジー",
       "artist": "菅田将暉",
       "damRank": 11,
-      "joysoundRank": 10,
-      "score": 181,
+      "joysoundRank": 9,
+      "score": 182,
       "songUrl": "/songs/song-134/"
     },
     {
       "title": "水平線",
       "artist": "back number",
       "damRank": 13,
-      "joysoundRank": 9,
-      "score": 180,
+      "joysoundRank": 8,
+      "score": 181,
       "songUrl": "/songs/song-49/"
     },
     {
-      "title": "ダーリン",
-      "artist": "Mrs. GREEN APPLE",
-      "damRank": 3,
+      "title": "とくべチュ、して",
+      "artist": "=LOVE",
+      "damRank": 32,
+      "joysoundRank": 10,
+      "score": 160,
+      "songUrl": "/songs/song-11161/"
+    },
+    {
+      "title": "クリスマスソング",
+      "artist": "back number",
+      "damRank": 1,
       "joysoundRank": null,
-      "score": 98,
-      "songUrl": "/songs/song-44/"
+      "score": 100,
+      "songUrl": "/songs/song-536/"
     }
   ]
 }
